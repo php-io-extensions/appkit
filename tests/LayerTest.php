@@ -112,6 +112,21 @@ it('reads and writes its background colour as a CGColor', function (): void {
     expect($layer->backgroundColor())->toBeNull();
 });
 
+it('reads and writes its border width and its border colour as a CGColor', function (): void {
+    $layer = CALayer::layer();
+    $blue = NSColor::colorWithRedGreenBlueAlpha(0.0, 0.0, 1.0, 1.0)->CGColor();
+
+    expect($layer->borderWidth())->toBe(0.0);
+
+    $layer->setBorderWidth(2.5);
+    $layer->setBorderColor($blue);
+    expect($layer->borderWidth())->toBe(2.5)
+        ->and($layer->borderColor())->toBe($blue);
+
+    $layer->setBorderColor(null);
+    expect($layer->borderColor())->toBeNull();
+});
+
 it('reads its contents back as the object it holds', function (): void {
     $layer = CALayer::layer();
     $view = NSView::initWithFrame(new NSRect(0.0, 0.0, 10.0, 10.0));
@@ -152,4 +167,40 @@ it('reads and writes masksToBounds', function (): void {
 
     $layer->setMasksToBounds(true);
     expect($layer->masksToBounds())->toBeTrue();
+});
+
+it('masks all four corners until told otherwise, and reads back each corner and any combination', function (): void {
+    $layer = CALayer::layer();
+
+    expect($layer->maskedCorners())->toBe(15)
+        ->and(array_map(fn (CACornerMask $corner): int => $corner->value, CACornerMask::cases()))->toBe([1, 2, 4, 8]);
+
+    foreach (CACornerMask::cases() as $corner) {
+        $layer->setMaskedCorners($corner);
+        expect($layer->maskedCorners())->toBe($corner->value);
+    }
+
+    $layer->setMaskedCorners(CACornerMask::MIN_X_MAX_Y_CORNER->value | CACornerMask::MAX_X_MAX_Y_CORNER->value);
+    expect($layer->maskedCorners())->toBe(12);
+
+    $layer->setMaskedCorners(CACornerMask::MIN_X_MIN_Y_CORNER->value | CACornerMask::MAX_X_MAX_Y_CORNER->value);
+    expect($layer->maskedCorners())->toBe(9);
+
+    $layer->setMaskedCorners(0);
+    expect($layer->maskedCorners())->toBe(0);
+});
+
+it('rounds the two MinY corners of a layer-backed view', function (): void {
+    $view = NSView::initWithFrame(new NSRect(0.0, 0.0, 100.0, 60.0));
+    $view->setWantsLayer(true);
+    $layer = $view->layer();
+
+    $layer->setCornerRadius(20.0);
+    $layer->setMasksToBounds(true);
+    $layer->setMaskedCorners(CACornerMask::MIN_X_MIN_Y_CORNER->value | CACornerMask::MAX_X_MIN_Y_CORNER->value);
+
+    expect($view->layer())->toBe($layer)
+        ->and($layer->cornerRadius())->toBe(20.0)
+        ->and($layer->masksToBounds())->toBeTrue()
+        ->and($layer->maskedCorners())->toBe(3);
 });

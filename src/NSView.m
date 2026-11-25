@@ -5,10 +5,12 @@
 
 _Static_assert(NSViewLayerContentsRedrawNever == 0 && NSViewLayerContentsRedrawOnSetNeedsDisplay == 1 && NSViewLayerContentsRedrawDuringViewResize == 2
 	&& NSViewLayerContentsRedrawBeforeViewResize == 3 && NSViewLayerContentsRedrawCrossfade == 4, "NSViewLayerContentsRedrawPolicy values moved");
+_Static_assert(NSFocusRingTypeDefault == 0 && NSFocusRingTypeNone == 1 && NSFocusRingTypeExterior == 2, "NSFocusRingType values moved");
 
 void appkit_register_NSView(int module_number)
 {
 	appkit_ce_NSViewLayerContentsRedrawPolicy = register_class_NSViewLayerContentsRedrawPolicy();
+	appkit_ce_NSFocusRingType = register_class_NSFocusRingType();
 	appkit_ce_NSView = register_class_NSView(appkit_ce_NSResponder);
 	appkit_object_setup(appkit_ce_NSView);
 	appkit_map_objc_class("NSView", appkit_ce_NSView);
@@ -140,6 +142,116 @@ ZEND_METHOD(NSView, setIdentifier)
 
 	APPKIT_BEGIN
 		[THIS_VIEW setIdentifier:(identifier != NULL ? appkit_nsstring(identifier) : nil)];
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, toolTip)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		NSString *toolTip = [THIS_VIEW toolTip];
+		if (toolTip == nil) {
+			RETURN_NULL();
+		}
+		RETURN_STR(appkit_zend_string((CFStringRef) toolTip));
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, setToolTip)
+{
+	zend_string *toolTip = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR_OR_NULL(toolTip)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_VIEW setToolTip:(toolTip != NULL ? appkit_nsstring(toolTip) : nil)];
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, focusRingType)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_return_enum(return_value, appkit_ce_NSFocusRingType, (zend_long) [THIS_VIEW focusRingType], false);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, setFocusRingType)
+{
+	zend_object *type;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(type, appkit_ce_NSFocusRingType)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_VIEW setFocusRingType:(NSFocusRingType) appkit_enum_value(type, 0)];
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, clipsToBounds)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		RETURN_BOOL([THIS_VIEW clipsToBounds]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, gestureRecognizers)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		array_init(return_value);
+		for (NSGestureRecognizer *recognizer in [THIS_VIEW gestureRecognizers]) {
+			zval boxed;
+			appkit_box_objc(&boxed, recognizer);
+			add_next_index_zval(return_value, &boxed);
+		}
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, addGestureRecognizer)
+{
+	zend_object *recognizer;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(recognizer, appkit_ce_NSGestureRecognizer)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_VIEW addGestureRecognizer:(NSGestureRecognizer *) APPKIT_ID(recognizer)];
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, removeGestureRecognizer)
+{
+	zend_object *recognizer;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(recognizer, appkit_ce_NSGestureRecognizer)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_VIEW removeGestureRecognizer:(NSGestureRecognizer *) APPKIT_ID(recognizer)];
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, setClipsToBounds)
+{
+	bool clips;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_BOOL(clips)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_VIEW setClipsToBounds:clips];
 	APPKIT_END
 }
 

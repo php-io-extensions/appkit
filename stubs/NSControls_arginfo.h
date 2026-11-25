@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: ec7903b297b0a8a0ad00a97aa7bcc5c8447747b1 */
+ * Stub hash: 5a05255536e2d49ea3900492305a484080946432 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_isEnabled, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -55,6 +55,13 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_setAlignment, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, alignment, NSTextAlignment, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSControl_controlSize, 0, 0, NSControlSize, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_setControlSize, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, controlSize, NSControlSize, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_sizeToFit, 0, 0, IS_VOID, 0)
@@ -122,6 +129,12 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTextField_setBezeled, 0,
 	ZEND_ARG_TYPE_INFO(0, bezeled, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_NSTextField_isBordered arginfo_class_NSControl_isEnabled
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTextField_setBordered, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, bordered, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_NSTextField_drawsBackground arginfo_class_NSControl_isEnabled
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTextField_setDrawsBackground, 0, 1, IS_VOID, 0)
@@ -182,6 +195,12 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_setTitle, 0, 1, I
 	ZEND_ARG_TYPE_INFO(0, title, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_NSButton_attributedTitle arginfo_class_NSTextField_attributedStringValue
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_setAttributedTitle, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, attributedTitle, NSAttributedString, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_TYPE_MASK_EX(arginfo_class_NSButton_state, 0, 0, NSControlStateValue, MAY_BE_LONG)
 ZEND_END_ARG_INFO()
 
@@ -215,9 +234,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSButton_isBordered arginfo_class_NSControl_isEnabled
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_setBordered, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, bordered, _IS_BOOL, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_NSButton_setBordered arginfo_class_NSTextField_setBordered
 
 #define arginfo_class_NSSwitch_state arginfo_class_NSButton_state
 
@@ -460,6 +477,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSImage_initWithCGImageSiz
 	ZEND_ARG_OBJ_INFO(0, size, NSSize, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSImage_imageWithSystemSymbolNameAccessibilityDescription, 0, 2, IS_STATIC, 1)
+	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, description, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSImage_size, 0, 0, NSSize, 0)
 ZEND_END_ARG_INFO()
 
@@ -603,6 +625,19 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSScrollView_documentVisibleRect, 0, 0, NSRect, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSScrollView_contentInsets, 0, 0, NSEdgeInsets, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSScrollView_setContentInsets, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, contentInsets, NSEdgeInsets, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSScrollView_automaticallyAdjustsContentInsets arginfo_class_NSControl_isEnabled
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSScrollView_setAutomaticallyAdjustsContentInsets, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, automaticallyAdjustsContentInsets, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSClipView_scrollToPoint, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, point, NSPoint, 0)
 ZEND_END_ARG_INFO()
@@ -733,6 +768,8 @@ ZEND_METHOD(NSControl, font);
 ZEND_METHOD(NSControl, setFont);
 ZEND_METHOD(NSControl, alignment);
 ZEND_METHOD(NSControl, setAlignment);
+ZEND_METHOD(NSControl, controlSize);
+ZEND_METHOD(NSControl, setControlSize);
 ZEND_METHOD(NSControl, sizeToFit);
 ZEND_METHOD(NSControl, performClick);
 ZEND_METHOD(NSControl, sendActionTo);
@@ -753,6 +790,8 @@ ZEND_METHOD(NSTextField, isEditable);
 ZEND_METHOD(NSTextField, setEditable);
 ZEND_METHOD(NSTextField, isBezeled);
 ZEND_METHOD(NSTextField, setBezeled);
+ZEND_METHOD(NSTextField, isBordered);
+ZEND_METHOD(NSTextField, setBordered);
 ZEND_METHOD(NSTextField, drawsBackground);
 ZEND_METHOD(NSTextField, setDrawsBackground);
 ZEND_METHOD(NSTextField, textColor);
@@ -772,6 +811,8 @@ ZEND_METHOD(NSButton, checkboxWithTitleTargetAction);
 ZEND_METHOD(NSButton, setButtonType);
 ZEND_METHOD(NSButton, title);
 ZEND_METHOD(NSButton, setTitle);
+ZEND_METHOD(NSButton, attributedTitle);
+ZEND_METHOD(NSButton, setAttributedTitle);
 ZEND_METHOD(NSButton, state);
 ZEND_METHOD(NSButton, setState);
 ZEND_METHOD(NSButton, contentTintColor);
@@ -859,6 +900,7 @@ ZEND_METHOD(NSProgressIndicator, stopAnimation);
 ZEND_METHOD(NSProgressIndicator, setDisplayedWhenStopped);
 ZEND_METHOD(NSImage, initWithContentsOfFile);
 ZEND_METHOD(NSImage, initWithCGImageSize);
+ZEND_METHOD(NSImage, imageWithSystemSymbolNameAccessibilityDescription);
 ZEND_METHOD(NSImage, size);
 ZEND_METHOD(NSAttributedString, initWithStringAttributes);
 ZEND_METHOD(NSAttributedString, string);
@@ -905,6 +947,10 @@ ZEND_METHOD(NSScrollView, setDrawsBackground);
 ZEND_METHOD(NSScrollView, contentSize);
 ZEND_METHOD(NSScrollView, reflectScrolledClipView);
 ZEND_METHOD(NSScrollView, documentVisibleRect);
+ZEND_METHOD(NSScrollView, contentInsets);
+ZEND_METHOD(NSScrollView, setContentInsets);
+ZEND_METHOD(NSScrollView, automaticallyAdjustsContentInsets);
+ZEND_METHOD(NSScrollView, setAutomaticallyAdjustsContentInsets);
 ZEND_METHOD(NSClipView, scrollToPoint);
 ZEND_METHOD(NSTextView, scrollableTextView);
 ZEND_METHOD(NSTextView, string);
@@ -964,6 +1010,8 @@ static const zend_function_entry class_NSControl_methods[] = {
 	ZEND_ME(NSControl, setFont, arginfo_class_NSControl_setFont, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSControl, alignment, arginfo_class_NSControl_alignment, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSControl, setAlignment, arginfo_class_NSControl_setAlignment, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSControl, controlSize, arginfo_class_NSControl_controlSize, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSControl, setControlSize, arginfo_class_NSControl_setControlSize, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSControl, sizeToFit, arginfo_class_NSControl_sizeToFit, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSControl, performClick, arginfo_class_NSControl_performClick, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSControl, sendActionTo, arginfo_class_NSControl_sendActionTo, ZEND_ACC_PUBLIC)
@@ -988,6 +1036,8 @@ static const zend_function_entry class_NSTextField_methods[] = {
 	ZEND_ME(NSTextField, setEditable, arginfo_class_NSTextField_setEditable, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTextField, isBezeled, arginfo_class_NSTextField_isBezeled, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTextField, setBezeled, arginfo_class_NSTextField_setBezeled, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSTextField, isBordered, arginfo_class_NSTextField_isBordered, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSTextField, setBordered, arginfo_class_NSTextField_setBordered, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTextField, drawsBackground, arginfo_class_NSTextField_drawsBackground, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTextField, setDrawsBackground, arginfo_class_NSTextField_setDrawsBackground, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTextField, textColor, arginfo_class_NSTextField_textColor, ZEND_ACC_PUBLIC)
@@ -1011,6 +1061,8 @@ static const zend_function_entry class_NSButton_methods[] = {
 	ZEND_ME(NSButton, setButtonType, arginfo_class_NSButton_setButtonType, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, title, arginfo_class_NSButton_title, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, setTitle, arginfo_class_NSButton_setTitle, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSButton, attributedTitle, arginfo_class_NSButton_attributedTitle, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSButton, setAttributedTitle, arginfo_class_NSButton_setAttributedTitle, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, state, arginfo_class_NSButton_state, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, setState, arginfo_class_NSButton_setState, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, contentTintColor, arginfo_class_NSButton_contentTintColor, ZEND_ACC_PUBLIC)
@@ -1138,6 +1190,7 @@ static const zend_function_entry class_NSProgressIndicator_methods[] = {
 static const zend_function_entry class_NSImage_methods[] = {
 	ZEND_ME(NSImage, initWithContentsOfFile, arginfo_class_NSImage_initWithContentsOfFile, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSImage, initWithCGImageSize, arginfo_class_NSImage_initWithCGImageSize, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSImage, imageWithSystemSymbolNameAccessibilityDescription, arginfo_class_NSImage_imageWithSystemSymbolNameAccessibilityDescription, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSImage, size, arginfo_class_NSImage_size, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
@@ -1220,6 +1273,10 @@ static const zend_function_entry class_NSScrollView_methods[] = {
 	ZEND_ME(NSScrollView, contentSize, arginfo_class_NSScrollView_contentSize, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, reflectScrolledClipView, arginfo_class_NSScrollView_reflectScrolledClipView, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, documentVisibleRect, arginfo_class_NSScrollView_documentVisibleRect, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSScrollView, contentInsets, arginfo_class_NSScrollView_contentInsets, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSScrollView, setContentInsets, arginfo_class_NSScrollView_setContentInsets, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSScrollView, automaticallyAdjustsContentInsets, arginfo_class_NSScrollView_automaticallyAdjustsContentInsets, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSScrollView, setAutomaticallyAdjustsContentInsets, arginfo_class_NSScrollView_setAutomaticallyAdjustsContentInsets, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -1473,6 +1530,16 @@ static zend_class_entry *register_class_NSSecureTextField(zend_class_entry *clas
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "NSSecureTextField", NULL);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSTextField, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSSearchField(zend_class_entry *class_entry_NSTextField)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "NSSearchField", NULL);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSTextField, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

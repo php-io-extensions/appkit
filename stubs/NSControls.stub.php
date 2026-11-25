@@ -196,6 +196,11 @@ class NSControl extends NSView
 
     public function setAlignment(NSTextAlignment $alignment): void {}
 
+    public function controlSize(): NSControlSize {}
+
+    /** LARGE is macOS 11 and later. */
+    public function setControlSize(NSControlSize $controlSize): void {}
+
     public function sizeToFit(): void {}
 
     public function performClick(?NSObject $sender): void {}
@@ -244,6 +249,10 @@ class NSTextField extends NSControl
 
     public function setBezeled(bool $bezeled): void {}
 
+    public function isBordered(): bool {}
+
+    public function setBordered(bool $bordered): void {}
+
     public function drawsBackground(): bool {}
 
     public function setDrawsBackground(bool $draws): void {}
@@ -280,6 +289,13 @@ class NSSecureTextField extends NSTextField
 {
 }
 
+/**
+ * @not-serializable
+ */
+class NSSearchField extends NSTextField
+{
+}
+
 enum NSButtonType: int
 {
     case MOMENTARY_LIGHT = 0;
@@ -308,6 +324,10 @@ class NSButton extends NSControl
     public function title(): string {}
 
     public function setTitle(string $title): void {}
+
+    public function attributedTitle(): NSAttributedString {}
+
+    public function setAttributedTitle(NSAttributedString $attributedTitle): void {}
 
     public function state(): NSControlStateValue|int {}
 
@@ -659,6 +679,9 @@ class NSImage extends NSObject
     /** initWithCGImage:size:, $size in points. */
     public static function initWithCGImageSize(CGImage $image, NSSize $size): static {}
 
+    /** An SF Symbols image; null when no symbol has the name. */
+    public static function imageWithSystemSymbolNameAccessibilityDescription(string $name, ?string $description): ?static {}
+
     public function size(): NSSize {}
 }
 
@@ -860,6 +883,15 @@ class NSScrollView extends NSView
     public function reflectScrolledClipView(NSClipView $clipView): void {}
 
     public function documentVisibleRect(): NSRect {}
+
+    public function contentInsets(): NSEdgeInsets {}
+
+    /** Taken as given only with automaticallyAdjustsContentInsets off; with it on, AppKit sets its own. */
+    public function setContentInsets(NSEdgeInsets $contentInsets): void {}
+
+    public function automaticallyAdjustsContentInsets(): bool {}
+
+    public function setAutomaticallyAdjustsContentInsets(bool $automaticallyAdjustsContentInsets): void {}
 }
 
 /**

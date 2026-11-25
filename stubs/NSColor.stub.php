@@ -12,6 +12,15 @@ class NSColor extends NSObject
     /** +controlAccentColor: a catalog colour; convert it (colorUsingColorSpace:) before reading components. */
     public static function controlAccentColor(): NSColor {}
 
+    /** +linkColor: a catalog colour, as controlAccentColor is. */
+    public static function linkColor(): NSColor {}
+
+    /** +separatorColor: a catalog colour, as controlAccentColor is. */
+    public static function separatorColor(): NSColor {}
+
+    /** +gridColor: a catalog colour, as controlAccentColor is. */
+    public static function gridColor(): NSColor {}
+
     public function redComponent(): float {}
 
     public function greenComponent(): float {}

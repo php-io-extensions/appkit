@@ -24,4 +24,9 @@ class NSAnimationContext extends NSObject
     public function allowsImplicitAnimation(): bool {}
 
     public function setAllowsImplicitAnimation(bool $allowsImplicitAnimation): void {}
+
+    /** The pace of the group's animations; null is the default (linear for explicit animations). */
+    public function timingFunction(): ?CAMediaTimingFunction {}
+
+    public function setTimingFunction(?CAMediaTimingFunction $timingFunction): void {}
 }

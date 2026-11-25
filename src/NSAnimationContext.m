@@ -1,4 +1,5 @@
 #include "runtime.h"
+#import <QuartzCore/QuartzCore.h>
 #include "../stubs/NSAnimationContext_arginfo.h"
 
 void appkit_register_NSAnimationContext(void)
@@ -78,5 +79,27 @@ ZEND_METHOD(NSAnimationContext, setAllowsImplicitAnimation)
 
 	APPKIT_BEGIN
 		[THIS_CONTEXT setAllowsImplicitAnimation:allows];
+	APPKIT_END
+}
+
+ZEND_METHOD(NSAnimationContext, timingFunction)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [THIS_CONTEXT timingFunction]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSAnimationContext, setTimingFunction)
+{
+	zend_object *function = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(function, appkit_ce_CAMediaTimingFunction)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_CONTEXT setTimingFunction:(function != NULL ? (CAMediaTimingFunction *) APPKIT_ID(function) : nil)];
 	APPKIT_END
 }

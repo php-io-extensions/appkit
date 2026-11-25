@@ -570,3 +570,118 @@ it('converts a view rect to the window and the window rect to the screen', funct
         ->and($onScreen->y)->toBe(330.0);
     $window->close();
 });
+
+it('draws a text field border and reads it back', function (): void {
+    $field = NSTextField::textFieldWithString('x');
+
+    $field->setBordered(true);
+    expect($field->isBordered())->toBeTrue();
+
+    $field->setBordered(false);
+    expect($field->isBordered())->toBeFalse();
+});
+
+it('makes a search field, a text field of its own class', function (): void {
+    $search = NSSearchField::initWithFrame(new NSRect(0, 0, 160, 22));
+    $search->setStringValue('find me');
+
+    expect($search)->toBeInstanceOf(NSSearchField::class)
+        ->and($search)->toBeInstanceOf(NSTextField::class)
+        ->and($search->className())->toBe('NSSearchField')
+        ->and($search->stringValue())->toBe('find me');
+});
+
+it('gives a button an attributed title and reads it back', function (): void {
+    $button = NSButton::buttonWithTitleTargetAction('Plain', null, null);
+    $title = NSAttributedString::initWithStringAttributes('Styled', [NSFontAttributeName => NSFont::systemFontOfSizeWeight(15.0, NSFont::WEIGHT_BOLD)]);
+
+    $button->setAttributedTitle($title);
+
+    expect($button->attributedTitle())->toBeInstanceOf(NSAttributedString::class)
+        ->and($button->attributedTitle()->string())->toBe('Styled')
+        ->and($button->title())->toBe('Styled')
+        ->and($button->attributedTitle()->attributeAtIndexEffectiveRange(NSFontAttributeName, 0)[0]->pointSize())->toBe(15.0);
+});
+
+it('makes an SF Symbols image by name, and null for a name no symbol has', function (): void {
+    $image = NSImage::imageWithSystemSymbolNameAccessibilityDescription('magnifyingglass', 'Search');
+
+    expect($image)->toBeInstanceOf(NSImage::class)
+        ->and($image->size()->width)->toBeGreaterThan(0.0)
+        ->and(NSImage::imageWithSystemSymbolNameAccessibilityDescription('magnifyingglass', null))->toBeInstanceOf(NSImage::class)
+        ->and(NSImage::imageWithSystemSymbolNameAccessibilityDescription('no.such.symbol.anywhere', null))->toBeNull();
+});
+
+it('gives a view a tool tip and a focus ring type, and reads them back', function (): void {
+    $view = NSView::initWithFrame(new NSRect(0, 0, 50, 50));
+
+    expect($view->toolTip())->toBeNull()
+        ->and($view->focusRingType())->toBe(NSFocusRingType::DEFAULT);
+
+    $view->setToolTip('Hello');
+    $view->setFocusRingType(NSFocusRingType::NONE);
+    expect($view->toolTip())->toBe('Hello')
+        ->and($view->focusRingType())->toBe(NSFocusRingType::NONE);
+
+    $view->setFocusRingType(NSFocusRingType::EXTERIOR);
+    $view->setToolTip(null);
+    expect($view->focusRingType())->toBe(NSFocusRingType::EXTERIOR)
+        ->and($view->toolTip())->toBeNull();
+});
+
+it('clips a view to its bounds, and its layer masks with it', function (): void {
+    $view = NSView::initWithFrame(new NSRect(0, 0, 50, 50));
+    $view->setWantsLayer(true);
+
+    $view->setClipsToBounds(true);
+    expect($view->clipsToBounds())->toBeTrue()
+        ->and($view->layer()->masksToBounds())->toBeTrue();
+
+    $view->setClipsToBounds(false);
+    expect($view->clipsToBounds())->toBeFalse()
+        ->and($view->layer()->masksToBounds())->toBeFalse();
+});
+
+it('has the link colour, a catalog colour that converts to sRGB', function (): void {
+    $link = NSColor::linkColor();
+
+    expect($link)->toBeInstanceOf(NSColor::class)
+        ->and($link->description())->toContain('linkColor')
+        ->and($link->colorUsingColorSpace(NSColorSpace::sRGBColorSpace())->alphaComponent())->toBe(1.0);
+});
+
+it('has the separator and grid colours, the system line colours', function (): void {
+    $separator = NSColor::separatorColor();
+    $grid = NSColor::gridColor();
+
+    expect($separator)->toBeInstanceOf(NSColor::class)
+        ->and($separator->description())->toContain('separatorColor')
+        ->and($grid)->toBeInstanceOf(NSColor::class)
+        ->and($grid->description())->toContain('gridColor');
+});
+
+it('takes the content insets it is given once it stops adjusting them itself', function (): void {
+    $scroll = NSScrollView::initWithFrame(new NSRect(0, 0, 100, 100));
+
+    expect($scroll->automaticallyAdjustsContentInsets())->toBeTrue();
+
+    $scroll->setAutomaticallyAdjustsContentInsets(false);
+    $scroll->setContentInsets(new NSEdgeInsets(1.0, 2.0, 3.0, 4.0));
+    $insets = $scroll->contentInsets();
+
+    expect($scroll->automaticallyAdjustsContentInsets())->toBeFalse()
+        ->and($insets)->toBeInstanceOf(NSEdgeInsets::class)
+        ->and([$insets->top, $insets->left, $insets->bottom, $insets->right])->toBe([1.0, 2.0, 3.0, 4.0]);
+});
+
+it('gives a control its size: a large search field is taller than a regular one', function (): void {
+    $field = NSSearchField::initWithFrame(new NSRect(0, 0, 100, 22));
+
+    expect($field->controlSize())->toBe(NSControlSize::REGULAR);
+    $regular = $field->intrinsicContentSize()->height;
+
+    $field->setControlSize(NSControlSize::LARGE);
+
+    expect($field->controlSize())->toBe(NSControlSize::LARGE)
+        ->and($field->intrinsicContentSize()->height)->toBeGreaterThan($regular);
+});

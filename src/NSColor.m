@@ -38,6 +38,33 @@ ZEND_METHOD(NSColor, controlAccentColor)
 	APPKIT_END
 }
 
+ZEND_METHOD(NSColor, linkColor)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [NSColor linkColor]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSColor, separatorColor)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [NSColor separatorColor]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSColor, gridColor)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [NSColor gridColor]);
+	APPKIT_END
+}
+
 /* The component of the colour as it is: AppKit raises for a colour without RGB components (translated). */
 #define APPKIT_COLOR_COMPONENT(name, sel) \
 ZEND_METHOD(NSColor, name) \

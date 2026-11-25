@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 6729f56b28a4d02d8292a6ba0720829607e6eac2 */
+ * Stub hash: 726005a65cb5a36a5a8b4deabd63db6604bf33e2 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CALayer_layer, 0, 0, CALayer, 0)
 ZEND_END_ARG_INFO()
@@ -23,6 +23,18 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_setBackgroundColor, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, backgroundColor, CGColor, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_CALayer_borderWidth arginfo_class_CALayer_contentsScale
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_setBorderWidth, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, borderWidth, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_CALayer_borderColor arginfo_class_CALayer_backgroundColor
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_setBorderColor, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, borderColor, CGColor, 1)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_CALayer_opacity arginfo_class_CALayer_contentsScale
@@ -57,6 +69,13 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_setCornerRadius, 0
 	ZEND_ARG_TYPE_INFO(0, cornerRadius, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_maskedCorners, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_setMaskedCorners, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_TYPE_MASK(0, maskedCorners, CACornerMask, MAY_BE_LONG, NULL)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(CALayer, layer);
 ZEND_METHOD(CALayer, contentsScale);
 ZEND_METHOD(CALayer, setContentsScale);
@@ -64,6 +83,10 @@ ZEND_METHOD(CALayer, sublayers);
 ZEND_METHOD(CALayer, addSublayer);
 ZEND_METHOD(CALayer, backgroundColor);
 ZEND_METHOD(CALayer, setBackgroundColor);
+ZEND_METHOD(CALayer, borderWidth);
+ZEND_METHOD(CALayer, setBorderWidth);
+ZEND_METHOD(CALayer, borderColor);
+ZEND_METHOD(CALayer, setBorderColor);
 ZEND_METHOD(CALayer, opacity);
 ZEND_METHOD(CALayer, presentationLayer);
 ZEND_METHOD(CALayer, contents);
@@ -74,6 +97,8 @@ ZEND_METHOD(CALayer, masksToBounds);
 ZEND_METHOD(CALayer, setMasksToBounds);
 ZEND_METHOD(CALayer, cornerRadius);
 ZEND_METHOD(CALayer, setCornerRadius);
+ZEND_METHOD(CALayer, maskedCorners);
+ZEND_METHOD(CALayer, setMaskedCorners);
 
 static const zend_function_entry class_CALayer_methods[] = {
 	ZEND_ME(CALayer, layer, arginfo_class_CALayer_layer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -83,6 +108,10 @@ static const zend_function_entry class_CALayer_methods[] = {
 	ZEND_ME(CALayer, addSublayer, arginfo_class_CALayer_addSublayer, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, backgroundColor, arginfo_class_CALayer_backgroundColor, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, setBackgroundColor, arginfo_class_CALayer_setBackgroundColor, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, borderWidth, arginfo_class_CALayer_borderWidth, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, setBorderWidth, arginfo_class_CALayer_setBorderWidth, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, borderColor, arginfo_class_CALayer_borderColor, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, setBorderColor, arginfo_class_CALayer_setBorderColor, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, opacity, arginfo_class_CALayer_opacity, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, presentationLayer, arginfo_class_CALayer_presentationLayer, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, contents, arginfo_class_CALayer_contents, ZEND_ACC_PUBLIC)
@@ -93,6 +122,8 @@ static const zend_function_entry class_CALayer_methods[] = {
 	ZEND_ME(CALayer, setMasksToBounds, arginfo_class_CALayer_setMasksToBounds, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, cornerRadius, arginfo_class_CALayer_cornerRadius, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, setCornerRadius, arginfo_class_CALayer_setCornerRadius, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, maskedCorners, arginfo_class_CALayer_maskedCorners, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, setMaskedCorners, arginfo_class_CALayer_setMaskedCorners, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -110,6 +141,29 @@ static void register_CALayer_symbols(int module_number)
 	REGISTER_STRING_CONSTANT("kCAGravityResize", appkit_cfstring_constant((CFStringRef) kCAGravityResize), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("kCAGravityResizeAspect", appkit_cfstring_constant((CFStringRef) kCAGravityResizeAspect), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("kCAGravityResizeAspectFill", appkit_cfstring_constant((CFStringRef) kCAGravityResizeAspectFill), CONST_PERSISTENT);
+}
+
+static zend_class_entry *register_class_CACornerMask(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("CACornerMask", IS_LONG, NULL);
+
+	zval enum_case_MIN_X_MIN_Y_CORNER_value;
+	ZVAL_LONG(&enum_case_MIN_X_MIN_Y_CORNER_value, 1);
+	zend_enum_add_case_cstr(class_entry, "MIN_X_MIN_Y_CORNER", &enum_case_MIN_X_MIN_Y_CORNER_value);
+
+	zval enum_case_MAX_X_MIN_Y_CORNER_value;
+	ZVAL_LONG(&enum_case_MAX_X_MIN_Y_CORNER_value, 2);
+	zend_enum_add_case_cstr(class_entry, "MAX_X_MIN_Y_CORNER", &enum_case_MAX_X_MIN_Y_CORNER_value);
+
+	zval enum_case_MIN_X_MAX_Y_CORNER_value;
+	ZVAL_LONG(&enum_case_MIN_X_MAX_Y_CORNER_value, 4);
+	zend_enum_add_case_cstr(class_entry, "MIN_X_MAX_Y_CORNER", &enum_case_MIN_X_MAX_Y_CORNER_value);
+
+	zval enum_case_MAX_X_MAX_Y_CORNER_value;
+	ZVAL_LONG(&enum_case_MAX_X_MAX_Y_CORNER_value, 8);
+	zend_enum_add_case_cstr(class_entry, "MAX_X_MAX_Y_CORNER", &enum_case_MAX_X_MAX_Y_CORNER_value);
+
+	return class_entry;
 }
 
 static zend_class_entry *register_class_CALayer(zend_class_entry *class_entry_NSObject)

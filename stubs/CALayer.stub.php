@@ -2,6 +2,14 @@
 
 /** @generate-class-entries */
 
+enum CACornerMask: int
+{
+    case MIN_X_MIN_Y_CORNER = 1;
+    case MAX_X_MIN_Y_CORNER = 2;
+    case MIN_X_MAX_Y_CORNER = 4;
+    case MAX_X_MAX_Y_CORNER = 8;
+}
+
 /**
  * @var string
  * @cvalue appkit_cfstring_constant((CFStringRef) kCAGravityCenter)
@@ -95,6 +103,14 @@ class CALayer extends NSObject
 
     public function setBackgroundColor(?CGColor $backgroundColor): void {}
 
+    public function borderWidth(): float {}
+
+    public function setBorderWidth(float $borderWidth): void {}
+
+    public function borderColor(): ?CGColor {}
+
+    public function setBorderColor(?CGColor $borderColor): void {}
+
     public function opacity(): float {}
 
     /** A copy of the layer as it is drawn now, mid-animation values included; null before the layer is committed. */
@@ -118,4 +134,9 @@ class CALayer extends NSObject
     public function cornerRadius(): float {}
 
     public function setCornerRadius(float $cornerRadius): void {}
+
+    /** CACornerMask bits. */
+    public function maskedCorners(): int {}
+
+    public function setMaskedCorners(CACornerMask|int $maskedCorners): void {}
 }

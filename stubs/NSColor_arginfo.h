@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f73644263afaa724a3ee24e2defaaaecb63dc12e */
+ * Stub hash: d7ea9d07f3d3db54a5cd0db99a8d7be280638180 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSColor_colorWithRedGreenBlueAlpha, 0, 4, NSColor, 0)
 	ZEND_ARG_TYPE_INFO(0, red, IS_DOUBLE, 0)
@@ -10,6 +10,12 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSColor_controlAccentColor, 0, 0, NSColor, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSColor_linkColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_separatorColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_gridColor arginfo_class_NSColor_controlAccentColor
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSColor_redComponent, 0, 0, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
@@ -48,6 +54,9 @@ ZEND_END_ARG_INFO()
 
 ZEND_METHOD(NSColor, colorWithRedGreenBlueAlpha);
 ZEND_METHOD(NSColor, controlAccentColor);
+ZEND_METHOD(NSColor, linkColor);
+ZEND_METHOD(NSColor, separatorColor);
+ZEND_METHOD(NSColor, gridColor);
 ZEND_METHOD(NSColor, redComponent);
 ZEND_METHOD(NSColor, greenComponent);
 ZEND_METHOD(NSColor, blueComponent);
@@ -64,6 +73,9 @@ ZEND_METHOD(NSColorSpace, CGColorSpace);
 static const zend_function_entry class_NSColor_methods[] = {
 	ZEND_ME(NSColor, colorWithRedGreenBlueAlpha, arginfo_class_NSColor_colorWithRedGreenBlueAlpha, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSColor, controlAccentColor, arginfo_class_NSColor_controlAccentColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, linkColor, arginfo_class_NSColor_linkColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, separatorColor, arginfo_class_NSColor_separatorColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, gridColor, arginfo_class_NSColor_gridColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSColor, redComponent, arginfo_class_NSColor_redComponent, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSColor, greenComponent, arginfo_class_NSColor_greenComponent, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSColor, blueComponent, arginfo_class_NSColor_blueComponent, ZEND_ACC_PUBLIC)

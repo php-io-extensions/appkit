@@ -32,6 +32,33 @@ it('opens a group whose current context keeps the duration and the implicit-anim
     NSAnimationContext::endGrouping();
 });
 
+it('keeps the timing function a group is given, none at first', function (): void {
+    NSAnimationContext::beginGrouping();
+    $context = NSAnimationContext::currentContext();
+    $before = $context->timingFunction();
+    $easeOut = CAMediaTimingFunction::functionWithName(kCAMediaTimingFunctionEaseOut);
+    $context->setTimingFunction($easeOut);
+    $set = $context->timingFunction();
+    $context->setTimingFunction(null);
+    $cleared = $context->timingFunction();
+    NSAnimationContext::endGrouping();
+
+    expect($before)->toBeNull()
+        ->and($set)->toBe($easeOut)
+        ->and($cleared)->toBeNull();
+});
+
+it('makes a timing function by name for each constant, and from control points', function (): void {
+    $names = [kCAMediaTimingFunctionLinear, kCAMediaTimingFunctionEaseIn, kCAMediaTimingFunctionEaseOut, kCAMediaTimingFunctionEaseInEaseOut, kCAMediaTimingFunctionDefault];
+    $made = array_map(fn (string $name) => CAMediaTimingFunction::functionWithName($name), $names);
+    $curve = CAMediaTimingFunction::functionWithControlPoints(0.25, 0.1, 0.25, 1.0);
+
+    expect($names)->toBe(['linear', 'easeIn', 'easeOut', 'easeInEaseOut', 'default'])
+        ->and($made)->each->toBeInstanceOf(CAMediaTimingFunction::class)
+        ->and($curve)->toBeInstanceOf(CAMediaTimingFunction::class)
+        ->and(fn () => CAMediaTimingFunction::functionWithName('noSuchName'))->toThrow(AppKitException::class, 'unknown timing function name');
+});
+
 it('gives a view the alpha value it is set to, outside a group at once', function (): void {
     $view = NSView::initWithFrame(new NSRect(0.0, 0.0, 100.0, 100.0));
 

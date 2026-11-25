@@ -2,9 +2,13 @@
 #import <QuartzCore/QuartzCore.h>
 #include "../stubs/CALayer_arginfo.h"
 
+_Static_assert(kCALayerMinXMinYCorner == 1 && kCALayerMaxXMinYCorner == 2 && kCALayerMinXMaxYCorner == 4 && kCALayerMaxXMaxYCorner == 8,
+	"CACornerMask values moved");
+
 void appkit_register_CALayer(int module_number)
 {
 	register_CALayer_symbols(module_number);
+	appkit_ce_CACornerMask = register_class_CACornerMask();
 	appkit_ce_CALayer = register_class_CALayer(appkit_ce_NSObject);
 	appkit_object_setup(appkit_ce_CALayer);
 	appkit_map_objc_class("CALayer", appkit_ce_CALayer);
@@ -89,6 +93,50 @@ ZEND_METHOD(CALayer, setBackgroundColor)
 
 	APPKIT_BEGIN
 		THIS_LAYER.backgroundColor = color == NULL ? NULL : (CGColorRef) APPKIT_CF(color);
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, borderWidth)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		RETURN_DOUBLE(THIS_LAYER.borderWidth);
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, setBorderWidth)
+{
+	double width;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_DOUBLE(width)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		THIS_LAYER.borderWidth = width;
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, borderColor)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_box_cf(return_value, THIS_LAYER.borderColor);
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, setBorderColor)
+{
+	zend_object *color = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(color, appkit_ce_CGColor)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		THIS_LAYER.borderColor = color == NULL ? NULL : (CGColorRef) APPKIT_CF(color);
 	APPKIT_END
 }
 
@@ -207,5 +255,28 @@ ZEND_METHOD(CALayer, setCornerRadius)
 
 	APPKIT_BEGIN
 		THIS_LAYER.cornerRadius = (CGFloat) radius;
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, maskedCorners)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		RETURN_LONG((zend_long) THIS_LAYER.maskedCorners);
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, setMaskedCorners)
+{
+	zend_object *corners_case = NULL;
+	zend_long corners_long = 0;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS_OR_LONG(corners_case, appkit_ce_CACornerMask, corners_long)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		THIS_LAYER.maskedCorners = (CACornerMask) appkit_enum_value(corners_case, corners_long);
 	APPKIT_END
 }

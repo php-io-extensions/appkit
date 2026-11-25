@@ -60,6 +60,7 @@ void appkit_register_NSControls(int module_number)
 	APPKIT_MAP(NSControl, appkit_ce_NSView);
 	APPKIT_MAP(NSTextField, appkit_ce_NSControl);
 	APPKIT_MAP(NSSecureTextField, appkit_ce_NSTextField);
+	APPKIT_MAP(NSSearchField, appkit_ce_NSTextField);
 	APPKIT_MAP(NSButton, appkit_ce_NSControl);
 	APPKIT_MAP(NSSwitch, appkit_ce_NSControl);
 	APPKIT_MAP(NSSegmentedControl, appkit_ce_NSControl);
@@ -104,6 +105,29 @@ OBJ_GET(NSControl, NSControl, font, font)
 OBJ_SET_OR_NULL(NSControl, NSControl, setFont, setFont, appkit_ce_NSFont, NSFont *)
 ENUM_GET(NSControl, NSControl, alignment, alignment, appkit_ce_NSTextAlignment, false)
 ENUM_SET(NSControl, NSControl, setAlignment, setAlignment, appkit_ce_NSTextAlignment, NSTextAlignment)
+
+ZEND_METHOD(NSControl, controlSize)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_return_enum(return_value, appkit_ce_NSControlSize, (zend_long) [SELF(NSControl) controlSize], false);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSControl, setControlSize)
+{
+	zend_object *size;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(size, appkit_ce_NSControlSize)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[SELF(NSControl) setControlSize:(NSControlSize) appkit_enum_value(size, 0)];
+	APPKIT_END
+}
+
 VOID_METHOD(NSControl, NSControl, sizeToFit, sizeToFit)
 SENDER_METHOD(NSControl, NSControl, performClick, performClick)
 ZEND_METHOD(NSControl, sendActionTo)
@@ -133,6 +157,8 @@ BOOL_GET(NSTextField, NSTextField, isEditable, isEditable)
 BOOL_SET(NSTextField, NSTextField, setEditable, setEditable)
 BOOL_GET(NSTextField, NSTextField, isBezeled, isBezeled)
 BOOL_SET(NSTextField, NSTextField, setBezeled, setBezeled)
+ANY_BOOL_GET(NSTextField, NSTextField, isBordered, isBordered)
+ANY_BOOL_SET(NSTextField, NSTextField, setBordered, setBordered)
 BOOL_GET(NSTextField, NSTextField, drawsBackground, drawsBackground)
 BOOL_SET(NSTextField, NSTextField, setDrawsBackground, setDrawsBackground)
 OBJ_GET(NSTextField, NSTextField, textColor, textColor)
@@ -161,6 +187,8 @@ TITLE_TARGET_ACTION(NSButton, NSButton, checkboxWithTitleTargetAction, checkboxW
 ENUM_SET(NSButton, NSButton, setButtonType, setButtonType, appkit_ce_NSButtonType, NSButtonType)
 STR_GET(NSButton, NSButton, title, title)
 STR_SET(NSButton, NSButton, setTitle, setTitle)
+ANY_OBJ_GET(NSButton, NSButton, attributedTitle, attributedTitle)
+ANY_OBJ_SET(NSButton, NSButton, setAttributedTitle, setAttributedTitle, appkit_ce_NSAttributedString, NSAttributedString *)
 ENUM_GET(NSButton, NSButton, state, state, appkit_ce_NSControlStateValue, true)
 ENUM_SET(NSButton, NSButton, setState, setState, appkit_ce_NSControlStateValue, NSControlStateValue)
 OBJ_GET(NSButton, NSButton, contentTintColor, contentTintColor)
@@ -594,6 +622,20 @@ ZEND_METHOD(NSImage, initWithCGImageSize)
 	APPKIT_END
 }
 ANY_SIZE_GET(NSImage, NSImage, size, size)
+ZEND_METHOD(NSImage, imageWithSystemSymbolNameAccessibilityDescription)
+{
+	zend_string *name, *description = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR(name)
+		Z_PARAM_STR_OR_NULL(description)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [CALLED imageWithSystemSymbolName:appkit_nsstring(name)
+			accessibilityDescription:(description != NULL ? appkit_nsstring(description) : nil)]);
+	APPKIT_END
+}
 
 /* NSAttributedString */
 ZEND_METHOD(NSAttributedString, initWithStringAttributes)
@@ -845,6 +887,34 @@ BOOL_SET(NSScrollView, NSScrollView, setDrawsBackground, setDrawsBackground)
 SIZE_GET(NSScrollView, NSScrollView, contentSize, contentSize)
 METHOD(NSScrollView, reflectScrolledClipView, PARSE_OBJ(appkit_ce_NSClipView), [SELF(NSScrollView) reflectScrolledClipView:(NSClipView *) APPKIT_ID(v)];)
 METHOD(NSScrollView, documentVisibleRect, PARSE_NONE, appkit_return_rect(return_value, [SELF(NSScrollView) documentVisibleRect]);)
+ANY_BOOL_GET(NSScrollView, NSScrollView, automaticallyAdjustsContentInsets, automaticallyAdjustsContentInsets)
+ANY_BOOL_SET(NSScrollView, NSScrollView, setAutomaticallyAdjustsContentInsets, setAutomaticallyAdjustsContentInsets)
+
+ZEND_METHOD(NSScrollView, contentInsets)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_return_edge_insets(return_value, [SELF(NSScrollView) contentInsets]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSScrollView, setContentInsets)
+{
+	zend_object *insets;
+	NSEdgeInsets value;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(insets, appkit_ce_NSEdgeInsets)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_edge_insets_from(insets, 1, &value)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		[SELF(NSScrollView) setContentInsets:value];
+	APPKIT_END
+}
 
 /* NSClipView */
 ZEND_METHOD(NSClipView, scrollToPoint)

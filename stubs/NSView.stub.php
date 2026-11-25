@@ -11,6 +11,14 @@ enum NSViewLayerContentsRedrawPolicy: int
     case CROSSFADE = 4;
 }
 
+/** NSGraphics.h */
+enum NSFocusRingType: int
+{
+    case DEFAULT = 0;
+    case NONE = 1;
+    case EXTERIOR = 2;
+}
+
 /** NS_OPTIONS: combine the values with |. */
 enum NSTrackingAreaOptions: int
 {
@@ -69,6 +77,27 @@ class NSView extends NSResponder
     public function identifier(): ?string {}
 
     public function setIdentifier(?string $identifier): void {}
+
+    public function toolTip(): ?string {}
+
+    public function setToolTip(?string $toolTip): void {}
+
+    public function focusRingType(): NSFocusRingType {}
+
+    public function setFocusRingType(NSFocusRingType $focusRingType): void {}
+
+    /** Whether the view cuts what it and its subviews draw at its bounds; a layer-backed view's layer masksToBounds follows it. */
+    public function clipsToBounds(): bool {}
+
+    public function setClipsToBounds(bool $clipsToBounds): void {}
+
+    /** @return NSGestureRecognizer[] */
+    public function gestureRecognizers(): array {}
+
+    /** The view retains the recognizer while it is attached. */
+    public function addGestureRecognizer(NSGestureRecognizer $gestureRecognizer): void {}
+
+    public function removeGestureRecognizer(NSGestureRecognizer $gestureRecognizer): void {}
 
     public function window(): ?NSWindow {}
 

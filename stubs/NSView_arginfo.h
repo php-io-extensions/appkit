@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 2014dd9c76784f6a3692f0f5d02dc460e834e608 */
+ * Stub hash: 8633f04b0180f0748e58d737ce01b6c275cccf04 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTrackingArea_initWithRectOptionsOwnerUserInfo, 0, 4, IS_STATIC, 0)
 	ZEND_ARG_OBJ_INFO(0, rect, NSRect, 0)
@@ -48,6 +48,35 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setIdentifier, 0, 1
 	ZEND_ARG_TYPE_INFO(0, identifier, IS_STRING, 1)
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_NSView_toolTip arginfo_class_NSView_identifier
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setToolTip, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, toolTip, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSView_focusRingType, 0, 0, NSFocusRingType, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setFocusRingType, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, focusRingType, NSFocusRingType, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_clipsToBounds, 0, 0, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setClipsToBounds, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, clipsToBounds, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_gestureRecognizers, 0, 0, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_addGestureRecognizer, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, gestureRecognizer, NSGestureRecognizer, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSView_removeGestureRecognizer arginfo_class_NSView_addGestureRecognizer
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSView_window, 0, 0, NSWindow, 1)
 ZEND_END_ARG_INFO()
 
@@ -77,11 +106,9 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSView_removeTrackingArea arginfo_class_NSView_addTrackingArea
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_isFlipped, 0, 0, _IS_BOOL, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_NSView_isFlipped arginfo_class_NSView_clipsToBounds
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_subviews, 0, 0, IS_ARRAY, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_NSView_subviews arginfo_class_NSView_gestureRecognizers
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_addSubview, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, view, NSView, 0)
@@ -94,15 +121,15 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setNeedsDisplay, 0,
 	ZEND_ARG_TYPE_INFO(0, flag, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_NSView_needsDisplay arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_needsDisplay arginfo_class_NSView_clipsToBounds
 
-#define arginfo_class_NSView_isHidden arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_isHidden arginfo_class_NSView_clipsToBounds
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setHidden, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, hidden, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_NSView_isHiddenOrHasHiddenAncestor arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_isHiddenOrHasHiddenAncestor arginfo_class_NSView_clipsToBounds
 
 #define arginfo_class_NSView_nextKeyView arginfo_class_NSView_superview
 
@@ -136,19 +163,19 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_scrollPoint, 0, 1, 
 	ZEND_ARG_OBJ_INFO(0, point, NSPoint, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_NSView_translatesAutoresizingMaskIntoConstraints arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_translatesAutoresizingMaskIntoConstraints arginfo_class_NSView_clipsToBounds
 
 #define arginfo_class_NSView_setTranslatesAutoresizingMaskIntoConstraints arginfo_class_NSView_setNeedsDisplay
 
-#define arginfo_class_NSView_wantsLayer arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_wantsLayer arginfo_class_NSView_clipsToBounds
 
 #define arginfo_class_NSView_setWantsLayer arginfo_class_NSView_setNeedsDisplay
 
-#define arginfo_class_NSView_wantsExtendedDynamicRangeOpenGLSurface arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_wantsExtendedDynamicRangeOpenGLSurface arginfo_class_NSView_clipsToBounds
 
 #define arginfo_class_NSView_setWantsExtendedDynamicRangeOpenGLSurface arginfo_class_NSView_setNeedsDisplay
 
-#define arginfo_class_NSView_wantsBestResolutionOpenGLSurface arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_wantsBestResolutionOpenGLSurface arginfo_class_NSView_clipsToBounds
 
 #define arginfo_class_NSView_setWantsBestResolutionOpenGLSurface arginfo_class_NSView_setNeedsDisplay
 
@@ -159,11 +186,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setLayer, 0, 1, IS_
 	ZEND_ARG_OBJ_INFO(0, layer, CALayer, 1)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_NSView_postsFrameChangedNotifications arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_postsFrameChangedNotifications arginfo_class_NSView_clipsToBounds
 
 #define arginfo_class_NSView_setPostsFrameChangedNotifications arginfo_class_NSView_setNeedsDisplay
 
-#define arginfo_class_NSView_postsBoundsChangedNotifications arginfo_class_NSView_isFlipped
+#define arginfo_class_NSView_postsBoundsChangedNotifications arginfo_class_NSView_clipsToBounds
 
 #define arginfo_class_NSView_setPostsBoundsChangedNotifications arginfo_class_NSView_setNeedsDisplay
 
@@ -229,6 +256,15 @@ ZEND_METHOD(NSView, setAlphaValue);
 ZEND_METHOD(NSView, animator);
 ZEND_METHOD(NSView, identifier);
 ZEND_METHOD(NSView, setIdentifier);
+ZEND_METHOD(NSView, toolTip);
+ZEND_METHOD(NSView, setToolTip);
+ZEND_METHOD(NSView, focusRingType);
+ZEND_METHOD(NSView, setFocusRingType);
+ZEND_METHOD(NSView, clipsToBounds);
+ZEND_METHOD(NSView, setClipsToBounds);
+ZEND_METHOD(NSView, gestureRecognizers);
+ZEND_METHOD(NSView, addGestureRecognizer);
+ZEND_METHOD(NSView, removeGestureRecognizer);
 ZEND_METHOD(NSView, window);
 ZEND_METHOD(NSView, menu);
 ZEND_METHOD(NSView, superview);
@@ -307,6 +343,15 @@ static const zend_function_entry class_NSView_methods[] = {
 	ZEND_ME(NSView, animator, arginfo_class_NSView_animator, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, identifier, arginfo_class_NSView_identifier, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, setIdentifier, arginfo_class_NSView_setIdentifier, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, toolTip, arginfo_class_NSView_toolTip, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, setToolTip, arginfo_class_NSView_setToolTip, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, focusRingType, arginfo_class_NSView_focusRingType, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, setFocusRingType, arginfo_class_NSView_setFocusRingType, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, clipsToBounds, arginfo_class_NSView_clipsToBounds, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, setClipsToBounds, arginfo_class_NSView_setClipsToBounds, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, gestureRecognizers, arginfo_class_NSView_gestureRecognizers, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, addGestureRecognizer, arginfo_class_NSView_addGestureRecognizer, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, removeGestureRecognizer, arginfo_class_NSView_removeGestureRecognizer, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, window, arginfo_class_NSView_window, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, menu, arginfo_class_NSView_menu, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, superview, arginfo_class_NSView_superview, ZEND_ACC_PUBLIC)
@@ -392,6 +437,25 @@ static zend_class_entry *register_class_NSViewLayerContentsRedrawPolicy(void)
 	zval enum_case_CROSSFADE_value;
 	ZVAL_LONG(&enum_case_CROSSFADE_value, 4);
 	zend_enum_add_case_cstr(class_entry, "CROSSFADE", &enum_case_CROSSFADE_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSFocusRingType(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("NSFocusRingType", IS_LONG, NULL);
+
+	zval enum_case_DEFAULT_value;
+	ZVAL_LONG(&enum_case_DEFAULT_value, 0);
+	zend_enum_add_case_cstr(class_entry, "DEFAULT", &enum_case_DEFAULT_value);
+
+	zval enum_case_NONE_value;
+	ZVAL_LONG(&enum_case_NONE_value, 1);
+	zend_enum_add_case_cstr(class_entry, "NONE", &enum_case_NONE_value);
+
+	zval enum_case_EXTERIOR_value;
+	ZVAL_LONG(&enum_case_EXTERIOR_value, 2);
+	zend_enum_add_case_cstr(class_entry, "EXTERIOR", &enum_case_EXTERIOR_value);
 
 	return class_entry;
 }
