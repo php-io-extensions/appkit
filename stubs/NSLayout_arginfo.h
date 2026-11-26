@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 1a0f83e8248cb94a2b5aa75e8277ccf7985cade2 */
+ * Stub hash: 2a66bfecbf1f03457f9bed6451f3dc0cfe6f5723 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_NSEdgeInsets___construct, 0, 0, 4)
 	ZEND_ARG_TYPE_INFO(0, top, IS_DOUBLE, 0)
@@ -32,6 +32,17 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_NSLayoutDimension_constraintGreaterThanOrEqualToConstant arginfo_class_NSLayoutDimension_constraintEqualToConstant
 
 #define arginfo_class_NSLayoutDimension_constraintLessThanOrEqualToConstant arginfo_class_NSLayoutDimension_constraintEqualToConstant
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSLayoutDimension_constraintEqualToAnchorMultiplier, 0, 2, NSLayoutConstraint, 0)
+	ZEND_ARG_OBJ_INFO(0, anchor, NSLayoutDimension, 0)
+	ZEND_ARG_TYPE_INFO(0, m, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSLayoutDimension_constraintEqualToAnchorMultiplierConstant, 0, 3, NSLayoutConstraint, 0)
+	ZEND_ARG_OBJ_INFO(0, anchor, NSLayoutDimension, 0)
+	ZEND_ARG_TYPE_INFO(0, m, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, c, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSLayoutConstraint_activateConstraints, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, constraints, IS_ARRAY, 0)
@@ -69,6 +80,8 @@ ZEND_METHOD(NSLayoutAnchor, constraintLessThanOrEqualToAnchorConstant);
 ZEND_METHOD(NSLayoutDimension, constraintEqualToConstant);
 ZEND_METHOD(NSLayoutDimension, constraintGreaterThanOrEqualToConstant);
 ZEND_METHOD(NSLayoutDimension, constraintLessThanOrEqualToConstant);
+ZEND_METHOD(NSLayoutDimension, constraintEqualToAnchorMultiplier);
+ZEND_METHOD(NSLayoutDimension, constraintEqualToAnchorMultiplierConstant);
 ZEND_METHOD(NSLayoutConstraint, activateConstraints);
 ZEND_METHOD(NSLayoutConstraint, deactivateConstraints);
 ZEND_METHOD(NSLayoutConstraint, isActive);
@@ -97,6 +110,8 @@ static const zend_function_entry class_NSLayoutDimension_methods[] = {
 	ZEND_ME(NSLayoutDimension, constraintEqualToConstant, arginfo_class_NSLayoutDimension_constraintEqualToConstant, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSLayoutDimension, constraintGreaterThanOrEqualToConstant, arginfo_class_NSLayoutDimension_constraintGreaterThanOrEqualToConstant, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSLayoutDimension, constraintLessThanOrEqualToConstant, arginfo_class_NSLayoutDimension_constraintLessThanOrEqualToConstant, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSLayoutDimension, constraintEqualToAnchorMultiplier, arginfo_class_NSLayoutDimension_constraintEqualToAnchorMultiplier, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSLayoutDimension, constraintEqualToAnchorMultiplierConstant, arginfo_class_NSLayoutDimension_constraintEqualToAnchorMultiplierConstant, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

@@ -157,6 +157,7 @@ extern zend_class_entry *appkit_ce_NSSegmentDistribution;
 extern zend_class_entry *appkit_ce_NSSlider;
 extern zend_class_entry *appkit_ce_NSPopUpButton;
 extern zend_class_entry *appkit_ce_NSCellImagePosition;
+extern zend_class_entry *appkit_ce_NSBezelStyle;
 extern zend_class_entry *appkit_ce_NSComboBox;
 extern zend_class_entry *appkit_ce_NSControlSize;
 extern zend_class_entry *appkit_ce_NSScrollerStyle;

@@ -519,6 +519,89 @@ it('gives a button an image, an image position and no bezel', function (): void 
     expect($button->image())->toBeNull();
 });
 
+it('round-trips a button\'s bezel style; the help bezel sizes the button as a square', function (): void {
+    $button = NSButton::buttonWithTitleTargetAction('', null, null);
+    $initial = $button->bezelStyle();
+    $plain = $button->intrinsicContentSize();
+
+    $button->setBezelStyle(NSBezelStyle::HELP_BUTTON);
+    $help = $button->intrinsicContentSize();
+
+    expect($button->bezelStyle())->toBe(NSBezelStyle::HELP_BUTTON)
+        ->and($help->width)->toBeGreaterThan(0.0)
+        ->and($help->width)->toBe($help->height)
+        ->and([$help->width, $help->height])->not->toBe([$plain->width, $plain->height]);
+
+    $button->setBezelStyle($initial);
+    expect($button->bezelStyle())->toBe($initial);
+});
+
+it('round-trips a button\'s image-hugs-title flag', function (): void {
+    $button = NSButton::buttonWithTitleTargetAction('Open', null, null);
+    $initial = $button->imageHugsTitle();
+
+    $button->setImageHugsTitle(! $initial);
+    expect($button->imageHugsTitle())->toBe(! $initial);
+
+    $button->setImageHugsTitle($initial);
+    expect($button->imageHugsTitle())->toBe($initial);
+});
+
+/** The rightmost x (pixels) of blue image pixels in a BMP screenshot of the window, and the bitmap's width. */
+function controlsBlueRightEdge(NSWindow $window): ?array
+{
+    $file = tempnam(sys_get_temp_dir(), 'hug').'.bmp';
+    exec('screencapture -x -o -t bmp -l'.$window->windowNumber().' '.escapeshellarg($file).' 2>/dev/null');
+    $bmp = is_file($file) ? file_get_contents($file) : false;
+    @unlink($file);
+    if ($bmp === false || strlen($bmp) < 54) {
+        return null;
+    }
+    $header = unpack('Voffset/x4/Vwidth/lheight/x2/vbpp', substr($bmp, 10, 22));
+    $bytes = intdiv($header['bpp'], 8);
+    $stride = (int) (ceil($header['width'] * $bytes / 4) * 4);
+    $right = -1;
+    for ($row = 0; $row < abs($header['height']); $row++) {
+        $line = substr($bmp, $header['offset'] + $row * $stride, $header['width'] * $bytes);
+        for ($x = $header['width'] - 1; $x > $right; $x--) {
+            [$b, $g, $r] = [ord($line[$x * $bytes]), ord($line[$x * $bytes + 1]), ord($line[$x * $bytes + 2])];
+            if ($b > 180 && $r < 100 && $b - $r > 100) {
+                $right = $x;
+                break;
+            }
+        }
+    }
+
+    return [$right, $header['width']];
+}
+
+it('groups a trailing image with the title when the button is wider than its content', function (): void {
+    $app = NSApplication::sharedApplication();
+    $window = newWindow(400, 60);
+    $button = NSButton::buttonWithTitleTargetAction('Open', null, null);
+    $button->setBordered(false);
+    $button->setImage(controlsImage(32, 16.0));
+    $button->setImagePosition(NSCellImagePosition::IMAGE_TRAILING);
+    $window->setContentView($button);
+    $window->makeKeyAndOrderFront(null);
+    $button->setImageHugsTitle(false);
+    pumpUntil($app, fn () => false, 0.6);
+    $off = controlsBlueRightEdge($window);
+    $button->setImageHugsTitle(true);
+    $button->setNeedsDisplay(true);
+    pumpUntil($app, fn () => false, 0.6);
+    $on = controlsBlueRightEdge($window);
+    $window->close();
+
+    if ($off === null || $on === null || $off[0] < 0) {
+        $this->markTestSkipped('no window screenshot available');
+    }
+    // Off: the image is at the trailing edge. On: it sits beside the centred title, far from it.
+    expect($off[0])->toBeGreaterThan($off[1] - 6)
+        ->and($on[0])->toBeLessThan($on[1] / 2 + 80)
+        ->and($on[0])->toBeGreaterThan(0);
+});
+
 it('draws a pull-down flat: a pop-up button is a button', function (): void {
     $pull = NSPopUpButton::initWithFramePullsDown(new NSRect(0.0, 0.0, 150.0, 30.0), true);
     $pull->setBordered(false);

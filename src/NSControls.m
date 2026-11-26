@@ -22,6 +22,10 @@ _Static_assert(NSTextBlockWidth == 0 && NSTextBlockMinimumWidth == 1 && NSTextBl
 _Static_assert(NSBoxPrimary == 0 && NSBoxSeparator == 2 && NSBoxCustom == 4, "NSBoxType values moved");
 _Static_assert(NSNoImage == 0 && NSImageOnly == 1 && NSImageLeft == 2 && NSImageRight == 3 && NSImageBelow == 4
 	&& NSImageAbove == 5 && NSImageOverlaps == 6 && NSImageLeading == 7 && NSImageTrailing == 8, "NSCellImagePosition values moved");
+/* NSBezelStyleAutomatic (0) is macOS 14 API: not named here, below the deployment target. */
+_Static_assert(NSBezelStylePush == 1 && NSBezelStyleFlexiblePush == 2 && NSBezelStyleDisclosure == 5 && NSBezelStyleCircular == 7
+	&& NSBezelStyleHelpButton == 9 && NSBezelStyleSmallSquare == 10 && NSBezelStyleToolbar == 11 && NSBezelStyleAccessoryBarAction == 12
+	&& NSBezelStyleAccessoryBar == 13 && NSBezelStylePushDisclosure == 14 && NSBezelStyleBadge == 15, "NSBezelStyle values moved");
 _Static_assert(NSControlSizeRegular == 0 && NSControlSizeSmall == 1 && NSControlSizeMini == 2 && NSControlSizeLarge == 3, "NSControlSize values moved");
 _Static_assert(NSScrollerStyleLegacy == 0 && NSScrollerStyleOverlay == 1, "NSScrollerStyle values moved");
 _Static_assert(NSScrollerNoPart == 0 && NSScrollerDecrementPage == 1 && NSScrollerKnob == 2 && NSScrollerIncrementPage == 3
@@ -50,6 +54,7 @@ void appkit_register_NSControls(int module_number)
 	appkit_ce_NSTextBlockDimension = register_class_NSTextBlockDimension();
 	register_class_NSUnderlineStyle();
 	appkit_ce_NSCellImagePosition = register_class_NSCellImagePosition();
+	appkit_ce_NSBezelStyle = register_class_NSBezelStyle();
 	appkit_ce_NSControlSize = register_class_NSControlSize();
 	appkit_ce_NSScrollerStyle = register_class_NSScrollerStyle();
 	appkit_ce_NSScrollerPart = register_class_NSScrollerPart();
@@ -200,6 +205,10 @@ ENUM_GET(NSButton, NSButton, imagePosition, imagePosition, appkit_ce_NSCellImage
 ENUM_SET(NSButton, NSButton, setImagePosition, setImagePosition, appkit_ce_NSCellImagePosition, NSCellImagePosition) /* binding:main-thread-nsbutton-set-image-position */
 BOOL_GET(NSButton, NSButton, isBordered, isBordered) /* binding:main-thread-nsbutton-is-bordered */
 BOOL_SET(NSButton, NSButton, setBordered, setBordered) /* binding:main-thread-nsbutton-set-bordered */
+ANY_BOOL_GET(NSButton, NSButton, imageHugsTitle, imageHugsTitle)
+ANY_BOOL_SET(NSButton, NSButton, setImageHugsTitle, setImageHugsTitle)
+ANY_ENUM_GET(NSButton, NSButton, bezelStyle, bezelStyle, appkit_ce_NSBezelStyle, false)
+ANY_ENUM_SET(NSButton, NSButton, setBezelStyle, setBezelStyle, appkit_ce_NSBezelStyle, NSBezelStyle)
 OBJ_SET_OR_NULL(NSButton, NSButton, setContentTintColor, setContentTintColor, appkit_ce_NSColor, NSColor *)
 
 /* NSSwitch */

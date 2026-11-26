@@ -40,6 +40,40 @@ it('constrains a subview to its superview with anchors', function (): void {
     expect($host->subviews())->toBe([]);
 });
 
+it('ties a height to a width by a multiplier, and with a constant, in one layout pass', function (): void {
+    $host = NSView::initWithFrame(new NSRect(0, 0, 400, 300));
+    $child = NSView::initWithFrame(new NSRect(0, 0, 10, 10));
+    $child->setTranslatesAutoresizingMaskIntoConstraints(false);
+    $host->addSubview($child);
+    $width = $child->widthAnchor()->constraintEqualToConstant(240.0);
+    $ratio = $child->heightAnchor()->constraintEqualToAnchorMultiplier($child->widthAnchor(), 0.5);
+
+    NSLayoutConstraint::activateConstraints([
+        $child->leadingAnchor()->constraintEqualToAnchor($host->leadingAnchor()),
+        $child->topAnchor()->constraintEqualToAnchor($host->topAnchor()),
+        $width,
+        $ratio,
+    ]);
+    $host->layoutSubtreeIfNeeded();
+
+    expect($ratio)->toBeInstanceOf(NSLayoutConstraint::class)
+        ->and([$child->frame()->width, $child->frame()->height])->toBe([240.0, 120.0]);
+
+    // The height follows a new width in the next pass.
+    $width->setConstant(300.0);
+    $host->layoutSubtreeIfNeeded();
+    expect([$child->frame()->width, $child->frame()->height])->toBe([300.0, 150.0]);
+
+    NSLayoutConstraint::deactivateConstraints([$ratio]);
+    $offset = $child->heightAnchor()->constraintEqualToAnchorMultiplierConstant($child->widthAnchor(), 0.5, 10.0);
+    NSLayoutConstraint::activateConstraints([$offset]);
+    $host->layoutSubtreeIfNeeded();
+
+    expect([$child->frame()->width, $child->frame()->height])->toBe([300.0, 160.0])
+        ->and($offset->constant())->toBe(10.0)
+        ->and(fn () => $child->heightAnchor()->constraintEqualToAnchorMultiplier($child->leadingAnchor(), 0.5))->toThrow(TypeError::class);
+});
+
 it('reads insets, colors and fonts back', function (): void {
     $insets = new NSEdgeInsets(1.0, 2.0, 3.0, 4.0);
     $color = NSColor::colorWithRedGreenBlueAlpha(0.25, 0.5, 0.75, 1.0);

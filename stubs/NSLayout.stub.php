@@ -43,6 +43,12 @@ class NSLayoutDimension extends NSLayoutAnchor
     public function constraintGreaterThanOrEqualToConstant(float $c): NSLayoutConstraint {}
 
     public function constraintLessThanOrEqualToConstant(float $c): NSLayoutConstraint {}
+
+    /** constraintEqualToAnchor:multiplier:: this dimension = $anchor × $m (inactive). */
+    public function constraintEqualToAnchorMultiplier(NSLayoutDimension $anchor, float $m): NSLayoutConstraint {}
+
+    /** constraintEqualToAnchor:multiplier:constant:: this dimension = $anchor × $m + $c (inactive). */
+    public function constraintEqualToAnchorMultiplierConstant(NSLayoutDimension $anchor, float $m, float $c): NSLayoutConstraint {}
 }
 
 /**

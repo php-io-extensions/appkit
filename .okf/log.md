@@ -1,6 +1,14 @@
 # Log
 
+## 2026-11-26
+
+* `NSButton` bezelStyle / setBezelStyle: and the `NSBezelStyle` enum (the SDK's current names; the deprecated aliases share their values and are left out; `AUTOMATIC` is not in the static assert, being macOS 14 API). Passed straight through, as imageHugsTitle. Measured: the help bezel makes the button's intrinsic size a square, other than the push button's. `tests/ControlsTest.php` (one case; 94 passed with `SurfaceTest`, NTS and ZTS). SUPPORT.md: 851 / 7210.
+
 ## 2026-11-25
+
+* `NSButton` imageHugsTitle / setImageHugsTitle:, passed straight through (no main-thread gate: such a gate is a refusal and needs a `sites` entry and probe of its own). Measured: a borderless 108-wide button with a trailing symbol and a 76-wide intrinsic size lays its title at x 0..91 and image at 93..108 with the flag off, title 18..73 and image 75..90 with it on. `tests/ControlsTest.php`: the flag round-trips; in a window screenshot a trailing image is at the right edge off, and beside the centred title on. NTS and ZTS. [surface](api/surface.md)
+
+* `NSLayoutDimension` constraintEqualToAnchor:multiplier: and constraintEqualToAnchor:multiplier:constant:, the anchor an `NSLayoutDimension` (another kind is a TypeError). No main-thread gate: such a gate is a refusal and needs a `sites` entry and probe of its own. Measured: height = width × 0.5 lays out 240 wide as 120 high in one `layoutSubtreeIfNeeded`, follows a new width (300 → 150), and with constant 10 gives 160. `tests/LayoutTest.php`. NTS and ZTS. [surface](api/surface.md)
 
 * `NSGestureRecognizer` and `NSClickGestureRecognizer` (new stub and `src/NSGestureRecognizer.m`): initWithTarget:action: (static, the called class), isEnabled / setEnabled:, state (enum `NSGestureRecognizerState`, `_Static_assert`-checked; Recognized is Ended's alias and no case), delaysPrimaryMouseButtonEvents / setDelaysPrimaryMouseButtonEvents:, locationInView:, view; buttonMask / setButtonMask:, numberOfClicksRequired / setNumberOfClicksRequired:. `NSView` gestureRecognizers, addGestureRecognizer:, removeGestureRecognizer:. `NSAnimationContext` timingFunction / setTimingFunction:. `CAMediaTimingFunction` (new stub and `src/CAMediaTimingFunction.m`): +functionWithName: with the five `kCAMediaTimingFunction*` names, +functionWithControlPoints::::. No main-thread gate on any. Measured: a posted left click on a view fires its click recognizer's ObjCTarget with the recognizer, in state ENDED and with the click's location; afterwards it is POSSIBLE and its location 0,0. A new click recognizer delays the left press (YES; the header comment says NO), so a click on a button inside its view goes to the recognizer and not the button; with NO the button acts and the recognizer does not (the same in a Swift AppKit app). An unknown timing function name raises CAMediaTimingFunctionInvalid. `tests/GestureTest.php`, `tests/AnimationTest.php`, `tests/SurfaceTest.php`. NTS and ZTS. [surface](api/surface.md)
 

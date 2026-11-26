@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5a05255536e2d49ea3900492305a484080946432 */
+ * Stub hash: b6d636fc13d06d72067a722c4d1fac2a857b6338 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_isEnabled, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -235,6 +235,19 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_NSButton_isBordered arginfo_class_NSControl_isEnabled
 
 #define arginfo_class_NSButton_setBordered arginfo_class_NSTextField_setBordered
+
+#define arginfo_class_NSButton_imageHugsTitle arginfo_class_NSControl_isEnabled
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_setImageHugsTitle, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, imageHugsTitle, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSButton_bezelStyle, 0, 0, NSBezelStyle, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_setBezelStyle, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, bezelStyle, NSBezelStyle, 0)
+ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSSwitch_state arginfo_class_NSButton_state
 
@@ -825,6 +838,10 @@ ZEND_METHOD(NSButton, imagePosition);
 ZEND_METHOD(NSButton, setImagePosition);
 ZEND_METHOD(NSButton, isBordered);
 ZEND_METHOD(NSButton, setBordered);
+ZEND_METHOD(NSButton, imageHugsTitle);
+ZEND_METHOD(NSButton, setImageHugsTitle);
+ZEND_METHOD(NSButton, bezelStyle);
+ZEND_METHOD(NSButton, setBezelStyle);
 ZEND_METHOD(NSSwitch, state);
 ZEND_METHOD(NSSwitch, setState);
 ZEND_METHOD(NSSegmentedControl, segmentCount);
@@ -1075,6 +1092,10 @@ static const zend_function_entry class_NSButton_methods[] = {
 	ZEND_ME(NSButton, setImagePosition, arginfo_class_NSButton_setImagePosition, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, isBordered, arginfo_class_NSButton_isBordered, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, setBordered, arginfo_class_NSButton_setBordered, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSButton, imageHugsTitle, arginfo_class_NSButton_imageHugsTitle, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSButton, setImageHugsTitle, arginfo_class_NSButton_setImageHugsTitle, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSButton, bezelStyle, arginfo_class_NSButton_bezelStyle, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSButton, setBezelStyle, arginfo_class_NSButton_setBezelStyle, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -1598,6 +1619,61 @@ static zend_class_entry *register_class_NSButton(zend_class_entry *class_entry_N
 
 	INIT_CLASS_ENTRY(ce, "NSButton", class_NSButton_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSControl, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSBezelStyle(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("NSBezelStyle", IS_LONG, NULL);
+
+	zval enum_case_AUTOMATIC_value;
+	ZVAL_LONG(&enum_case_AUTOMATIC_value, 0);
+	zend_enum_add_case_cstr(class_entry, "AUTOMATIC", &enum_case_AUTOMATIC_value);
+
+	zval enum_case_PUSH_value;
+	ZVAL_LONG(&enum_case_PUSH_value, 1);
+	zend_enum_add_case_cstr(class_entry, "PUSH", &enum_case_PUSH_value);
+
+	zval enum_case_FLEXIBLE_PUSH_value;
+	ZVAL_LONG(&enum_case_FLEXIBLE_PUSH_value, 2);
+	zend_enum_add_case_cstr(class_entry, "FLEXIBLE_PUSH", &enum_case_FLEXIBLE_PUSH_value);
+
+	zval enum_case_DISCLOSURE_value;
+	ZVAL_LONG(&enum_case_DISCLOSURE_value, 5);
+	zend_enum_add_case_cstr(class_entry, "DISCLOSURE", &enum_case_DISCLOSURE_value);
+
+	zval enum_case_CIRCULAR_value;
+	ZVAL_LONG(&enum_case_CIRCULAR_value, 7);
+	zend_enum_add_case_cstr(class_entry, "CIRCULAR", &enum_case_CIRCULAR_value);
+
+	zval enum_case_HELP_BUTTON_value;
+	ZVAL_LONG(&enum_case_HELP_BUTTON_value, 9);
+	zend_enum_add_case_cstr(class_entry, "HELP_BUTTON", &enum_case_HELP_BUTTON_value);
+
+	zval enum_case_SMALL_SQUARE_value;
+	ZVAL_LONG(&enum_case_SMALL_SQUARE_value, 10);
+	zend_enum_add_case_cstr(class_entry, "SMALL_SQUARE", &enum_case_SMALL_SQUARE_value);
+
+	zval enum_case_TOOLBAR_value;
+	ZVAL_LONG(&enum_case_TOOLBAR_value, 11);
+	zend_enum_add_case_cstr(class_entry, "TOOLBAR", &enum_case_TOOLBAR_value);
+
+	zval enum_case_ACCESSORY_BAR_ACTION_value;
+	ZVAL_LONG(&enum_case_ACCESSORY_BAR_ACTION_value, 12);
+	zend_enum_add_case_cstr(class_entry, "ACCESSORY_BAR_ACTION", &enum_case_ACCESSORY_BAR_ACTION_value);
+
+	zval enum_case_ACCESSORY_BAR_value;
+	ZVAL_LONG(&enum_case_ACCESSORY_BAR_value, 13);
+	zend_enum_add_case_cstr(class_entry, "ACCESSORY_BAR", &enum_case_ACCESSORY_BAR_value);
+
+	zval enum_case_PUSH_DISCLOSURE_value;
+	ZVAL_LONG(&enum_case_PUSH_DISCLOSURE_value, 14);
+	zend_enum_add_case_cstr(class_entry, "PUSH_DISCLOSURE", &enum_case_PUSH_DISCLOSURE_value);
+
+	zval enum_case_BADGE_value;
+	ZVAL_LONG(&enum_case_BADGE_value, 15);
+	zend_enum_add_case_cstr(class_entry, "BADGE", &enum_case_BADGE_value);
 
 	return class_entry;
 }

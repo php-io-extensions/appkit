@@ -165,6 +165,38 @@ ZEND_METHOD(NSLayoutDimension, constraintLessThanOrEqualToConstant)
 	APPKIT_END
 }
 
+ZEND_METHOD(NSLayoutDimension, constraintEqualToAnchorMultiplier)
+{
+	zend_object *anchor;
+	double multiplier;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(anchor, appkit_ce_NSLayoutDimension)
+		Z_PARAM_DOUBLE(multiplier)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [(NSLayoutDimension *) THIS_ANCHOR constraintEqualToAnchor:(NSLayoutDimension *) APPKIT_ID(anchor) multiplier:multiplier]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSLayoutDimension, constraintEqualToAnchorMultiplierConstant)
+{
+	zend_object *anchor;
+	double multiplier;
+	double constant;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(anchor, appkit_ce_NSLayoutDimension)
+		Z_PARAM_DOUBLE(multiplier)
+		Z_PARAM_DOUBLE(constant)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [(NSLayoutDimension *) THIS_ANCHOR constraintEqualToAnchor:(NSLayoutDimension *) APPKIT_ID(anchor) multiplier:multiplier constant:constant]);
+	APPKIT_END
+}
+
 /* A PHP array of NSLayoutConstraint wrappers as an autoreleased NSArray; nil after a type error. */
 static NSArray *appkit_constraints_from(HashTable *ht, uint32_t arg_num)
 {

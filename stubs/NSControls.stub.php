@@ -352,6 +352,31 @@ class NSButton extends NSControl
     public function isBordered(): bool {}
 
     public function setBordered(bool $bordered): void {}
+
+    public function imageHugsTitle(): bool {}
+
+    public function setImageHugsTitle(bool $imageHugsTitle): void {}
+
+    public function bezelStyle(): NSBezelStyle {}
+
+    public function setBezelStyle(NSBezelStyle $bezelStyle): void {}
+}
+
+/** The deprecated aliases (ROUNDED, TEXTURED_ROUNDED and the rest) share these values and are left out. */
+enum NSBezelStyle: int
+{
+    case AUTOMATIC = 0;
+    case PUSH = 1;
+    case FLEXIBLE_PUSH = 2;
+    case DISCLOSURE = 5;
+    case CIRCULAR = 7;
+    case HELP_BUTTON = 9;
+    case SMALL_SQUARE = 10;
+    case TOOLBAR = 11;
+    case ACCESSORY_BAR_ACTION = 12;
+    case ACCESSORY_BAR = 13;
+    case PUSH_DISCLOSURE = 14;
+    case BADGE = 15;
 }
 
 enum NSCellImagePosition: int
