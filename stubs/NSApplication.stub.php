@@ -87,4 +87,9 @@ class NSApplication extends NSResponder
 
     /** setApplicationIconImage:; null restores the bundle's icon. */
     public function setApplicationIconImage(?NSImage $image): void {}
+
+    /** The appearance every window of the application draws in; null follows the system's. */
+    public function appearance(): ?NSAppearance {}
+
+    public function setAppearance(?NSAppearance $appearance): void {}
 }

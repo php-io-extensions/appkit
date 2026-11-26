@@ -5,7 +5,7 @@ description: Classes, enums and constants ext-appkit binds, each method one AppK
 resource: stubs/
 tags: [appkit, corefoundation, api]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-25T20:55:00Z }
+generated: { by: claude-opus/5.5, at: 2026-11-26T04:20:00Z }
 sources:
   - id: stubs
     resource: stubs/
@@ -114,6 +114,7 @@ Naming, all fixed:
 | `NSGestureRecognizer`, `NSClickGestureRecognizer` (enum `NSGestureRecognizerState`, POSSIBLE … FAILED; RECOGNIZED is ENDED's other name, not a case) | static initWithTarget:action: (allocates the called class; the target is not retained: keep it, as for a control), isEnabled (+set), state, delaysPrimaryMouseButtonEvents (+set), locationInView: (nullable view: window base coordinates), view; click: buttonMask (+set, bit 0 left), numberOfClicksRequired (+set). The action runs on the next turn of the run loop with the recognizer as sender, in state ENDED, with locationInView: answering the click; after it, the recognizer is POSSIBLE again and locationInView: answers 0,0. A new click recognizer delays the left press (YES, though the header says NO by default), so a click on a button inside its view goes to the recognizer and the button's action does not run; with NO, the button takes it and the recognizer does not act. Measured with posted mouse-down/up NSEvents (the same in a Swift AppKit app) |
 | `NSTimer` | +scheduledTimerWithTimeInterval:target:selector:userInfo:repeats: (Foundation NSTimer.h:18; fires in the default mode), +timerWithTimeInterval:target:selector:userInfo:repeats: (NSTimer.h:16; on no loop until `NSRunLoop::addTimerForMode()`, which in `NSRunLoopCommonModes` also fires in a modal session), invalidate, isValid. Give an `ObjCTarget` and `ObjCTarget::ACTION` to call PHP; the timer is the argument |
 | `NSRunLoop` timers | addTimer:forMode: (NSRunLoop.h:25) as `addTimerForMode()` |
+| `NSAppearance` | appearanceNamed:, name; any thread. Constants `NSAppearanceNameAqua`, `NSAppearanceNameDarkAqua`. `NSApplication` appearance (+ setAppearance:; null follows the system's), no main-thread gate: that is a refusal and needs a `sites` entry and probe of its own |
 | `NSApplication` modal | stopModalWithCode: (NSApplication.h:257), modalWindow (NSApplication.h:259, null outside a modal session) |
 | `CFType` | CFGetTypeID, CFHash, CFCopyDescription (`copyDescription()`); `pointer()` |
 | `CFAllocator` | CFAllocatorGetDefault; every `?CFAllocator` param takes it or null |

@@ -386,6 +386,28 @@ ZEND_METHOD(NSApplication, applicationIconImage)
 	APPKIT_END
 }
 
+ZEND_METHOD(NSApplication, appearance)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [THIS_APP appearance]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSApplication, setAppearance)
+{
+	zend_object *appearance = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(appearance, appkit_ce_NSAppearance)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_APP setAppearance:appearance != NULL ? (NSAppearance *) APPKIT_ID(appearance) : nil];
+	APPKIT_END
+}
+
 ZEND_METHOD(NSApplication, requestUserAttention)
 {
 	zend_object *type;

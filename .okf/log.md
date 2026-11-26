@@ -2,6 +2,8 @@
 
 ## 2026-11-26
 
+* `NSAppearance` (`appearanceNamed:`, `name`), the constants `NSAppearanceNameAqua` and `NSAppearanceNameDarkAqua`, and `NSApplication` `appearance` / `setAppearance:` (null clears it), passed straight through; no main-thread gate (a refusal needs a `sites` entry and probe of its own). `tests/AppearanceTest.php`. [surface](api/surface.md)
+
 * `NSButton` bezelStyle / setBezelStyle: and the `NSBezelStyle` enum (the SDK's current names; the deprecated aliases share their values and are left out; `AUTOMATIC` is not in the static assert, being macOS 14 API). Passed straight through, as imageHugsTitle. Measured: the help bezel makes the button's intrinsic size a square, other than the push button's. `tests/ControlsTest.php` (one case; 94 passed with `SurfaceTest`, NTS and ZTS). SUPPORT.md: 851 / 7210.
 
 ## 2026-11-25

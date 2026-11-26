@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 93e968027397791e4bddb11d1fb0822f0f3e754c */
+ * Stub hash: 793a4fecad8fc7d8f858b2a0a16c184249f439dc */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSApplication_sharedApplication, 0, 0, NSApplication, 0)
 ZEND_END_ARG_INFO()
@@ -108,6 +108,13 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSApplication_setApplicati
 	ZEND_ARG_OBJ_INFO(0, image, NSImage, 1)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSApplication_appearance, 0, 0, NSAppearance, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSApplication_setAppearance, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, appearance, NSAppearance, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(NSApplication, sharedApplication);
 ZEND_METHOD(NSApplication, finishLaunching);
 ZEND_METHOD(NSApplication, run);
@@ -140,6 +147,8 @@ ZEND_METHOD(NSApplication, applicationIconImage);
 ZEND_METHOD(NSApplication, requestUserAttention);
 ZEND_METHOD(NSApplication, cancelUserAttentionRequest);
 ZEND_METHOD(NSApplication, setApplicationIconImage);
+ZEND_METHOD(NSApplication, appearance);
+ZEND_METHOD(NSApplication, setAppearance);
 
 static const zend_function_entry class_NSApplication_methods[] = {
 	ZEND_ME(NSApplication, sharedApplication, arginfo_class_NSApplication_sharedApplication, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -174,6 +183,8 @@ static const zend_function_entry class_NSApplication_methods[] = {
 	ZEND_ME(NSApplication, requestUserAttention, arginfo_class_NSApplication_requestUserAttention, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSApplication, cancelUserAttentionRequest, arginfo_class_NSApplication_cancelUserAttentionRequest, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSApplication, setApplicationIconImage, arginfo_class_NSApplication_setApplicationIconImage, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSApplication, appearance, arginfo_class_NSApplication_appearance, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSApplication, setAppearance, arginfo_class_NSApplication_setAppearance, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
