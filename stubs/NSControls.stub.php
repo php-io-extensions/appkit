@@ -211,6 +211,9 @@ class NSControl extends NSView
     public function refusesFirstResponder(): bool {}
 
     public function setRefusesFirstResponder(bool $refusesFirstResponder): void {}
+
+    /** The control's cell; null for a control that has none. */
+    public function cell(): ?NSCell {}
 }
 
 /**
@@ -708,6 +711,9 @@ class NSImage extends NSObject
     public static function imageWithSystemSymbolNameAccessibilityDescription(string $name, ?string $description): ?static {}
 
     public function size(): NSSize {}
+
+    /** The size it is drawn at, in points; its pixels stay as they are. */
+    public function setSize(NSSize $size): void {}
 }
 
 /**

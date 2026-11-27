@@ -135,6 +135,7 @@ ZEND_METHOD(NSControl, setControlSize)
 
 VOID_METHOD(NSControl, NSControl, sizeToFit, sizeToFit)
 SENDER_METHOD(NSControl, NSControl, performClick, performClick)
+ANY_OBJ_GET(NSControl, NSControl, cell, cell)
 ZEND_METHOD(NSControl, sendActionTo)
 {
 	zend_string *action = NULL;
@@ -631,6 +632,22 @@ ZEND_METHOD(NSImage, initWithCGImageSize)
 	APPKIT_END
 }
 ANY_SIZE_GET(NSImage, NSImage, size, size)
+ZEND_METHOD(NSImage, setSize)
+{
+	zend_object *size_obj;
+	NSSize size;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(size_obj, appkit_ce_NSSize)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_size_from(size_obj, 1, &size)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		[SELF(NSImage) setSize:size];
+	APPKIT_END
+}
 ZEND_METHOD(NSImage, imageWithSystemSymbolNameAccessibilityDescription)
 {
 	zend_string *name, *description = NULL;

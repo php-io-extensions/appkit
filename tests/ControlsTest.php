@@ -109,6 +109,30 @@ it('flips a switch', function (): void {
     expect($switch->state())->toBe(NSControlStateValue::ON);
 });
 
+it('tracks a slider\'s cell one step at a time, without sending the action', function (): void {
+    $fired = 0;
+    $target = new ObjCTarget(function () use (&$fired): void {
+        $fired++;
+    });
+    $slider = NSSlider::sliderWithValueMinValueMaxValueTargetAction(100.0, 100.0, 300.0, $target, ObjCTarget::ACTION);
+    $slider->setContinuous(true);
+    $slider->setFrame(new NSRect(0, 0, 200, 24));
+    $cell = $slider->cell();
+
+    $started = $cell->startTrackingAtInView(new NSPoint(12.0, 12.0), $slider);
+    $continues = $cell->continueTrackingAtInView(new NSPoint(12.0, 12.0), new NSPoint(100.0, 12.0), $slider);
+    $midway = $slider->doubleValue();
+    $cell->continueTrackingAtInView(new NSPoint(100.0, 12.0), new NSPoint(400.0, 12.0), $slider);
+    $cell->stopTrackingAtInViewMouseIsUp(new NSPoint(400.0, 12.0), new NSPoint(400.0, 12.0), $slider, true);
+
+    expect($cell)->toBeInstanceOf(NSCell::class)
+        ->and($started)->toBeTrue()
+        ->and($continues)->toBeTrue()
+        ->and($midway)->toBeGreaterThan(150.0)->toBeLessThan(250.0)
+        ->and($slider->doubleValue())->toBe(300.0)
+        ->and($fired)->toBe(0);
+});
+
 it('slides a value between its bounds', function (): void {
     $target = new ObjCTarget(fn () => null);
     $slider = NSSlider::sliderWithValueMinValueMaxValueTargetAction(5.0, 0.0, 10.0, $target, ObjCTarget::ACTION);
@@ -188,6 +212,21 @@ it('loads an image from disk into an image view', function (): void {
         ->and($view->imageScaling())->toBe(NSImageScaling::PROPORTIONALLY_UP_OR_DOWN)
         ->and($empty->image())->toBeNull()
         ->and(NSImage::initWithContentsOfFile('/nope.png'))->toBeNull();
+    unlink($path);
+});
+
+it('draws an image at the size set on it, and a button fits that size', function (): void {
+    $path = sys_get_temp_dir().'/appkit-one-pixel.png';
+    file_put_contents($path, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='));
+    $image = NSImage::initWithContentsOfFile($path);
+    $image->setSize(new NSSize(16.0, 12.0));
+    $button = NSButton::buttonWithTitleTargetAction('', null, null);
+    $button->setBordered(false);
+    $button->setImage($image);
+    $button->setImagePosition(NSCellImagePosition::IMAGE_ONLY);
+
+    expect([$image->size()->width, $image->size()->height])->toBe([16.0, 12.0])
+        ->and([$button->fittingSize()->width, $button->fittingSize()->height])->toBe([16.0, 12.0]);
     unlink($path);
 });
 

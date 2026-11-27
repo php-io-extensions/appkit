@@ -30,6 +30,15 @@ ZEND_METHOD(NSFont, systemFontOfSizeWeight)
 	APPKIT_END
 }
 
+ZEND_METHOD(NSFont, systemFontSize)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		RETURN_DOUBLE([NSFont systemFontSize]);
+	APPKIT_END
+}
+
 ZEND_METHOD(NSFont, monospacedSystemFontOfSizeWeight)
 {
 	double size, weight;

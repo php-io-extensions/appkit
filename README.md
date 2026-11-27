@@ -1,16 +1,125 @@
-# ext-appkit
+<div align="center" id="header">
+
+<h1>ext-appkit</h1>
+
+<h3>AppKit and the Core Foundation run loop bound 1:1 into PHP 8.4+</h3>
+
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/appkit/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/appkit/actions/workflows/ci.yml)
-[![AppKit API](https://img.shields.io/badge/AppKit_API-11.9%25_%28855%2F7210%29-blue?style=flat-square)](SUPPORT.md)
+[![AppKit API](https://img.shields.io/badge/AppKit_API-11.9%25_%28861%2F7210%29-blue?style=flat-square)](SUPPORT.md)
+[![Packagist](https://img.shields.io/packagist/v/php-io-extensions/appkit?style=flat-square)](https://packagist.org/packages/php-io-extensions/appkit)
+[![PHP](https://img.shields.io/packagist/dependency-v/php-io-extensions/appkit/php?style=flat-square&label=PHP)](https://packagist.org/packages/php-io-extensions/appkit)
+[![License](https://img.shields.io/github/license/php-io-extensions/appkit?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-macos_only-blue?style=flat-square&logo=apple&logoColor=white)](#requirements)
+[![OKF](https://img.shields.io/badge/OKF-0.2-6f42c1?style=flat-square&label=knowledge%20bundle)](.okf/index.md)
+[![PIE](https://img.shields.io/badge/PIE-installable-4f5b93?style=flat-square&logo=php&logoColor=white)](https://github.com/php/pie)
 
-1:1 PHP bindings of AppKit and the CoreFoundation run loop it runs on, written
-directly in Objective-C against the Zend API. Each PHP class is its native
-counterpart (`NSApplication`, `NSEvent`, `CFRunLoop`, …) and each method is one
-native call. No defaults, no composites: behaviour is composed by the caller.
+</div>
 
-macOS only. PHP 8.4+, NTS and ZTS.
+A Mac app needs a menu bar, windows that resize, zoom, go full screen and carry sheets, controls that follow the system appearance and accent colour, keyboard focus, text input with dead keys and input methods, a Dock icon, and an event loop that sleeps until something happens. Drawing all of that yourself is a toolkit's worth of work before the first window feels at home on macOS.
 
-## What is bound
+<b>AppKit</b> is Apple's toolkit for it. `NSApplication` runs the event loop, `NSWindow` and `NSView` hold the interface, controls report through target/action and delegates, Auto Layout and stack and grid views place them, and the Core Foundation run loop sleeps between events. It is written in Objective-C, and Apple's documentation covers every class.
+
+<b>The only problem?</b> PHP can't reach it. This extension binds AppKit, and the Foundation, Core Foundation, Core Graphics, QuartzCore, IOKit and GameController calls it runs on, one to one in Objective-C against the Zend API, linked against the system frameworks, so there is nothing to install but the Xcode Command Line Tools. Each PHP class is its native counterpart (`NSApplication`, `NSEvent`, `CFRunLoop`, …) and each method is one native call; delegates, targets, observers and notification blocks are PHP callables that run on the PHP thread, and an NSException AppKit raises arrives as `AppKitException`. No defaults, no composites, no opinions: what Apple documents is what you call.
+
+## Basic usage
+
+Start AppKit, wait up to 16 ms for one event and dispatch it, then withdraw the app:
+
+```php
+$app = NSApplication::sharedApplication();
+$app->finishLaunching();
+$app->setActivationPolicy(NSApplicationActivationPolicy::REGULAR); // Dock icon
+$app->activate();
+
+// Sleep up to 16 ms for the next event, dispatch it.
+$event = $app->nextEventMatchingMaskUntilDateInModeDequeue(
+    NSEventMask::ANY, NSDate::dateWithTimeIntervalSinceNow(0.016), NSDefaultRunLoopMode, true,
+);
+if ($event) {
+    $app->sendEvent($event);
+}
+
+$app->setActivationPolicy(NSApplicationActivationPolicy::PROHIBITED); // icon gone
+```
+
+A window with a menu item whose action runs PHP:
+
+```php
+$window = NSWindow::initWithContentRectStyleMaskBackingDefer(
+    new NSRect(0, 0, 480, 320),
+    NSWindowStyleMask::TITLED->value | NSWindowStyleMask::CLOSABLE->value,
+    NSBackingStoreType::BUFFERED,
+    false,
+);
+$window->setReleasedWhenClosed(false); // PHP holds the reference; AppKit must not release it on close
+
+$delegate = new ObjCDelegate('NSWindowDelegate');
+$delegate->on('windowWillClose:', fn (NSObject $notification) => print("closed\n"));
+$window->setDelegate($delegate);       // AppKit holds delegates weakly: keep $delegate
+$window->makeKeyAndOrderFront(null);
+
+$target = new ObjCTarget(fn (?NSObject $sender) => print("refresh\n"));
+$item = NSMenuItem::initWithTitleActionKeyEquivalent('Refresh', ObjCTarget::ACTION, 'r');
+$item->setTarget($target);             // targets are weak too: keep $target
+```
+
+## Requirements
+
+- macOS. `composer.json` lists only the darwin family.
+- PHP 8.4 or newer, NTS or ZTS, with `phpize` and `php-config`.
+- Xcode Command Line Tools: clang and the macOS SDK, whose frameworks the module links.
+
+```bash
+# Xcode Command Line Tools, and Homebrew's PHP ships phpize and php-config
+xcode-select --install
+brew install php@8.4
+```
+
+## Installation
+
+### With PHP PIE (recommended)
+
+```bash
+pie install php-io-extensions/appkit
+```
+
+### Manually (install script)
+
+```bash
+git clone https://github.com/php-io-extensions/appkit.git
+cd appkit
+
+./install-macos.sh                     # Homebrew php@8.4 and php@8.4-zts
+./install-macos.sh /path/to/bin/php    # specific PHP binaries
+```
+
+### Manually (phpize)
+
+```bash
+git clone https://github.com/php-io-extensions/appkit.git
+cd appkit
+phpize
+./configure --enable-appkit
+make -j"$(sysctl -n hw.ncpu)"
+sudo make install
+```
+
+Then add `extension=appkit.so` to your `php.ini`, or to a file in the scan directory `php --ini` reports.
+
+### Verify
+
+```console
+$ php --ri appkit
+
+appkit
+
+appkit support => enabled
+Version => 0.11.2
+macOS => Version 15.4.1 (Build 24E263)
+```
+
+## API
 
 The calls that start AppKit, present the app to the OS and withdraw it, pump
 events, sleep with a budget, wake a sleep from a file descriptor, open and close
@@ -27,8 +136,8 @@ play video:
 | `NSLayoutAnchor`, `NSLayoutDimension`, `NSLayoutXAxisAnchor`, `NSLayoutYAxisAnchor`, `NSLayoutConstraint` | `constraintEqualToAnchor:`, `constraintEqualToAnchor:constant:`, `constraintGreaterThanOrEqualToAnchor:` / `constraintLessThanOrEqualToAnchor:` (± `constant:`); on `NSLayoutDimension`: `constraintEqualToConstant:`, `constraintGreaterThanOrEqualToConstant:`, `constraintLessThanOrEqualToConstant:`; `activateConstraints:`, `deactivateConstraints:`, `isActive`/`setActive:`, `constant`/`setConstant:`, `priority`/`setPriority:` |
 | `NSStackView` | `stackViewWithViews:`, `orientation`, `spacing`, `edgeInsets`, `alignment`, `distribution` (+ setters), `addArrangedSubview:`, `insertArrangedSubview:atIndex:`, `removeArrangedSubview:`, `arrangedSubviews`, `customSpacingAfterView:`/`setCustomSpacing:afterView:`, `visibilityPriorityForView:`/`setVisibilityPriority:forView:`, `huggingPriorityForOrientation:`/`setHuggingPriority:forOrientation:` |
 | `NSGridView`, `NSGridCell`, `NSGridRow`, `NSGridColumn` | `gridViewWithNumberOfColumns:rows:`, `numberOfRows`/`numberOfColumns`, `addRowWithViews:`, `insertRowAtIndex:withViews:`, `removeRowAtIndex:`, `addColumnWithViews:`, `rowSpacing`/`columnSpacing` (+ setters), `cellAtColumnIndex:rowIndex:`, `mergeCellsInHorizontalRange:verticalRange:`, `rowAtIndex:`, `columnAtIndex:`; cell `emptyContentView`, `contentView`/`setContentView:`, `xPlacement`/`yPlacement` (+ setters); row `height`, `topPadding`, `bottomPadding`, `yPlacement` (+ setters); column `width`, `leadingPadding`, `trailingPadding`, `xPlacement` (+ setters) |
-| `NSColor`, `NSFont`, `NSFontManager` | `colorWithRed:green:blue:alpha:`, `redComponent` … `alphaComponent` (of the colour as it is), `CGColor`, `colorWithCGColor:`, `colorUsingColorSpace:`, `controlAccentColor` (a catalog colour: convert before reading components), `NSColorSpace`; `systemFontOfSize:weight:`, `monospacedSystemFontOfSize:weight:`, `fontWithName:size:`, `pointSize`, `familyName` (nullable); `sharedFontManager`, `fontWithFamily:traits:weight:size:`, `weightOfFont:`; `NSFont::WEIGHT_*` = `NSFontWeight*` |
-| `NSControl` | `sendAction:to:`, `isEnabled`/`setEnabled:`, `target`/`setTarget:`, `action`/`setAction:`, `stringValue`, `doubleValue`, `integerValue` (+ setters), `font`/`setFont:`, `alignment`/`setAlignment:`, `sizeToFit`, `performClick:` |
+| `NSColor`, `NSFont`, `NSFontManager` | `colorWithRed:green:blue:alpha:`, `redComponent` … `alphaComponent` (of the colour as it is), `CGColor`, `colorWithCGColor:`, `colorUsingColorSpace:`, `controlAccentColor` (a catalog colour: convert before reading components), `NSColorSpace`; `systemFontOfSize:weight:`, `monospacedSystemFontOfSize:weight:`, `fontWithName:size:`, `systemFontSize`, `pointSize`, `familyName` (nullable); `sharedFontManager`, `fontWithFamily:traits:weight:size:`, `weightOfFont:`; `NSFont::WEIGHT_*` = `NSFontWeight*` |
+| `NSControl` | `sendAction:to:`, `isEnabled`/`setEnabled:`, `target`/`setTarget:`, `action`/`setAction:`, `stringValue`, `doubleValue`, `integerValue` (+ setters), `font`/`setFont:`, `alignment`/`setAlignment:`, `sizeToFit`, `performClick:`, `cell` |
 | `NSTextField`, `NSSecureTextField` | `labelWithString:`, `labelWithAttributedString:`, `attributedStringValue`, `allowsEditingTextAttributes`, `isSelectable`, `textFieldWithString:`, `placeholderString`, `isEditable`, `isBezeled`, `drawsBackground`, `textColor`, `backgroundColor`, `lineBreakMode`, `maximumNumberOfLines`, `preferredMaxLayoutWidth`, `delegate` (+ setters); secure field `initWithFrame:` |
 | `NSAttributedString`, `NSMutableAttributedString`, `NSTextStorage`, `NSWorkspace` | `initWithString:attributes:`, `string`, `length`, `attribute:atIndex:effectiveRange:` (value and run), `NSLinkAttributeName`, `NSFontAttributeName`, `NSParagraphStyleAttributeName`, `NSForegroundColorAttributeName`, `NSBackgroundColorAttributeName`; `addAttribute:value:range:`, `removeAttribute:range:` (a range past the string raises AppKitException `NSRangeException`; a foreground or background colour that is no NSColor is a TypeError), `setAttributedString:`, `beginEditing`, `endEditing`; `sharedWorkspace`, `openURL:` |
 | `NSParagraphStyle`, `NSMutableParagraphStyle`, `NSTextBlock` | `alignment`, `textBlocks`; `init`, `setAlignment:`, `setTextBlocks:`; `NSTextBlock`: `init`, `backgroundColor`/`setBackgroundColor:`, `setValue:type:forDimension:`, `valueForDimension:`, `valueTypeForDimension:` |
@@ -41,8 +150,8 @@ play video:
 | `NSPasteboard` | `generalPasteboard`, `clearContents` (the new change count), `setString:forType:`, `stringForType:`; any thread |
 | `NSAppearance` | `appearanceNamed:`, `name`; constants `NSAppearanceNameAqua`, `NSAppearanceNameDarkAqua`; `NSApplication` `appearance` / `setAppearance:` |
 | `NSSplitView`, `NSTabView`, `NSTabViewItem` | `isVertical`/`setVertical:`, `dividerStyle`/`setDividerStyle:`, `dividerThickness`, `arrangesAllSubviews` (+ set), `addArrangedSubview:`, `insertArrangedSubview:atIndex:`, `removeArrangedSubview:`, `arrangedSubviews`, `setPosition:ofDividerAtIndex:`, `adjustSubviews`, `isSubviewCollapsed:`, `holdingPriorityForSubviewAtIndex:` (+ set); `addTabViewItem:`, `removeTabViewItem:`, `tabViewItems`, `numberOfTabViewItems`, `indexOfTabViewItemWithIdentifier:` (-1 when none), `selectTabViewItemWithIdentifier:`, `selectedTabViewItem`, `delegate` (+ set); `initWithIdentifier:` (an NSString), `identifier`, `label`/`setLabel:`, `view`/`setView:`, `tabView`. AppKit's own behaviour throughout: an insert past the end and an unknown identifier raise (`AppKitException`), a divider index out of range and a foreign item do nothing |
-| `NSImage`, `NSImageView`, `NSBox`, `NSScrollView`, `NSClipView`, `NSTextView` | `initWithContentsOfFile:` (null when unreadable), `initWithCGImage:size:`, `size`; `imageViewWithImage:`, `image`/`setImage:`, `imageScaling`/`setImageScaling:`; `boxType`/`setBoxType:`; `contentView` (the clip view), `documentView`/`setDocumentView:`, `hasVerticalScroller`/`hasHorizontalScroller`/`drawsBackground` (+ setters), `contentSize`, `reflectScrolledClipView:`, `documentVisibleRect`; `NSClipView` `scrollToPoint:`; `scrollableTextView`, `string`/`setString:`, `backgroundColor`/`drawsBackground` (+ setters), `layoutManager`, `textContainer`, `textContainerInset`, `textStorage`, `selectedRange`/`setSelectedRange:`, `scrollRangeToVisible:`, `isHorizontallyResizable`/`setHorizontallyResizable:`, `maxSize`/`setMaxSize:`; `NSTextContainer` `widthTracksTextView`, `size` (+ setters); `NSLayoutManager` `ensureLayoutForTextContainer:`, `usedRectForTextContainer:`, `glyphRangeForCharacterRange:actualCharacterRange:` (both ranges), `boundingRectForGlyphRange:inTextContainer:`, `allowsNonContiguousLayout` (+ set); `isEditable`/`setEditable:`, `font`, `textColor`, `delegate` (+ setters) |
-| `NSTableView`, `NSTableColumn`, `NSTableHeaderView`, `NSCell`, `NSIndexSet` | `addTableColumn:`/`removeTableColumn:`, `tableColumns`, `dataSource`/`delegate` (+ setters), `reloadData`, `numberOfRows`, `selectedRow`, `selectRowIndexes:byExtendingSelection:`, `deselectAll:`, `setAllowsEmptySelection:`, `setUsesAlternatingRowBackgroundColors:`, `backgroundColor`/`setBackgroundColor:`, `headerView`/`setHeaderView:`, `preparedCellAtColumn:row:`, `viewAtColumn:row:makeIfNecessary:`, `doubleAction`/`setDoubleAction:`, `clickedRow`, `scrollRowToVisible:`; `NSOutlineView` `outlineTableColumn` (+ setter), `expandItem:`, `collapseItem:`, `isItemExpanded:`, `itemAtRow:`, `rowForItem:`, `reloadItem:reloadChildren:`, `indentationPerLevel` (+ setter); `NSCell` `objectValue`; column `initWithIdentifier:`, `identifier`, `title`, `width`, `setResizingMask:` (`RESIZING_MASK_*`); `indexSetWithIndex:`, `firstIndex`, `count` |
+| `NSImage`, `NSImageView`, `NSBox`, `NSScrollView`, `NSClipView`, `NSTextView` | `initWithContentsOfFile:` (null when unreadable), `initWithCGImage:size:`, `size`/`setSize:`; `imageViewWithImage:`, `image`/`setImage:`, `imageScaling`/`setImageScaling:`; `boxType`/`setBoxType:`; `contentView` (the clip view), `documentView`/`setDocumentView:`, `hasVerticalScroller`/`hasHorizontalScroller`/`drawsBackground` (+ setters), `contentSize`, `reflectScrolledClipView:`, `documentVisibleRect`; `NSClipView` `scrollToPoint:`; `scrollableTextView`, `string`/`setString:`, `backgroundColor`/`drawsBackground` (+ setters), `layoutManager`, `textContainer`, `textContainerInset`, `textStorage`, `selectedRange`/`setSelectedRange:`, `scrollRangeToVisible:`, `isHorizontallyResizable`/`setHorizontallyResizable:`, `maxSize`/`setMaxSize:`; `NSTextContainer` `widthTracksTextView`, `size` (+ setters); `NSLayoutManager` `ensureLayoutForTextContainer:`, `usedRectForTextContainer:`, `glyphRangeForCharacterRange:actualCharacterRange:` (both ranges), `boundingRectForGlyphRange:inTextContainer:`, `allowsNonContiguousLayout` (+ set); `isEditable`/`setEditable:`, `font`, `textColor`, `delegate` (+ setters) |
+| `NSTableView`, `NSTableColumn`, `NSTableHeaderView`, `NSCell`, `NSIndexSet` | `addTableColumn:`/`removeTableColumn:`, `tableColumns`, `dataSource`/`delegate` (+ setters), `reloadData`, `numberOfRows`, `selectedRow`, `selectRowIndexes:byExtendingSelection:`, `deselectAll:`, `setAllowsEmptySelection:`, `setUsesAlternatingRowBackgroundColors:`, `backgroundColor`/`setBackgroundColor:`, `headerView`/`setHeaderView:`, `preparedCellAtColumn:row:`, `viewAtColumn:row:makeIfNecessary:`, `doubleAction`/`setDoubleAction:`, `clickedRow`, `scrollRowToVisible:`; `NSOutlineView` `outlineTableColumn` (+ setter), `expandItem:`, `collapseItem:`, `isItemExpanded:`, `itemAtRow:`, `rowForItem:`, `reloadItem:reloadChildren:`, `indentationPerLevel` (+ setter); `NSCell` `objectValue`, `startTrackingAt:inView:`, `continueTracking:at:inView:`, `stopTracking:at:inView:mouseIsUp:`; column `initWithIdentifier:`, `identifier`, `title`, `width`, `setResizingMask:` (`RESIZING_MASK_*`); `indexSetWithIndex:`, `firstIndex`, `count` |
 | `NSNotificationCenter`, `NSNotification`, `NSOperationQueue` | `defaultCenter`, `addObserverForName:object:queue:usingBlock:` (PHP callable), `removeObserver:`, `postNotificationName:object:`; `name`, `object`, `userInfo`; `mainQueue`, `init`, `waitUntilAllOperationsAreFinished`. Constants `NSViewFrameDidChangeNotification`, `NSViewBoundsDidChangeNotification`, `NSWindowDidResizeNotification`, `NSApplicationDidResignActiveNotification` |
 | `NSURL` | `fileURLWithPath:`, `URLWithString:`, `path`, `absoluteString` |
 | `NSMenu` | `initWithTitle:`, `title`, `setTitle:`, `addItem:`, `insertItem:atIndex:`, `removeItem:`, `removeAllItems`, `numberOfItems`, `itemAtIndex:`, `indexOfItem:`, `autoenablesItems`, `setAutoenablesItems:`, `update`, `performActionForItemAtIndex:`, `performKeyEquivalent:`, `popUpMenuPositioningItem:atLocation:inView:`, `cancelTracking` |
@@ -84,8 +193,16 @@ the SDK: arm64 and x86_64 differ), `NSLineBreakMode`, `NSButtonType`,
 `NSTextAlignment*`, `NSCarriageReturnCharacter`, `NSEnterCharacter`, `NSBackspaceCharacter`, `NSTabCharacter`, `NS{Up,Down,Left,Right}ArrowFunctionKey`, `NSF1FunctionKey` … `NSF12FunctionKey`, `NS{Delete,Home,End,PageUp,PageDown}FunctionKey`, `NSForegroundColorAttributeName`, `NSBackgroundColorAttributeName`, `NSViewBoundsDidChangeNotification`, `NSSplitViewDidResizeSubviewsNotification`, `kCAGravity*`, `kCGImageAlpha*`, `kCGBitmapByteOrder*`, `kCGRenderingIntentDefault`, `kCGColorSpaceSRGB`, `kCGError*`, `kIOReturnSuccess`, `NS{Normal,Floating,Submenu,TornOffMenu,MainMenu,Status,ModalPanel,PopUpMenu,ScreenSaver}WindowLevel`, `kCGDisplayShowDuplicateLowResolutionModes`, `kIOPMAssertionType{PreventUserIdleSystemSleep,PreventUserIdleDisplaySleep,PreventSystemSleep}`, `kIOPMAssertionLevel{Off,On}`, `NSControlTextDidChangeNotification`, `NSTextDidChangeNotification`, `NSAlertFirstButtonReturn`, `NSModalResponseOK`, `NSModalResponseCancel`, `NSPasteboardTypeString`, the notification names above. The stubs in `stubs/` are the
 full declaration; every enum's values are `_Static_assert`-checked against the SDK.
 
+### Names
+
+Selectors become methods by joining their parts:
+`nextEventMatchingMask:untilDate:inMode:dequeue:` is
+`nextEventMatchingMaskUntilDateInModeDequeue()`.
+
 Static constructors and `instancetype` factories build the class they are called
 on: `NSTextField::initWithFrame()` is `[[NSTextField alloc] initWithFrame:]`.
+
+### Callbacks and threads
 
 A PHP callable handed to native code (delegate, target, observer, notification
 block, file-descriptor callout) only ever runs on the PHP thread that handed it
@@ -97,6 +214,8 @@ NSMenuItem, NSScreen, the NSEvent monitors, the layout anchors, CADisplayLink) t
 `AppKitException` when called off the main thread: AppKit traps the process there.
 Every other class runs on whichever thread calls it.
 
+### Errors
+
 Results are AppKit's own: nil is `null`, CGError and IOReturn codes are returned
 as `int` (compare with `kCGErrorSuccess` / `kIOReturnSuccess`), C out-parameters
 are by-reference arguments, and an NSException AppKit raises arrives as
@@ -107,11 +226,7 @@ too short for its colour space, a pixel-format attribute missing its value, a
 colour attribute that is no `NSColor`, a second glue constructor call, and a
 second `removeMonitor:`.
 
-Selectors become methods by joining their parts:
-`nextEventMatchingMask:untilDate:inMode:dequeue:` is
-`nextEventMatchingMaskUntilDateInModeDequeue()`.
-
-## Coverage
+### Coverage
 
 [SUPPORT.md](SUPPORT.md) lists every method and property accessor that the SDK's AppKit headers
 declare and do not mark deprecated or unavailable on macOS, each marked bound or not; the API badge
@@ -122,63 +237,16 @@ php84 scripts/support.php           # writes SUPPORT.md and the badge
 php84 scripts/support.php --check   # exits 1 when either is stale
 ```
 
-## Example
-
-```php
-$app = NSApplication::sharedApplication();
-$app->finishLaunching();
-$app->setActivationPolicy(NSApplicationActivationPolicy::REGULAR); // Dock icon
-$app->activate();
-
-// Sleep up to 16 ms for the next event, dispatch it.
-$event = $app->nextEventMatchingMaskUntilDateInModeDequeue(
-    NSEventMask::ANY, NSDate::dateWithTimeIntervalSinceNow(0.016), NSDefaultRunLoopMode, true,
-);
-if ($event) {
-    $app->sendEvent($event);
-}
-
-$app->setActivationPolicy(NSApplicationActivationPolicy::PROHIBITED); // icon gone
-```
-
-A window with a menu item whose action runs PHP:
-
-```php
-$window = NSWindow::initWithContentRectStyleMaskBackingDefer(
-    new NSRect(0, 0, 480, 320),
-    NSWindowStyleMask::TITLED->value | NSWindowStyleMask::CLOSABLE->value,
-    NSBackingStoreType::BUFFERED,
-    false,
-);
-$window->setReleasedWhenClosed(false); // PHP holds the reference; AppKit must not release it on close
-
-$delegate = new ObjCDelegate('NSWindowDelegate');
-$delegate->on('windowWillClose:', fn (NSObject $notification) => print("closed\n"));
-$window->setDelegate($delegate);       // AppKit holds delegates weakly: keep $delegate
-$window->makeKeyAndOrderFront(null);
-
-$target = new ObjCTarget(fn (?NSObject $sender) => print("refresh\n"));
-$item = NSMenuItem::initWithTitleActionKeyEquivalent('Refresh', ObjCTarget::ACTION, 'r');
-$item->setTarget($target);             // targets are weak too: keep $target
-```
-
-## Install
-
-```bash
-bash install-macos.sh                  # Homebrew php@8.4 and php@8.4-zts
-bash install-macos.sh /path/to/php ... # specific PHP binaries
-```
-
-Or with PIE: `pie install php-io-extensions/appkit`.
-
-## Test
+## Running the test suite
 
 ```bash
 composer install
-php vendor/bin/pest             # tests/Probes skip: they need a build configured with --enable-appkit-probes
-php examples/smoke.php          # bridge: Dock icon, pump, sleep, wake; prints SMOKE_OK
-php examples/window-smoke.php   # window, menu bar, target/action, delegate close; prints SMOKE_OK
+XDEBUG_MODE=off php -d memory_limit=128M vendor/bin/pest   # tests/Probes skip: they need a build configured with --enable-appkit-probes
+php examples/smoke.php                                     # bridge: Dock icon, pump, sleep, wake; prints SMOKE_OK
+php examples/window-smoke.php                              # window, menu bar, target/action, delegate close; prints SMOKE_OK
 ```
+
+Tests open windows: run them in a logged-in GUI session.
 
 Each kept refusal has a probe in `tests/Probes` that shows the crash it prevents.
 They run against a probe build, configured with `--enable-appkit-probes` in a
@@ -198,4 +266,4 @@ Design notes live in the OKF bundle under `.okf/`.
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE). AppKit and the other frameworks are part of macOS; they are linked, not shipped.

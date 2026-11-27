@@ -1,6 +1,14 @@
 # Log
 
+## 2026-11-27
+
+* WebKit: `WKUserContentController` (init, userScripts, addUserScript:, removeAllUserScripts, addScriptMessageHandler:name:, removeScriptMessageHandlerForName:), `WKUserScript` and `WKUserScriptInjectionTime`, `WKScriptMessage` (body, webView, name), `WKWebViewConfiguration` userContentController / setUserContentController:, `WKWebView` loadFileURL:allowingReadAccessToURL: and evaluateJavaScript:completionHandler:, passed straight through; the two `WKWebView` calls keep the main-thread refusal (`main-thread-wkwebview-load-file-url-allowing-read-access-to-url`, `main-thread-wkwebview-evaluate-java-script-completion-handler`). A script message handler is an `ObjCDelegate('WKScriptMessageHandler')`. Measured: a JSON string and a number posted by a user script reach PHP as a string and a float; a script that throws gives the completion handler an `NSError`; a file page reads a script beside it. The first WebKit case now waits for the title too: WebKit can set it a run-loop pass after it reports the finish (it read empty once on ZTS). `tests/WebKitTest.php`; full suite 450 passed, 10 skipped, NTS and ZTS. [surface](api/surface.md)
+
 ## 2026-11-26
+
+* `NSControl` cell and `NSCell` startTrackingAt:inView:, continueTracking:at:inView:, stopTracking:at:inView:mouseIsUp:, passed straight through. Measured: an NSSlider's cell moves the slider's value on each step (100 to 300 over a 200-point bar: 145.5, 190.9, 236.4, 281.8 for 40-point moves), a start on the bar away from the knob moves the value there, and none of the three sends the control's action; AppKit's own tracking loop does that. `tests/ControlsTest.php`. [surface](api/surface.md)
+
+* `NSImage` setSize: and `NSFont` systemFontSize, passed straight through. Measured: an image file is drawn in a button at its own size whatever the button's font (a 72 px file at 72 dpi is 72 x 72 points), where an SF Symbol follows the font (the `heart` symbol is 16 x 14 at the 13-point system font, 19 x 16.5 at 15, 25.5 x 21 at 20); a one-pixel image set to 16 x 12 is drawn, and fitted by a borderless button, at 16 x 12. `tests/ControlsTest.php`, `tests/FontTest.php`.
 
 * `NSAppearance` (`appearanceNamed:`, `name`), the constants `NSAppearanceNameAqua` and `NSAppearanceNameDarkAqua`, and `NSApplication` `appearance` / `setAppearance:` (null clears it), passed straight through; no main-thread gate (a refusal needs a `sites` entry and probe of its own). `tests/AppearanceTest.php`. [surface](api/surface.md)
 

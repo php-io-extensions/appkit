@@ -37,6 +37,9 @@ class NSFont extends NSObject
 
     public static function systemFontOfSizeWeight(float $size, float $weight): NSFont {}
 
+    /** The size of the standard system font, in points. */
+    public static function systemFontSize(): float {}
+
     /** The system's fixed-pitch face (SF Mono). */
     public static function monospacedSystemFontOfSizeWeight(float $size, float $weight): NSFont {}
 

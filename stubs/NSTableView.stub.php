@@ -180,4 +180,13 @@ class NSCell extends NSObject
 {
     /** NSString → string, NSNumber → int/float/bool, NSNull/nil → null, other objects boxed */
     public function objectValue(): mixed {}
+
+    /** startTrackingAt:inView: — the points are in $controlView's coordinates; false when the cell does not track from there. */
+    public function startTrackingAtInView(NSPoint $startPoint, NSView $controlView): bool {}
+
+    /** continueTracking:at:inView: — false when the cell stops tracking. The cell does not send the control's action. */
+    public function continueTrackingAtInView(NSPoint $lastPoint, NSPoint $currentPoint, NSView $controlView): bool {}
+
+    /** stopTracking:at:inView:mouseIsUp: */
+    public function stopTrackingAtInViewMouseIsUp(NSPoint $lastPoint, NSPoint $stopPoint, NSView $controlView, bool $flag): void {}
 }

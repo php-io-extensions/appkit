@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5a1fe8cfe7bc1383807a8c97da3ee1d6f547b1c2 */
+ * Stub hash: 650d6bad46a8643154ce723e6cd58d1b2e9289ae */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSIndexSet_indexSetWithIndex, 0, 1, IS_STATIC, 0)
 	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
@@ -186,6 +186,24 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSCell_objectValue, 0, 0, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSCell_startTrackingAtInView, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, startPoint, NSPoint, 0)
+	ZEND_ARG_OBJ_INFO(0, controlView, NSView, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSCell_continueTrackingAtInView, 0, 3, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, lastPoint, NSPoint, 0)
+	ZEND_ARG_OBJ_INFO(0, currentPoint, NSPoint, 0)
+	ZEND_ARG_OBJ_INFO(0, controlView, NSView, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSCell_stopTrackingAtInViewMouseIsUp, 0, 4, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, lastPoint, NSPoint, 0)
+	ZEND_ARG_OBJ_INFO(0, stopPoint, NSPoint, 0)
+	ZEND_ARG_OBJ_INFO(0, controlView, NSView, 0)
+	ZEND_ARG_TYPE_INFO(0, flag, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(NSIndexSet, indexSetWithIndex);
 ZEND_METHOD(NSIndexSet, firstIndex);
 ZEND_METHOD(NSIndexSet, count);
@@ -239,6 +257,9 @@ ZEND_METHOD(NSOutlineView, reloadItemReloadChildren);
 ZEND_METHOD(NSOutlineView, indentationPerLevel);
 ZEND_METHOD(NSOutlineView, setIndentationPerLevel);
 ZEND_METHOD(NSCell, objectValue);
+ZEND_METHOD(NSCell, startTrackingAtInView);
+ZEND_METHOD(NSCell, continueTrackingAtInView);
+ZEND_METHOD(NSCell, stopTrackingAtInViewMouseIsUp);
 
 static const zend_function_entry class_NSIndexSet_methods[] = {
 	ZEND_ME(NSIndexSet, indexSetWithIndex, arginfo_class_NSIndexSet_indexSetWithIndex, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -310,6 +331,9 @@ static const zend_function_entry class_NSOutlineView_methods[] = {
 
 static const zend_function_entry class_NSCell_methods[] = {
 	ZEND_ME(NSCell, objectValue, arginfo_class_NSCell_objectValue, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSCell, startTrackingAtInView, arginfo_class_NSCell_startTrackingAtInView, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSCell, continueTrackingAtInView, arginfo_class_NSCell_continueTrackingAtInView, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSCell, stopTrackingAtInViewMouseIsUp, arginfo_class_NSCell_stopTrackingAtInViewMouseIsUp, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

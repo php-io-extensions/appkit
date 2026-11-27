@@ -1,9 +1,12 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d0b3207b7a1a0f6aae0bd01950981045f832a0fd */
+ * Stub hash: 5bec76632bdf4b274d27cd87eb88e8588937ffbb */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSFont_systemFontOfSizeWeight, 0, 2, NSFont, 0)
 	ZEND_ARG_TYPE_INFO(0, size, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, weight, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSFont_systemFontSize, 0, 0, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSFont_monospacedSystemFontOfSizeWeight arginfo_class_NSFont_systemFontOfSizeWeight
@@ -13,17 +16,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSFont_fontWithNameSize, 0,
 	ZEND_ARG_TYPE_INFO(0, size, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSFont_pointSize, 0, 0, IS_DOUBLE, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_NSFont_pointSize arginfo_class_NSFont_systemFontSize
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSFont_familyName, 0, 0, IS_STRING, 1)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_NSFont_ascender arginfo_class_NSFont_pointSize
+#define arginfo_class_NSFont_ascender arginfo_class_NSFont_systemFontSize
 
-#define arginfo_class_NSFont_descender arginfo_class_NSFont_pointSize
+#define arginfo_class_NSFont_descender arginfo_class_NSFont_systemFontSize
 
-#define arginfo_class_NSFont_leading arginfo_class_NSFont_pointSize
+#define arginfo_class_NSFont_leading arginfo_class_NSFont_systemFontSize
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSFont_isFixedPitch, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -52,6 +54,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSFontManager_traitsOfFont
 ZEND_END_ARG_INFO()
 
 ZEND_METHOD(NSFont, systemFontOfSizeWeight);
+ZEND_METHOD(NSFont, systemFontSize);
 ZEND_METHOD(NSFont, monospacedSystemFontOfSizeWeight);
 ZEND_METHOD(NSFont, fontWithNameSize);
 ZEND_METHOD(NSFont, pointSize);
@@ -68,6 +71,7 @@ ZEND_METHOD(NSFontManager, traitsOfFont);
 
 static const zend_function_entry class_NSFont_methods[] = {
 	ZEND_ME(NSFont, systemFontOfSizeWeight, arginfo_class_NSFont_systemFontOfSizeWeight, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSFont, systemFontSize, arginfo_class_NSFont_systemFontSize, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSFont, monospacedSystemFontOfSizeWeight, arginfo_class_NSFont_monospacedSystemFontOfSizeWeight, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSFont, fontWithNameSize, arginfo_class_NSFont_fontWithNameSize, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSFont, pointSize, arginfo_class_NSFont_pointSize, ZEND_ACC_PUBLIC)

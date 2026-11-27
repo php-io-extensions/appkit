@@ -202,3 +202,61 @@ ZEND_METHOD(NSOutlineView, reloadItemReloadChildren)
 
 /* NSCell */
 ANY_METHOD(NSCell, objectValue, PARSE_NONE, appkit_zval_from_id(return_value, [SELF(NSCell) objectValue]);)
+
+ZEND_METHOD(NSCell, startTrackingAtInView)
+{
+	zend_object *start_obj, *view;
+	NSPoint start;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(start_obj, appkit_ce_NSPoint)
+		Z_PARAM_OBJ_OF_CLASS(view, appkit_ce_NSView)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_point_from(start_obj, 1, &start)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		RETURN_BOOL([SELF(NSCell) startTrackingAt:start inView:(NSView *) APPKIT_ID(view)]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSCell, continueTrackingAtInView)
+{
+	zend_object *last_obj, *current_obj, *view;
+	NSPoint last, current;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(last_obj, appkit_ce_NSPoint)
+		Z_PARAM_OBJ_OF_CLASS(current_obj, appkit_ce_NSPoint)
+		Z_PARAM_OBJ_OF_CLASS(view, appkit_ce_NSView)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_point_from(last_obj, 1, &last) || !appkit_point_from(current_obj, 2, &current)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		RETURN_BOOL([SELF(NSCell) continueTracking:last at:current inView:(NSView *) APPKIT_ID(view)]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSCell, stopTrackingAtInViewMouseIsUp)
+{
+	zend_object *last_obj, *stop_obj, *view;
+	NSPoint last, stop;
+	bool flag;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(last_obj, appkit_ce_NSPoint)
+		Z_PARAM_OBJ_OF_CLASS(stop_obj, appkit_ce_NSPoint)
+		Z_PARAM_OBJ_OF_CLASS(view, appkit_ce_NSView)
+		Z_PARAM_BOOL(flag)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_point_from(last_obj, 1, &last) || !appkit_point_from(stop_obj, 2, &stop)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		[SELF(NSCell) stopTracking:last at:stop inView:(NSView *) APPKIT_ID(view) mouseIsUp:flag];
+	APPKIT_END
+}

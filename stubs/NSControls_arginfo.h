@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: b6d636fc13d06d72067a722c4d1fac2a857b6338 */
+ * Stub hash: 29a529bb354bbbe1b0851aa22dfb92667f570f60 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_isEnabled, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -80,6 +80,9 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_setRefusesFirstResponder, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, refusesFirstResponder, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSControl_cell, 0, 0, NSCell, 1)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTextField_labelWithString, 0, 1, IS_STATIC, 0)
@@ -498,6 +501,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSImage_size, 0, 0, NSSize, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSImage_setSize, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, size, NSSize, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSAttributedString_initWithStringAttributes, 0, 2, IS_STATIC, 0)
 	ZEND_ARG_TYPE_INFO(0, string, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, attributes, IS_ARRAY, 0)
@@ -719,9 +726,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSTextView_maxSize arginfo_class_NSImage_size
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTextView_setMaxSize, 0, 1, IS_VOID, 0)
-	ZEND_ARG_OBJ_INFO(0, size, NSSize, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_NSTextView_setMaxSize arginfo_class_NSImage_setSize
 
 #define arginfo_class_NSTextView_alignment arginfo_class_NSControl_alignment
 
@@ -742,7 +747,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSTextContainer_size arginfo_class_NSImage_size
 
-#define arginfo_class_NSTextContainer_setSize arginfo_class_NSTextView_setMaxSize
+#define arginfo_class_NSTextContainer_setSize arginfo_class_NSImage_setSize
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSLayoutManager_ensureLayoutForTextContainer, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, container, NSTextContainer, 0)
@@ -788,6 +793,7 @@ ZEND_METHOD(NSControl, performClick);
 ZEND_METHOD(NSControl, sendActionTo);
 ZEND_METHOD(NSControl, refusesFirstResponder);
 ZEND_METHOD(NSControl, setRefusesFirstResponder);
+ZEND_METHOD(NSControl, cell);
 ZEND_METHOD(NSTextField, labelWithString);
 ZEND_METHOD(NSTextField, labelWithAttributedString);
 ZEND_METHOD(NSTextField, attributedStringValue);
@@ -919,6 +925,7 @@ ZEND_METHOD(NSImage, initWithContentsOfFile);
 ZEND_METHOD(NSImage, initWithCGImageSize);
 ZEND_METHOD(NSImage, imageWithSystemSymbolNameAccessibilityDescription);
 ZEND_METHOD(NSImage, size);
+ZEND_METHOD(NSImage, setSize);
 ZEND_METHOD(NSAttributedString, initWithStringAttributes);
 ZEND_METHOD(NSAttributedString, string);
 ZEND_METHOD(NSAttributedString, length);
@@ -1034,6 +1041,7 @@ static const zend_function_entry class_NSControl_methods[] = {
 	ZEND_ME(NSControl, sendActionTo, arginfo_class_NSControl_sendActionTo, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSControl, refusesFirstResponder, arginfo_class_NSControl_refusesFirstResponder, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSControl, setRefusesFirstResponder, arginfo_class_NSControl_setRefusesFirstResponder, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSControl, cell, arginfo_class_NSControl_cell, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -1213,6 +1221,7 @@ static const zend_function_entry class_NSImage_methods[] = {
 	ZEND_ME(NSImage, initWithCGImageSize, arginfo_class_NSImage_initWithCGImageSize, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSImage, imageWithSystemSymbolNameAccessibilityDescription, arginfo_class_NSImage_imageWithSystemSymbolNameAccessibilityDescription, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSImage, size, arginfo_class_NSImage_size, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSImage, setSize, arginfo_class_NSImage_setSize, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

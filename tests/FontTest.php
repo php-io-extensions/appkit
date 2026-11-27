@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+it('reads the standard system font size, the size systemFontOfSize gives by default', function (): void {
+    expect(NSFont::systemFontSize())->toBeGreaterThan(0.0)
+        ->and(NSFont::systemFontOfSizeWeight(NSFont::systemFontSize(), NSFont::WEIGHT_REGULAR)->pointSize())->toBe(NSFont::systemFontSize());
+});
+
 it('reads the metrics of a fixed-pitch and a proportional font', function (): void {
     $mono = NSFont::monospacedSystemFontOfSizeWeight(13.0, NSFont::WEIGHT_REGULAR);
     $system = NSFont::systemFontOfSizeWeight(13.0, NSFont::WEIGHT_REGULAR);

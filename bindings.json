@@ -45,6 +45,8 @@
     ]
   },
   "sites": {
+    "main-thread-wkwebview-load-file-url-allowing-read-access-to-url": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-wkwebview-evaluate-java-script-completion-handler": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
     "main-thread-wkwebview-init-with-frame-configuration": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
     "main-thread-wkwebview-set-navigation-delegate": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
     "main-thread-wkwebview-load-request": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
