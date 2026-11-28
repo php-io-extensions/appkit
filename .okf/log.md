@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-28
+
+* **Version**: 0.11.3 in `PHP_APPKIT_VERSION` (`php_appkit.h`), the version test, the README and AGENTS; nothing else changed.
+
 ## 2026-11-27
 
 * WebKit: `WKUserContentController` (init, userScripts, addUserScript:, removeAllUserScripts, addScriptMessageHandler:name:, removeScriptMessageHandlerForName:), `WKUserScript` and `WKUserScriptInjectionTime`, `WKScriptMessage` (body, webView, name), `WKWebViewConfiguration` userContentController / setUserContentController:, `WKWebView` loadFileURL:allowingReadAccessToURL: and evaluateJavaScript:completionHandler:, passed straight through; the two `WKWebView` calls keep the main-thread refusal (`main-thread-wkwebview-load-file-url-allowing-read-access-to-url`, `main-thread-wkwebview-evaluate-java-script-completion-handler`). A script message handler is an `ObjCDelegate('WKScriptMessageHandler')`. Measured: a JSON string and a number posted by a user script reach PHP as a string and a float; a script that throws gives the completion handler an `NSError`; a file page reads a script beside it. The first WebKit case now waits for the title too: WebKit can set it a run-loop pass after it reports the finish (it read empty once on ZTS). `tests/WebKitTest.php`; full suite 450 passed, 10 skipped, NTS and ZTS. [surface](api/surface.md)
