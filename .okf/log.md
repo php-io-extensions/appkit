@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-02
+
+* **Core Graphics and notifications**: `CGContext::setRGBFillColor()` and `fillRect()` (CGContextSetRGBFillColor, CGContextFillRect), `CGBitmapContext::getData()` (CGBitmapContextGetData), and the constants `NSWindowDidChangeBackingPropertiesNotification` and `NSWindowDidChangeScreenNotification`, each 1:1 ([surface](/api/surface.md)). Tests: CoreGraphicsTest (fill bytes read back, getData address) and ConstantsTest; 37 passed in the two files on Homebrew PHP 8.4 NTS and ZTS after `install-macos.sh`. No version bump.
+
 ## 2026-11-28
 
 * **Version**: 0.11.3 in `PHP_APPKIT_VERSION` (`php_appkit.h`), the version test, the README and AGENTS; nothing else changed.

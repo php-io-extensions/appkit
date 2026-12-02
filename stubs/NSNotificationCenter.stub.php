@@ -21,6 +21,22 @@ const NSViewBoundsDidChangeNotification = UNKNOWN;
 const NSWindowDidResizeNotification = UNKNOWN;
 
 /**
+ * Posted when the window's backing scale factor or color space changes.
+ *
+ * @var string
+ * @cvalue appkit_cfstring_constant((CFStringRef) NSWindowDidChangeBackingPropertiesNotification)
+ */
+const NSWindowDidChangeBackingPropertiesNotification = UNKNOWN;
+
+/**
+ * Posted when the window moves to another screen.
+ *
+ * @var string
+ * @cvalue appkit_cfstring_constant((CFStringRef) NSWindowDidChangeScreenNotification)
+ */
+const NSWindowDidChangeScreenNotification = UNKNOWN;
+
+/**
  * Posted when the application stops being the active app: Cmd-Tab, a click on another app.
  *
  * @var string

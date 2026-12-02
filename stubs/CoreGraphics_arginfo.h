@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: aaead72f4d1ab9895502598b3ceb8ec95254041e */
+ * Stub hash: 4b8f6701f7efb5d60e7fabe329dcab5473f6fed4 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CFData_create, 0, 3, CFData, 1)
 	ZEND_ARG_OBJ_INFO(0, allocator, CFAllocator, 1)
@@ -105,6 +105,15 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_drawImage, 0, 2,
 	ZEND_ARG_OBJ_INFO(0, image, CGImage, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_setRGBFillColor, 0, 4, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, red, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, green, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, blue, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, alpha, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_CGContext_fillRect arginfo_class_CGContext_clipToRect
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CGBitmapContext_create, 0, 7, CGBitmapContext, 1)
 	ZEND_ARG_TYPE_INFO(0, data, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, width, IS_LONG, 0)
@@ -114,6 +123,8 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CGBitmapContext_create, 0, 
 	ZEND_ARG_OBJ_INFO(0, space, CGColorSpace, 1)
 	ZEND_ARG_TYPE_INFO(0, bitmapInfo, IS_LONG, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_class_CGBitmapContext_getData arginfo_class_CFData_getLength
 
 ZEND_METHOD(CFData, create);
 ZEND_METHOD(CFData, createMutable);
@@ -139,7 +150,10 @@ ZEND_METHOD(CGContext, scaleCTM);
 ZEND_METHOD(CGContext, setInterpolationQuality);
 ZEND_METHOD(CGContext, getInterpolationQuality);
 ZEND_METHOD(CGContext, drawImage);
+ZEND_METHOD(CGContext, setRGBFillColor);
+ZEND_METHOD(CGContext, fillRect);
 ZEND_METHOD(CGBitmapContext, create);
+ZEND_METHOD(CGBitmapContext, getData);
 
 static const zend_function_entry class_CFData_methods[] = {
 	ZEND_ME(CFData, create, arginfo_class_CFData_create, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -186,11 +200,14 @@ static const zend_function_entry class_CGContext_methods[] = {
 	ZEND_ME(CGContext, setInterpolationQuality, arginfo_class_CGContext_setInterpolationQuality, ZEND_ACC_PUBLIC)
 	ZEND_ME(CGContext, getInterpolationQuality, arginfo_class_CGContext_getInterpolationQuality, ZEND_ACC_PUBLIC)
 	ZEND_ME(CGContext, drawImage, arginfo_class_CGContext_drawImage, ZEND_ACC_PUBLIC)
+	ZEND_ME(CGContext, setRGBFillColor, arginfo_class_CGContext_setRGBFillColor, ZEND_ACC_PUBLIC)
+	ZEND_ME(CGContext, fillRect, arginfo_class_CGContext_fillRect, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
 static const zend_function_entry class_CGBitmapContext_methods[] = {
 	ZEND_ME(CGBitmapContext, create, arginfo_class_CGBitmapContext_create, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(CGBitmapContext, getData, arginfo_class_CGBitmapContext_getData, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

@@ -110,6 +110,27 @@ it('draws into memory through a bitmap context, copying under the copy blend mod
         ->and(substr($into(CGBlendMode::NORMAL), 4))->toBe("\xff\xff\xff\xff");
 });
 
+it('fills rectangles with an RGB fill color through a bitmap context, and answers the context memory address', function (): void {
+    $info = kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little;
+    $srgb = CGColorSpace::createWithName(kCGColorSpaceSRGB);
+    $memory = CFData::createMutable(null, 0);
+    $memory->setLength(16);
+    $address = $memory->getMutableBytePtr();
+    $context = CGBitmapContext::create($address, 2, 2, 8, 8, $srgb, $info);
+
+    // user space has its origin at the bottom left, memory starts at the top row
+    $context->setRGBFillColor(1.0, 0.0, 0.0, 1.0);
+    $context->fillRect(new NSRect(0.0, 0.0, 1.0, 1.0));
+    $context->setRGBFillColor(0.0, 0.0, 1.0, 0.5);
+    $context->fillRect(new NSRect(1.0, 1.0, 1.0, 1.0));
+    $memory->getBytes(new CFRange(0, 16), $bytes);
+
+    // B G R A per pixel: top row (clear, half blue premultiplied), bottom row (red, clear)
+    expect($bytes)->toBe("\x00\x00\x00\x00\x80\x00\x00\x80\x00\x00\xff\xff\x00\x00\x00\x00")
+        ->and($context->getData())->toBe($address)
+        ->and(CGBitmapContext::create(0, 2, 2, 8, 8, $srgb, $info)->getData())->not->toBe(0);
+});
+
 it("gives a colour space's ICC profile", function (): void {
     $icc = CGColorSpace::createWithName(kCGColorSpaceSRGB)->copyICCData();
 

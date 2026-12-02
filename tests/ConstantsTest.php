@@ -11,6 +11,11 @@ it('registers run-loop modes with the strings the frameworks define', function (
         ->and(NSModalPanelRunLoopMode)->toBe('NSModalPanelRunLoopMode');
 });
 
+it('registers the window backing-properties and screen notifications with the strings AppKit defines', function (): void {
+    expect(NSWindowDidChangeBackingPropertiesNotification)->toBe('NSWindowDidChangeBackingPropertiesNotification')
+        ->and(NSWindowDidChangeScreenNotification)->toBe('NSWindowDidChangeScreenNotification');
+});
+
 it('registers the alert and modal responses and the string pasteboard type', function (): void {
     expect(NSAlertFirstButtonReturn)->toBe(1000)
         ->and(NSModalResponseOK)->toBe(1)

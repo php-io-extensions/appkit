@@ -310,6 +310,12 @@ class CGContext extends CFType
 
     /** CGContextDrawImage: $image scaled into $rect, in the context's user space. */
     public function drawImage(NSRect $rect, CGImage $image): void {}
+
+    /** CGContextSetRGBFillColor: the fill color, in the generic RGB space, each component 0 to 1. */
+    public function setRGBFillColor(float $red, float $green, float $blue, float $alpha): void {}
+
+    /** CGContextFillRect: $rect painted with the fill color, in the context's user space. */
+    public function fillRect(NSRect $rect): void {}
 }
 
 /**
@@ -324,4 +330,7 @@ final class CGBitmapContext extends CGContext
      * trusted, as every address hand-off is, and must outlive the context. null when Core Graphics makes none.
      */
     public static function create(int $data, int $width, int $height, int $bitsPerComponent, int $bytesPerRow, ?CGColorSpace $space, int $bitmapInfo): ?CGBitmapContext {}
+
+    /** CGBitmapContextGetData: the address of the context's memory, the caller's or the one Core Graphics allocated; 0 when it has none. */
+    public function getData(): int {}
 }

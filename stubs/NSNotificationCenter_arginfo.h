@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: efd9355c52f0e4aac8dbd20dea5a886213baa06a */
+ * Stub hash: 05bfd94d5983e7ffb147b27581d1666a8ee157ee */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSNotification_name, 0, 0, IS_STRING, 0)
 ZEND_END_ARG_INFO()
@@ -76,6 +76,8 @@ static void register_NSNotificationCenter_symbols(int module_number)
 	REGISTER_STRING_CONSTANT("NSViewFrameDidChangeNotification", appkit_cfstring_constant((CFStringRef) NSViewFrameDidChangeNotification), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("NSViewBoundsDidChangeNotification", appkit_cfstring_constant((CFStringRef) NSViewBoundsDidChangeNotification), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("NSWindowDidResizeNotification", appkit_cfstring_constant((CFStringRef) NSWindowDidResizeNotification), CONST_PERSISTENT);
+	REGISTER_STRING_CONSTANT("NSWindowDidChangeBackingPropertiesNotification", appkit_cfstring_constant((CFStringRef) NSWindowDidChangeBackingPropertiesNotification), CONST_PERSISTENT);
+	REGISTER_STRING_CONSTANT("NSWindowDidChangeScreenNotification", appkit_cfstring_constant((CFStringRef) NSWindowDidChangeScreenNotification), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("NSApplicationDidResignActiveNotification", appkit_cfstring_constant((CFStringRef) NSApplicationDidResignActiveNotification), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("NSControlTextDidChangeNotification", appkit_cfstring_constant((CFStringRef) NSControlTextDidChangeNotification), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("NSTextDidChangeNotification", appkit_cfstring_constant((CFStringRef) NSTextDidChangeNotification), CONST_PERSISTENT);

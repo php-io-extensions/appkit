@@ -362,6 +362,41 @@ ZEND_METHOD(CGContext, clipToRect)
 	CGContextClipToRect(THIS_CONTEXT, NSRectToCGRect(rect));
 }
 
+ZEND_METHOD(CGContext, setRGBFillColor)
+{
+	double red, green, blue, alpha;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_DOUBLE(red)
+		Z_PARAM_DOUBLE(green)
+		Z_PARAM_DOUBLE(blue)
+		Z_PARAM_DOUBLE(alpha)
+	ZEND_PARSE_PARAMETERS_END();
+
+	CGContextSetRGBFillColor(THIS_CONTEXT, (CGFloat) red, (CGFloat) green, (CGFloat) blue, (CGFloat) alpha);
+}
+
+ZEND_METHOD(CGContext, fillRect)
+{
+	zend_object *rect_obj;
+	NSRect rect;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(rect_obj, appkit_ce_NSRect)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_rect_from(rect_obj, 1, &rect)) {
+		RETURN_THROWS();
+	}
+
+	CGContextFillRect(THIS_CONTEXT, NSRectToCGRect(rect));
+}
+
+ZEND_METHOD(CGBitmapContext, getData)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	RETURN_LONG((zend_long) (uintptr_t) CGBitmapContextGetData(THIS_CONTEXT));
+}
+
 ZEND_METHOD(CGContext, translateCTM)
 {
 	double tx, ty;
