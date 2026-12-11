@@ -57,7 +57,7 @@ EOF
   done
 
   dnl Shared, the frameworks go to the .so; compiled in, to PHP's own link line.
-  APPKIT_FRAMEWORKS="Foundation CoreFoundation AppKit QuartzCore CoreGraphics OpenGL IOKit GameController UniformTypeIdentifiers WebKit IOSurface"
+  APPKIT_FRAMEWORKS="Foundation CoreFoundation AppKit QuartzCore CoreGraphics CoreText Accelerate OpenGL IOKit GameController UniformTypeIdentifiers WebKit IOSurface"
   if test "$ext_shared" = "yes"; then
     for appkit_framework in $APPKIT_FRAMEWORKS; do
       APPKIT_SHARED_LIBADD="$APPKIT_SHARED_LIBADD -framework $appkit_framework"

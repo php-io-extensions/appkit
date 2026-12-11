@@ -286,6 +286,90 @@ final class CGImage extends CFType
 }
 
 /**
+ * @var int
+ * @cvalue kCGGradientDrawsBeforeStartLocation
+ */
+const kCGGradientDrawsBeforeStartLocation = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue kCGGradientDrawsAfterEndLocation
+ */
+const kCGGradientDrawsAfterEndLocation = UNKNOWN;
+
+enum CGLineCap: int
+{
+    case BUTT = 0;
+    case ROUND = 1;
+    case SQUARE = 2;
+}
+
+enum CGLineJoin: int
+{
+    case MITER = 0;
+    case ROUND = 1;
+    case BEVEL = 2;
+}
+
+final class CGAffineTransform
+{
+    public float $a;
+    public float $b;
+    public float $c;
+    public float $d;
+    public float $tx;
+    public float $ty;
+
+    public function __construct(float $a, float $b, float $c, float $d, float $tx, float $ty) {}
+}
+
+/**
+ * @not-serializable
+ */
+final class CGPath extends CFType
+{
+    public static function createMutable(): ?CGPath {}
+
+    public function moveToPoint(?CGAffineTransform $m, float $x, float $y): void {}
+
+    public function addLineToPoint(?CGAffineTransform $m, float $x, float $y): void {}
+
+    public function addCurveToPoint(?CGAffineTransform $m, float $cp1x, float $cp1y, float $cp2x, float $cp2y, float $x, float $y): void {}
+
+    public function closeSubpath(): void {}
+}
+
+/**
+ * @not-serializable
+ */
+final class CGGradient extends CFType
+{
+    public static function createWithColorComponents(?CGColorSpace $space, array $components, ?array $locations, int $count): ?CGGradient {}
+}
+
+/**
+ * @not-serializable
+ */
+final class CGFont extends CFType
+{
+    public static function createWithDataProvider(CGDataProvider $provider): ?CGFont {}
+}
+
+/**
+ * @not-serializable
+ */
+final class CTFont extends CFType
+{
+    public static function createWithGraphicsFont(CGFont $graphicsFont, float $size, ?CGAffineTransform $matrix, ?CFType $attributes): ?CTFont {}
+
+    public function drawGlyphs(int $glyphs, int $positions, int $count, CGContext $context): void {}
+}
+
+function vDSP_vfltu16(int $A, int $IA, int $C, int $IC, int $N): void {}
+
+function vDSP_vfixu16(int $A, int $IA, int $C, int $IC, int $N): void {}
+
+/**
  * A CGContextRef: the one NSGraphicsContext::currentContext()->CGContext() answers inside drawRect:.
  *
  * @not-serializable
@@ -300,9 +384,21 @@ class CGContext extends CFType
 
     public function clipToRect(NSRect $rect): void {}
 
+    public function clipToRects(array $rects, int $count): void {}
+
+    public function clip(): void {}
+
+    public function eoClip(): void {}
+
+    public function clipToMask(NSRect $rect, CGImage $mask): void {}
+
     public function translateCTM(float $tx, float $ty): void {}
 
     public function scaleCTM(float $sx, float $sy): void {}
+
+    public function concatCTM(CGAffineTransform $transform): void {}
+
+    public function setAlpha(float $alpha): void {}
 
     public function setInterpolationQuality(CGInterpolationQuality $quality): void {}
 
@@ -311,11 +407,47 @@ class CGContext extends CFType
     /** CGContextDrawImage: $image scaled into $rect, in the context's user space. */
     public function drawImage(NSRect $rect, CGImage $image): void {}
 
+    public function drawTiledImage(NSRect $rect, CGImage $image): void {}
+
     /** CGContextSetRGBFillColor: the fill color, in the generic RGB space, each component 0 to 1. */
     public function setRGBFillColor(float $red, float $green, float $blue, float $alpha): void {}
 
+    public function setRGBStrokeColor(float $red, float $green, float $blue, float $alpha): void {}
+
+    public function setLineWidth(float $width): void {}
+
+    public function setLineCap(CGLineCap $cap): void {}
+
+    public function setLineJoin(CGLineJoin $join): void {}
+
+    public function setMiterLimit(float $limit): void {}
+
+    public function setLineDash(float $phase, array $lengths, int $count): void {}
+
+    public function addPath(CGPath $path): void {}
+
+    public function fillPath(): void {}
+
+    public function eoFillPath(): void {}
+
+    public function strokePath(): void {}
+
+    public function replacePathWithStrokedPath(): void {}
+
     /** CGContextFillRect: $rect painted with the fill color, in the context's user space. */
     public function fillRect(NSRect $rect): void {}
+
+    public function clearRect(NSRect $rect): void {}
+
+    public function flush(): void {}
+
+    public function drawLinearGradient(CGGradient $gradient, NSPoint $startPoint, NSPoint $endPoint, int $options): void {}
+
+    public function drawRadialGradient(CGGradient $gradient, NSPoint $startCenter, float $startRadius, NSPoint $endCenter, float $endRadius, int $options): void {}
+
+    public function beginTransparencyLayer(?CFType $auxiliaryInfo): void {}
+
+    public function endTransparencyLayer(): void {}
 }
 
 /**
@@ -333,4 +465,6 @@ final class CGBitmapContext extends CGContext
 
     /** CGBitmapContextGetData: the address of the context's memory, the caller's or the one Core Graphics allocated; 0 when it has none. */
     public function getData(): int {}
+
+    public function createImage(): ?CGImage {}
 }

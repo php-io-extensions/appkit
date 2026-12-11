@@ -233,3 +233,54 @@ it('carries the CGError values', function (): void {
         kCGErrorNotImplemented, kCGErrorRangeCheck, kCGErrorTypeCheck, kCGErrorInvalidOperation, kCGErrorNoneAvailable])
         ->toBe([0, 1000, 1001, 1002, 1003, 1004, 1006, 1007, 1008, 1010, 1011]);
 });
+
+it('builds CGPath, strokes, gradients, transparency layers, and converts u16 via vDSP', function (): void {
+    $info = kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little;
+    $srgb = CGColorSpace::createWithName(kCGColorSpaceSRGB);
+    $memory = CFData::createMutable(null, 0);
+    $memory->setLength(16 * 16 * 4);
+    $address = $memory->getMutableBytePtr();
+    $ctx = CGBitmapContext::create($address, 16, 16, 8, 16 * 4, $srgb, $info);
+
+    $ctx->clearRect(new NSRect(0.0, 0.0, 16.0, 16.0));
+    $path = CGPath::createMutable();
+    $path->moveToPoint(null, 0.0, 0.0);
+    $path->addLineToPoint(null, 16.0, 0.0);
+    $path->addLineToPoint(null, 16.0, 16.0);
+    $path->addLineToPoint(null, 0.0, 16.0);
+    $path->closeSubpath();
+
+    $grad = CGGradient::createWithColorComponents($srgb, [1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0], [0.0, 1.0], 2);
+    $ctx->saveGState();
+    $ctx->addPath($path);
+    $ctx->clip();
+    $ctx->drawLinearGradient($grad, new NSPoint(0.0, 0.0), new NSPoint(16.0, 0.0), kCGGradientDrawsBeforeStartLocation | kCGGradientDrawsAfterEndLocation);
+    $ctx->restoreGState();
+
+    $ctx->beginTransparencyLayer(null);
+    $ctx->setRGBStrokeColor(0.0, 1.0, 0.0, 1.0);
+    $ctx->setLineWidth(2.0);
+    $ctx->setLineCap(CGLineCap::ROUND);
+    $ctx->setLineJoin(CGLineJoin::BEVEL);
+    $ctx->setMiterLimit(10.0);
+    $ctx->setLineDash(0.0, [], 0);
+    $ctx->addPath($path);
+    $ctx->strokePath();
+    $ctx->endTransparencyLayer();
+    $ctx->flush();
+
+    expect($ctx->createImage())->toBeInstanceOf(CGImage::class);
+
+    // vDSP_vfltu16 + vDSP_vfixu16 stride-2 conversion from uint32[] to uint16[]
+    $src = CFData::create(null, pack('V*', 42, 100, 65535), 12);
+    $tmp = CFData::createMutable(null, 0);
+    $tmp->setLength(12);
+    $dst = CFData::createMutable(null, 0);
+    $dst->setLength(6);
+
+    vDSP_vfltu16($src->getMutableBytePtr(), 2, $tmp->getMutableBytePtr(), 1, 3);
+    vDSP_vfixu16($tmp->getMutableBytePtr(), 1, $dst->getMutableBytePtr(), 1, 3);
+    $dst->getBytes(new CFRange(0, 6), $out);
+
+    expect(array_values(unpack('v*', $out)))->toBe([42, 100, 65535]);
+});
