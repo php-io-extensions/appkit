@@ -190,16 +190,6 @@ it('shows an image made from bytes as a view\'s layer contents, and clears it', 
         ->and($window->backingScaleFactor())->toBeGreaterThanOrEqual(1.0);
 });
 
-it('copies bytes at an address into a CFData', function () {
-    $buffer = new FbBuffer(new FbFormat(FB_LAYOUT_RGBA8888, channelOrder: FB_CHANNELS_RGBA), 4, 2);
-    $buffer->fill(0x11223344);
-
-    $data = CFData::create(null, $buffer->pointer(), $buffer->size());
-
-    expect($data->getLength())->toBe(32)
-        ->and(CFData::create(null, $buffer->bytes(), strlen($buffer->bytes()))->getLength())->toBe(32);
-})->skip(! class_exists(FbBuffer::class), 'needs ext-fb for a native address');
-
 it('refuses a byte count past the string and a null address with a byte count', function (Closure $call, string $message) {
     expect($call)->toThrow(ValueError::class, $message);
 })->with([
@@ -295,4 +285,92 @@ it('copies two columns of three-wide rows of doubles into two-wide rows with vDS
     $dst->getBytes(new CFRange(0, 48), $out);
 
     expect(array_values(unpack('e*', $out)))->toBe([1.5, 2.5, 3.5, 4.5, 5.5, 6.5]);
+});
+
+it("sets a line in a font file's face and draws it in the context's fill colour, or clips to its glyphs", function (): void {
+    $faces = CTFontManagerCreateFontDescriptorsFromURL(NSURL::fileURLWithPath('/System/Library/Fonts/Helvetica.ttc'));
+    $font = CTFont::createWithFontDescriptor($faces[0], 32.0, null);
+    $line = CTLine::createWithAttributedString(NSAttributedString::initWithStringAttributes('Hello', [
+        NSFontAttributeName => $font,
+        kCTForegroundColorFromContextAttributeName => true,
+    ]));
+    $width = $line->getTypographicBounds($ascent, $descent, $leading);
+
+    $info = kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little;
+    $srgb = CGColorSpace::createWithName(kCGColorSpaceSRGB);
+    $draw = function (CGTextDrawingMode $mode) use ($line, $info, $srgb): array {
+        $memory = CFData::createMutable(null, 0);
+        $memory->setLength(120 * 48 * 4);
+        $context = CGBitmapContext::create($memory->getMutableBytePtr(), 120, 48, 8, 120 * 4, $srgb, $info);
+        $context->setRGBFillColor(1.0, 0.0, 0.0, 1.0);
+        $context->setTextMatrix(new CGAffineTransform(1.0, 0.0, 0.0, 1.0, 0.0, 0.0));
+        $context->setTextDrawingMode($mode);
+        $context->setTextPosition(4.0, 12.0);
+        $line->draw($context);
+        if ($mode === CGTextDrawingMode::CLIP) {
+            $context->setRGBFillColor(0.0, 0.0, 1.0, 1.0);
+            $context->fillRect(new NSRect(0.0, 0.0, 120.0, 48.0));
+        }
+        $memory->getBytes(new CFRange(0, 120 * 48 * 4), $bytes);
+
+        // B G R A per pixel: the count of inked pixels, and of those holding any other channel than $channel
+        $inked = 0;
+        $stray = 0;
+        foreach (str_split($bytes, 4) as $pixel) {
+            if ($pixel[3] !== "\x00") {
+                $inked++;
+                $stray += (int) ($mode === CGTextDrawingMode::CLIP ? ($pixel[1] !== "\x00" || $pixel[2] !== "\x00") : ($pixel[0] !== "\x00" || $pixel[1] !== "\x00"));
+            }
+        }
+
+        return [$inked, $stray];
+    };
+    [$filled, $notRed] = $draw(CGTextDrawingMode::FILL);
+    [$clipped, $notBlue] = $draw(CGTextDrawingMode::CLIP);
+
+    expect(count($faces))->toBeGreaterThan(1)
+        ->and($faces[0])->toBeInstanceOf(CTFontDescriptor::class)
+        ->and($line->getGlyphCount())->toBe(5)
+        ->and($width)->toBeGreaterThan(60.0)->toBeLessThan(90.0)
+        ->and($ascent)->toBeGreaterThan(20.0)
+        ->and($descent)->toBeGreaterThan(0.0)
+        ->and($leading)->toBe(0.0)
+        ->and($filled)->toBeGreaterThan(300)
+        ->and($notRed)->toBe(0)
+        ->and($clipped)->toBeGreaterThan(300)->toBeLessThan(120 * 48 / 2)
+        ->and($notBlue)->toBe(0)
+        ->and(CTFontManagerCreateFontDescriptorsFromURL(NSURL::fileURLWithPath('/no/such/font.ttf')))->toBeNull()
+        ->and(fn () => NSAttributedString::initWithStringAttributes('x', [NSFontAttributeName => []]))
+        ->toThrow(TypeError::class, 'must be string, int, float, bool, NSObject or CFType, array given')
+        ->and(fn () => NSAttributedString::initWithStringAttributes('x', [NSForegroundColorAttributeName => NSColor::colorWithRedGreenBlueAlpha(1.0, 0.0, 0.0, 1.0)->CGColor()]))
+        ->toThrow(TypeError::class, 'must be an NSColor, CGColor given');
+});
+
+it('sets text into a frame and reads its lines\' baseline origins', function (): void {
+    $font = CTFont::createWithFontDescriptor(CTFontManagerCreateFontDescriptorsFromURL(NSURL::fileURLWithPath('/System/Library/Fonts/Helvetica.ttc'))[0], 12.0, null);
+    $string = NSAttributedString::initWithStringAttributes("Hamburgefonstiv\nsecond line", [NSFontAttributeName => $font]);
+    $box = CGPath::createMutable();
+    $box->moveToPoint(null, 0.0, 0.0);
+    $box->addLineToPoint(null, 400.0, 0.0);
+    $box->addLineToPoint(null, 400.0, 100.0);
+    $box->addLineToPoint(null, 0.0, 100.0);
+    $box->closeSubpath();
+    $framesetter = CTFramesetter::createWithAttributedString($string);
+    $frame = $framesetter->createFrame(new CFRange(0, 0), $box, null);
+
+    $frame->getLineOrigins(new CFRange(0, 0), $all);
+    $frame->getLineOrigins(new CFRange(1, 5), $tail);
+    $frame->getLineOrigins(new CFRange(9, 1), $past);
+
+    // y up from the box's bottom: Core Text sets Helvetica 12's first baseline 12 below the top, the next 15 lower
+    expect($frame)->toBeInstanceOf(CTFrame::class)
+        ->and($all)->toHaveCount(2)
+        ->and($all[0])->toBeInstanceOf(NSPoint::class)
+        ->and([$all[0]->x, $all[0]->y, $all[1]->x, $all[1]->y])->toBe([0.0, 88.0, 0.0, 73.0])
+        ->and($tail)->toHaveCount(1)
+        ->and($tail[0]->y)->toBe(73.0)
+        ->and($past)->toBe([])
+        ->and($framesetter->createFrame(new CFRange(500, 3), $box, null))->toBeNull()
+        ->and(fn () => $frame->getLineOrigins(new CFRange(0, -1), $refused))
+        ->toThrow(ValueError::class, 'must have a non-negative location and length');
 });

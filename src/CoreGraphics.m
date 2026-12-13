@@ -9,6 +9,8 @@ _Static_assert(kCGBlendModeNormal == 0 && kCGBlendModeLuminosity == 15 && kCGBle
 	&& kCGBlendModeXOR == 25 && kCGBlendModePlusLighter == 27, "CGBlendMode values moved");
 _Static_assert(kCGLineCapButt == 0 && kCGLineCapRound == 1 && kCGLineCapSquare == 2, "CGLineCap values moved");
 _Static_assert(kCGLineJoinMiter == 0 && kCGLineJoinRound == 1 && kCGLineJoinBevel == 2, "CGLineJoin values moved");
+_Static_assert(kCGTextFill == 0 && kCGTextStroke == 1 && kCGTextFillStroke == 2 && kCGTextInvisible == 3 && kCGTextFillClip == 4
+	&& kCGTextStrokeClip == 5 && kCGTextFillStrokeClip == 6 && kCGTextClip == 7, "CGTextDrawingMode values moved");
 
 void appkit_register_CoreGraphics(int module_number)
 {
@@ -27,6 +29,15 @@ void appkit_register_CoreGraphics(int module_number)
 	appkit_object_setup(appkit_ce_CGFont);
 	appkit_ce_CTFont = register_class_CTFont(appkit_ce_CFType);
 	appkit_object_setup(appkit_ce_CTFont);
+	appkit_ce_CTFontDescriptor = register_class_CTFontDescriptor(appkit_ce_CFType);
+	appkit_object_setup(appkit_ce_CTFontDescriptor);
+	appkit_ce_CTLine = register_class_CTLine(appkit_ce_CFType);
+	appkit_object_setup(appkit_ce_CTLine);
+	appkit_ce_CTFramesetter = register_class_CTFramesetter(appkit_ce_CFType);
+	appkit_object_setup(appkit_ce_CTFramesetter);
+	appkit_ce_CTFrame = register_class_CTFrame(appkit_ce_CFType);
+	appkit_object_setup(appkit_ce_CTFrame);
+	appkit_ce_CGTextDrawingMode = register_class_CGTextDrawingMode();
 	appkit_ce_CGContext = register_class_CGContext(appkit_ce_CFType);
 	appkit_object_setup(appkit_ce_CGContext);
 
@@ -83,7 +94,7 @@ ZEND_METHOD(CFData, create)
 		RETURN_THROWS();
 	}
 
-	/* The address is trusted: an ext-fb buffer's pointer() with its size(). */
+	/* The address is trusted: another extension's buffer address with its byte count. */
 	appkit_return_created(return_value, CFDataCreate(cf_allocator, (const UInt8 *) (uintptr_t) address, (CFIndex) length));
 }
 
@@ -703,6 +714,254 @@ ZEND_METHOD(CTFont, drawGlyphs)
 	if (count > 0) {
 		CTFontDrawGlyphs((CTFontRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS)), (const CGGlyph *) (uintptr_t) glyphs, (const CGPoint *) (uintptr_t) positions, (size_t) count, (CGContextRef) APPKIT_CF(ctx_obj));
 	}
+}
+
+ZEND_METHOD(CTFont, createWithFontDescriptor)
+{
+	zend_object *desc_obj, *m_obj;
+	double size;
+	CGAffineTransform m;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(desc_obj, appkit_ce_CTFontDescriptor)
+		Z_PARAM_DOUBLE(size)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(m_obj, appkit_ce_CGAffineTransform)
+	ZEND_PARSE_PARAMETERS_END();
+
+	const CGAffineTransform *mp = NULL;
+	if (m_obj != NULL) {
+		if (!appkit_affine_from(m_obj, 3, &m)) {
+			RETURN_THROWS();
+		}
+		mp = &m;
+	}
+	APPKIT_BEGIN
+		appkit_return_created_as(return_value, CTFontCreateWithFontDescriptor((CTFontDescriptorRef) APPKIT_CF(desc_obj), (CGFloat) size, mp), appkit_ce_CTFont);
+	APPKIT_END
+}
+
+ZEND_FUNCTION(CTFontManagerCreateFontDescriptorsFromURL)
+{
+	zend_object *url_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(url_obj, appkit_ce_NSURL)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		CFArrayRef descriptors = CTFontManagerCreateFontDescriptorsFromURL((CFURLRef) APPKIT_ID(url_obj));
+		if (descriptors == NULL) {
+			RETURN_NULL();
+		}
+
+		CFIndex count = CFArrayGetCount(descriptors);
+		array_init_size(return_value, (uint32_t) count);
+		for (CFIndex at = 0; at < count; at++) {
+			zval descriptor;
+			appkit_box_cf_as(&descriptor, CFArrayGetValueAtIndex(descriptors, at), appkit_ce_CTFontDescriptor);
+			add_next_index_zval(return_value, &descriptor);
+		}
+		CFRelease(descriptors);
+	APPKIT_END
+}
+
+ZEND_METHOD(CTLine, createWithAttributedString)
+{
+	zend_object *string_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(string_obj, appkit_ce_NSAttributedString)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		appkit_return_created_as(return_value, CTLineCreateWithAttributedString((CFAttributedStringRef) APPKIT_ID(string_obj)), appkit_ce_CTLine);
+	APPKIT_END
+}
+
+ZEND_METHOD(CTLine, getTypographicBounds)
+{
+	zval *ascent_ref, *descent_ref, *leading_ref;
+	CGFloat ascent = 0, descent = 0, leading = 0;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_ZVAL(ascent_ref)
+		Z_PARAM_ZVAL(descent_ref)
+		Z_PARAM_ZVAL(leading_ref)
+	ZEND_PARSE_PARAMETERS_END();
+
+	double width = 0;
+	APPKIT_BEGIN
+		width = CTLineGetTypographicBounds((CTLineRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS)), &ascent, &descent, &leading);
+	APPKIT_END
+	ZEND_TRY_ASSIGN_REF_DOUBLE(ascent_ref, (double) ascent);
+	ZEND_TRY_ASSIGN_REF_DOUBLE(descent_ref, (double) descent);
+	ZEND_TRY_ASSIGN_REF_DOUBLE(leading_ref, (double) leading);
+	RETURN_DOUBLE(width);
+}
+
+ZEND_METHOD(CTLine, getGlyphCount)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		RETVAL_LONG((zend_long) CTLineGetGlyphCount((CTLineRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS))));
+	APPKIT_END
+}
+
+ZEND_METHOD(CTLine, draw)
+{
+	zend_object *ctx_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(ctx_obj, appkit_ce_CGContext)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		CTLineDraw((CTLineRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS)), (CGContextRef) APPKIT_CF(ctx_obj));
+	APPKIT_END
+}
+
+ZEND_METHOD(CTFramesetter, createWithAttributedString)
+{
+	zend_object *string_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(string_obj, appkit_ce_NSAttributedString)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		appkit_return_created_as(return_value, CTFramesetterCreateWithAttributedString((CFAttributedStringRef) APPKIT_ID(string_obj)), appkit_ce_CTFramesetter);
+	APPKIT_END
+}
+
+ZEND_METHOD(CTFramesetter, createFrame)
+{
+	zend_object *range_obj, *path_obj;
+	HashTable *attributes = NULL;
+	NSRange range;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(range_obj, appkit_ce_CFRange)
+		Z_PARAM_OBJ_OF_CLASS(path_obj, appkit_ce_CGPath)
+		Z_PARAM_ARRAY_HT_OR_NULL(attributes)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_range_from(range_obj, 1, &range)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		NSDictionary *dictionary = attributes != NULL ? appkit_nsdictionary(attributes, 3) : nil;
+		if (attributes != NULL && dictionary == nil) {
+			RETURN_THROWS();
+		}
+		appkit_return_created_as(return_value, CTFramesetterCreateFrame((CTFramesetterRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS)),
+			CFRangeMake((CFIndex) range.location, (CFIndex) range.length), (CGPathRef) APPKIT_CF(path_obj), (CFDictionaryRef) dictionary), appkit_ce_CTFrame);
+	APPKIT_END
+}
+
+ZEND_METHOD(CTFrame, getLineOrigins)
+{
+	zend_object *range_obj;
+	zval *origins_ref;
+	zend_long location, length;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(range_obj, appkit_ce_CFRange)
+		Z_PARAM_ZVAL(origins_ref)
+	ZEND_PARSE_PARAMETERS_END();
+
+	/* Core Text reads a negative length as a huge count and writes past the buffer (SIGSEGV). */
+	if (!APPKIT_PROBE_OFF("ctframe-line-origins-negative-length")) {
+		NSRange range;
+		if (!appkit_range_from(range_obj, 1, &range)) { /* binding:ctframe-line-origins-negative-length */
+			RETURN_THROWS();
+		}
+		location = (zend_long) range.location;
+		length = (zend_long) range.length;
+	} else {
+		location = zval_get_long(OBJ_PROP_NUM(range_obj, 0));
+		length = zval_get_long(OBJ_PROP_NUM(range_obj, 1));
+	}
+
+	CTFrameRef frame = (CTFrameRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS));
+	zend_long lines = 0;
+	APPKIT_BEGIN
+		lines = (zend_long) CFArrayGetCount(CTFrameGetLines(frame));
+	APPKIT_END
+
+	/* Core Text writes one origin per line that exists in the range, and none past the last line. */
+	zend_long available = location >= 0 && location < lines ? lines - location : 0;
+	zend_long count = length == 0 ? available : (length < available ? length : available);
+	if (count < 0) {
+		count = 0;
+	}
+	CGPoint *points = ecalloc((size_t) (lines > count ? lines : count) + 1, sizeof(CGPoint));
+	@autoreleasepool {
+		@try {
+			if (count > 0 || length < 0) {
+				CTFrameGetLineOrigins(frame, CFRangeMake((CFIndex) location, (CFIndex) (length < 0 ? length : count)), points);
+			}
+		} @catch (NSException *appkit_exception) {
+			/* APPKIT_END's translation, with the points given back first. */
+			efree(points);
+			appkit_throw_nsexception(appkit_exception);
+			RETURN_THROWS();
+		}
+	}
+
+	zval list;
+	array_init_size(&list, (uint32_t) count);
+	for (zend_long at = 0; at < count; at++) {
+		zval point;
+		appkit_return_point(&point, NSMakePoint(points[at].x, points[at].y));
+		add_next_index_zval(&list, &point);
+	}
+	efree(points);
+	ZEND_TRY_ASSIGN_REF_ARR(origins_ref, Z_ARR(list));
+}
+
+ZEND_METHOD(CGContext, setTextMatrix)
+{
+	zend_object *t_obj;
+	CGAffineTransform t;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(t_obj, appkit_ce_CGAffineTransform)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_affine_from(t_obj, 1, &t)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		CGContextSetTextMatrix(THIS_CONTEXT, t);
+	APPKIT_END
+}
+
+ZEND_METHOD(CGContext, setTextPosition)
+{
+	double x, y;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_DOUBLE(x)
+		Z_PARAM_DOUBLE(y)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		CGContextSetTextPosition(THIS_CONTEXT, (CGFloat) x, (CGFloat) y);
+	APPKIT_END
+}
+
+ZEND_METHOD(CGContext, setTextDrawingMode)
+{
+	zend_object *mode;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(mode, appkit_ce_CGTextDrawingMode)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		CGContextSetTextDrawingMode(THIS_CONTEXT, (CGTextDrawingMode) appkit_enum_value(mode, 0));
+	APPKIT_END
 }
 
 ZEND_FUNCTION(vDSP_vfltu16)

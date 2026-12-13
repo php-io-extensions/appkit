@@ -1,5 +1,9 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d0cf531256881d8540cebe7502de1d8a7f645f31 */
+ * Stub hash: c8789fb51bfadb752e4a4bc17a40fae0f96b982f */
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_CTFontManagerCreateFontDescriptorsFromURL, 0, 1, IS_ARRAY, 1)
+	ZEND_ARG_OBJ_INFO(0, fileURL, NSURL, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_vDSP_vfltu16, 0, 5, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, A, IS_LONG, 0)
@@ -147,6 +151,43 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CTFont_drawGlyphs, 0, 4, I
 	ZEND_ARG_OBJ_INFO(0, context, CGContext, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTFont_createWithFontDescriptor, 0, 3, CTFont, 1)
+	ZEND_ARG_OBJ_INFO(0, descriptor, CTFontDescriptor, 0)
+	ZEND_ARG_TYPE_INFO(0, size, IS_DOUBLE, 0)
+	ZEND_ARG_OBJ_INFO(0, matrix, CGAffineTransform, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTLine_createWithAttributedString, 0, 1, CTLine, 1)
+	ZEND_ARG_OBJ_INFO(0, attrString, NSAttributedString, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CTLine_getTypographicBounds, 0, 3, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(1, ascent, IS_DOUBLE, 1)
+	ZEND_ARG_TYPE_INFO(1, descent, IS_DOUBLE, 1)
+	ZEND_ARG_TYPE_INFO(1, leading, IS_DOUBLE, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_CTLine_getGlyphCount arginfo_class_CFData_getLength
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CTLine_draw, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, context, CGContext, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTFramesetter_createWithAttributedString, 0, 1, CTFramesetter, 1)
+	ZEND_ARG_OBJ_INFO(0, attrString, NSAttributedString, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTFramesetter_createFrame, 0, 3, CTFrame, 1)
+	ZEND_ARG_OBJ_INFO(0, stringRange, CFRange, 0)
+	ZEND_ARG_OBJ_INFO(0, path, CGPath, 0)
+	ZEND_ARG_TYPE_INFO(0, frameAttributes, IS_ARRAY, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CTFrame_getLineOrigins, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, range, CFRange, 0)
+	ZEND_ARG_TYPE_INFO(1, origins, IS_ARRAY, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_setBlendMode, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, mode, CGBlendMode, 0)
 ZEND_END_ARG_INFO()
@@ -196,6 +237,19 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_setInterpolation
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CGContext_getInterpolationQuality, 0, 0, CGInterpolationQuality, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_setTextMatrix, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, t, CGAffineTransform, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_setTextPosition, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, x, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, y, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_setTextDrawingMode, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, mode, CGTextDrawingMode, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_drawImage, 0, 2, IS_VOID, 0)
@@ -291,6 +345,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CGBitmapContext_createImage, 0, 0, CGImage, 1)
 ZEND_END_ARG_INFO()
 
+ZEND_FUNCTION(CTFontManagerCreateFontDescriptorsFromURL);
 ZEND_FUNCTION(vDSP_vfltu16);
 ZEND_FUNCTION(vDSP_vfixu16);
 ZEND_FUNCTION(vDSP_mmovD);
@@ -319,6 +374,14 @@ ZEND_METHOD(CGGradient, createWithColorComponents);
 ZEND_METHOD(CGFont, createWithDataProvider);
 ZEND_METHOD(CTFont, createWithGraphicsFont);
 ZEND_METHOD(CTFont, drawGlyphs);
+ZEND_METHOD(CTFont, createWithFontDescriptor);
+ZEND_METHOD(CTLine, createWithAttributedString);
+ZEND_METHOD(CTLine, getTypographicBounds);
+ZEND_METHOD(CTLine, getGlyphCount);
+ZEND_METHOD(CTLine, draw);
+ZEND_METHOD(CTFramesetter, createWithAttributedString);
+ZEND_METHOD(CTFramesetter, createFrame);
+ZEND_METHOD(CTFrame, getLineOrigins);
 ZEND_METHOD(CGContext, setBlendMode);
 ZEND_METHOD(CGContext, saveGState);
 ZEND_METHOD(CGContext, restoreGState);
@@ -333,6 +396,9 @@ ZEND_METHOD(CGContext, concatCTM);
 ZEND_METHOD(CGContext, setAlpha);
 ZEND_METHOD(CGContext, setInterpolationQuality);
 ZEND_METHOD(CGContext, getInterpolationQuality);
+ZEND_METHOD(CGContext, setTextMatrix);
+ZEND_METHOD(CGContext, setTextPosition);
+ZEND_METHOD(CGContext, setTextDrawingMode);
 ZEND_METHOD(CGContext, drawImage);
 ZEND_METHOD(CGContext, drawTiledImage);
 ZEND_METHOD(CGContext, setRGBFillColor);
@@ -359,6 +425,7 @@ ZEND_METHOD(CGBitmapContext, getData);
 ZEND_METHOD(CGBitmapContext, createImage);
 
 static const zend_function_entry ext_functions[] = {
+	ZEND_FE(CTFontManagerCreateFontDescriptorsFromURL, arginfo_CTFontManagerCreateFontDescriptorsFromURL)
 	ZEND_FE(vDSP_vfltu16, arginfo_vDSP_vfltu16)
 	ZEND_FE(vDSP_vfixu16, arginfo_vDSP_vfixu16)
 	ZEND_FE(vDSP_mmovD, arginfo_vDSP_mmovD)
@@ -427,6 +494,26 @@ static const zend_function_entry class_CGFont_methods[] = {
 static const zend_function_entry class_CTFont_methods[] = {
 	ZEND_ME(CTFont, createWithGraphicsFont, arginfo_class_CTFont_createWithGraphicsFont, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(CTFont, drawGlyphs, arginfo_class_CTFont_drawGlyphs, ZEND_ACC_PUBLIC)
+	ZEND_ME(CTFont, createWithFontDescriptor, arginfo_class_CTFont_createWithFontDescriptor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_CTLine_methods[] = {
+	ZEND_ME(CTLine, createWithAttributedString, arginfo_class_CTLine_createWithAttributedString, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(CTLine, getTypographicBounds, arginfo_class_CTLine_getTypographicBounds, ZEND_ACC_PUBLIC)
+	ZEND_ME(CTLine, getGlyphCount, arginfo_class_CTLine_getGlyphCount, ZEND_ACC_PUBLIC)
+	ZEND_ME(CTLine, draw, arginfo_class_CTLine_draw, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_CTFramesetter_methods[] = {
+	ZEND_ME(CTFramesetter, createWithAttributedString, arginfo_class_CTFramesetter_createWithAttributedString, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(CTFramesetter, createFrame, arginfo_class_CTFramesetter_createFrame, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_CTFrame_methods[] = {
+	ZEND_ME(CTFrame, getLineOrigins, arginfo_class_CTFrame_getLineOrigins, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -445,6 +532,9 @@ static const zend_function_entry class_CGContext_methods[] = {
 	ZEND_ME(CGContext, setAlpha, arginfo_class_CGContext_setAlpha, ZEND_ACC_PUBLIC)
 	ZEND_ME(CGContext, setInterpolationQuality, arginfo_class_CGContext_setInterpolationQuality, ZEND_ACC_PUBLIC)
 	ZEND_ME(CGContext, getInterpolationQuality, arginfo_class_CGContext_getInterpolationQuality, ZEND_ACC_PUBLIC)
+	ZEND_ME(CGContext, setTextMatrix, arginfo_class_CGContext_setTextMatrix, ZEND_ACC_PUBLIC)
+	ZEND_ME(CGContext, setTextPosition, arginfo_class_CGContext_setTextPosition, ZEND_ACC_PUBLIC)
+	ZEND_ME(CGContext, setTextDrawingMode, arginfo_class_CGContext_setTextDrawingMode, ZEND_ACC_PUBLIC)
 	ZEND_ME(CGContext, drawImage, arginfo_class_CGContext_drawImage, ZEND_ACC_PUBLIC)
 	ZEND_ME(CGContext, drawTiledImage, arginfo_class_CGContext_drawTiledImage, ZEND_ACC_PUBLIC)
 	ZEND_ME(CGContext, setRGBFillColor, arginfo_class_CGContext_setRGBFillColor, ZEND_ACC_PUBLIC)
@@ -501,8 +591,48 @@ static void register_CoreGraphics_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("kCGErrorTypeCheck", kCGErrorTypeCheck, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("kCGErrorInvalidOperation", kCGErrorInvalidOperation, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("kCGErrorNoneAvailable", kCGErrorNoneAvailable, CONST_PERSISTENT);
+	REGISTER_STRING_CONSTANT("kCTForegroundColorFromContextAttributeName", appkit_cfstring_constant(kCTForegroundColorFromContextAttributeName), CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("kCGGradientDrawsBeforeStartLocation", kCGGradientDrawsBeforeStartLocation, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("kCGGradientDrawsAfterEndLocation", kCGGradientDrawsAfterEndLocation, CONST_PERSISTENT);
+}
+
+static zend_class_entry *register_class_CGTextDrawingMode(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("CGTextDrawingMode", IS_LONG, NULL);
+
+	zval enum_case_FILL_value;
+	ZVAL_LONG(&enum_case_FILL_value, 0);
+	zend_enum_add_case_cstr(class_entry, "FILL", &enum_case_FILL_value);
+
+	zval enum_case_STROKE_value;
+	ZVAL_LONG(&enum_case_STROKE_value, 1);
+	zend_enum_add_case_cstr(class_entry, "STROKE", &enum_case_STROKE_value);
+
+	zval enum_case_FILL_STROKE_value;
+	ZVAL_LONG(&enum_case_FILL_STROKE_value, 2);
+	zend_enum_add_case_cstr(class_entry, "FILL_STROKE", &enum_case_FILL_STROKE_value);
+
+	zval enum_case_INVISIBLE_value;
+	ZVAL_LONG(&enum_case_INVISIBLE_value, 3);
+	zend_enum_add_case_cstr(class_entry, "INVISIBLE", &enum_case_INVISIBLE_value);
+
+	zval enum_case_FILL_CLIP_value;
+	ZVAL_LONG(&enum_case_FILL_CLIP_value, 4);
+	zend_enum_add_case_cstr(class_entry, "FILL_CLIP", &enum_case_FILL_CLIP_value);
+
+	zval enum_case_STROKE_CLIP_value;
+	ZVAL_LONG(&enum_case_STROKE_CLIP_value, 5);
+	zend_enum_add_case_cstr(class_entry, "STROKE_CLIP", &enum_case_STROKE_CLIP_value);
+
+	zval enum_case_FILL_STROKE_CLIP_value;
+	ZVAL_LONG(&enum_case_FILL_STROKE_CLIP_value, 6);
+	zend_enum_add_case_cstr(class_entry, "FILL_STROKE_CLIP", &enum_case_FILL_STROKE_CLIP_value);
+
+	zval enum_case_CLIP_value;
+	ZVAL_LONG(&enum_case_CLIP_value, 7);
+	zend_enum_add_case_cstr(class_entry, "CLIP", &enum_case_CLIP_value);
+
+	return class_entry;
 }
 
 static zend_class_entry *register_class_CGInterpolationQuality(void)
@@ -842,6 +972,46 @@ static zend_class_entry *register_class_CTFont(zend_class_entry *class_entry_CFT
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "CTFont", class_CTFont_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_CTFontDescriptor(zend_class_entry *class_entry_CFType)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "CTFontDescriptor", NULL);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_CTLine(zend_class_entry *class_entry_CFType)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "CTLine", class_CTLine_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_CTFramesetter(zend_class_entry *class_entry_CFType)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "CTFramesetter", class_CTFramesetter_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_CTFrame(zend_class_entry *class_entry_CFType)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "CTFrame", class_CTFrame_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

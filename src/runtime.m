@@ -633,7 +633,7 @@ bool appkit_attribute_value_fits(NSString *name, id value, uint32_t arg_num, con
 	return true;
 }
 
-/* A PHP array as an NSDictionary: string keys; string, int, float, bool or NSObject values. Autoreleased. */
+/* A PHP array as an NSDictionary: string keys; string, int, float, bool, NSObject or CFType values. Autoreleased. */
 NSDictionary *appkit_nsdictionary(HashTable *ht, uint32_t arg_num)
 {
 	NSMutableDictionary *dict = [NSMutableDictionary dictionaryWithCapacity:zend_hash_num_elements(ht)];
@@ -658,12 +658,15 @@ NSDictionary *appkit_nsdictionary(HashTable *ht, uint32_t arg_num)
 			case IS_OBJECT:
 				if (instanceof_function(Z_OBJCE_P(value), appkit_ce_NSObject)) {
 					object = APPKIT_ID(Z_OBJ_P(value));
+				} else if (instanceof_function(Z_OBJCE_P(value), appkit_ce_CFType)) {
+					/* A CF object is an Objective-C object a dictionary retains: a CTFont for kCTFontAttributeName. */
+					object = (id) APPKIT_CF(Z_OBJ_P(value));
 				}
 				break;
 		}
 
 		if (object == nil) {
-			zend_argument_type_error(arg_num, "value for key \"%s\" must be string, int, float, bool or NSObject, %s given",
+			zend_argument_type_error(arg_num, "value for key \"%s\" must be string, int, float, bool, NSObject or CFType, %s given",
 				ZSTR_VAL(key), zend_zval_value_name(value));
 			return nil;
 		}

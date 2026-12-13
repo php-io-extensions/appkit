@@ -140,6 +140,26 @@ const kCGErrorInvalidOperation = UNKNOWN;
  */
 const kCGErrorNoneAvailable = UNKNOWN;
 
+/**
+ * An attributed string key: true draws a line in the context's fill colour, not black.
+ *
+ * @var string
+ * @cvalue appkit_cfstring_constant(kCTForegroundColorFromContextAttributeName)
+ */
+const kCTForegroundColorFromContextAttributeName = UNKNOWN;
+
+enum CGTextDrawingMode: int
+{
+    case FILL = 0;
+    case STROKE = 1;
+    case FILL_STROKE = 2;
+    case INVISIBLE = 3;
+    case FILL_CLIP = 4;
+    case STROKE_CLIP = 5;
+    case FILL_STROKE_CLIP = 6;
+    case CLIP = 7;
+}
+
 enum CGInterpolationQuality: int
 {
     case DEFAULT = 0;
@@ -363,6 +383,66 @@ final class CTFont extends CFType
     public static function createWithGraphicsFont(CGFont $graphicsFont, float $size, ?CGAffineTransform $matrix, ?CFType $attributes): ?CTFont {}
 
     public function drawGlyphs(int $glyphs, int $positions, int $count, CGContext $context): void {}
+
+    public static function createWithFontDescriptor(CTFontDescriptor $descriptor, float $size, ?CGAffineTransform $matrix): ?CTFont {}
+}
+
+/**
+ * @not-serializable
+ */
+final class CTFontDescriptor extends CFType
+{
+}
+
+/**
+ * CTFontManagerCreateFontDescriptorsFromURL: a descriptor for each face in the file, in the file's
+ * order; null when Core Text reads no face there.
+ *
+ * @return list<CTFontDescriptor>|null
+ */
+function CTFontManagerCreateFontDescriptorsFromURL(NSURL $fileURL): ?array {}
+
+/**
+ * @not-serializable
+ */
+final class CTLine extends CFType
+{
+    public static function createWithAttributedString(NSAttributedString $attrString): ?CTLine {}
+
+    /** CTLineGetTypographicBounds: the line's width; its ascent, descent and leading come back in the references. */
+    public function getTypographicBounds(?float &$ascent, ?float &$descent, ?float &$leading): float {}
+
+    public function getGlyphCount(): int {}
+
+    /** CTLineDraw: the line from the context's text position, through its text matrix and drawing mode. */
+    public function draw(CGContext $context): void {}
+}
+
+/**
+ * @not-serializable
+ */
+final class CTFramesetter extends CFType
+{
+    public static function createWithAttributedString(NSAttributedString $attrString): ?CTFramesetter {}
+
+    /**
+     * CTFramesetterCreateFrame: the text in $stringRange (a length of 0 runs to the string's end) set
+     * into $path, in the path's coordinates, y up. $frameAttributes holds CFDictionary keys.
+     */
+    public function createFrame(CFRange $stringRange, CGPath $path, ?array $frameAttributes): ?CTFrame {}
+}
+
+/**
+ * @not-serializable
+ */
+final class CTFrame extends CFType
+{
+    /**
+     * CTFrameGetLineOrigins: each line's baseline origin in $range (a length of 0 runs to the last
+     * line), as a list of NSPoint relative to the frame path's bounding box. A negative length is
+     * refused.
+     */
+    public function getLineOrigins(CFRange $range, ?array &$origins): void {}
 }
 
 function vDSP_vfltu16(int $A, int $IA, int $C, int $IC, int $N): void {}
@@ -405,6 +485,12 @@ class CGContext extends CFType
     public function setInterpolationQuality(CGInterpolationQuality $quality): void {}
 
     public function getInterpolationQuality(): CGInterpolationQuality {}
+
+    public function setTextMatrix(CGAffineTransform $t): void {}
+
+    public function setTextPosition(float $x, float $y): void {}
+
+    public function setTextDrawingMode(CGTextDrawingMode $mode): void {}
 
     /** CGContextDrawImage: $image scaled into $rect, in the context's user space. */
     public function drawImage(NSRect $rect, CGImage $image): void {}

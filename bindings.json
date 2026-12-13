@@ -38,7 +38,7 @@
       "appkit_constraints_from",
       "appkit_cmtime_from",
       "appkit_edge_insets_from",
-      "appkit_object_array"
+      "appkit_object_array", "appkit_affine_from"
     ],
     "translate": [
       "appkit_throw_nsexception"
@@ -177,7 +177,7 @@
     "glue-construct-once": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/GlueConstructTest.php"},
     "monitor-remove-once": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MonitorRemoveTest.php"},
     "pixel-format-value": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/PixelFormatTest.php"},
-    "calayer-contents-value": {"kind": "marshal"}
+    "calayer-contents-value": {"kind": "marshal"}, "ctframe-line-origins-negative-length": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/LineOriginsTest.php"}
   },
-  "typemap": {"UInt8": ["string", "int"], "kern_return_t": ["int"]}
+  "typemap": {"UInt8": ["string", "int"], "kern_return_t": ["int"], "CFURLRef": ["NSURL"], "CFAttributedStringRef": ["NSAttributedString"], "CGPoint": ["array"]}
 }
