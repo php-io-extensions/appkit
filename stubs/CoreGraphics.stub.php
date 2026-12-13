@@ -369,6 +369,8 @@ function vDSP_vfltu16(int $A, int $IA, int $C, int $IC, int $N): void {}
 
 function vDSP_vfixu16(int $A, int $IA, int $C, int $IC, int $N): void {}
 
+function vDSP_mmovD(int $A, int $C, int $M, int $N, int $TA, int $TC): void {}
+
 /**
  * A CGContextRef: the one NSGraphicsContext::currentContext()->CGContext() answers inside drawRect:.
  *

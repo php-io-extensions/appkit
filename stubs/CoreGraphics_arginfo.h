@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: fe05822ad728c321e35cdd53f913419d35f426a1 */
+ * Stub hash: d0cf531256881d8540cebe7502de1d8a7f645f31 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_vDSP_vfltu16, 0, 5, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, A, IS_LONG, 0)
@@ -10,6 +10,15 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_vDSP_vfltu16, 0, 5, IS_VOID, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_vDSP_vfixu16 arginfo_vDSP_vfltu16
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_vDSP_mmovD, 0, 6, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, A, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, C, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, M, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, N, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, TA, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, TC, IS_LONG, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CFData_create, 0, 3, CFData, 1)
 	ZEND_ARG_OBJ_INFO(0, allocator, CFAllocator, 1)
@@ -284,6 +293,7 @@ ZEND_END_ARG_INFO()
 
 ZEND_FUNCTION(vDSP_vfltu16);
 ZEND_FUNCTION(vDSP_vfixu16);
+ZEND_FUNCTION(vDSP_mmovD);
 ZEND_METHOD(CFData, create);
 ZEND_METHOD(CFData, createMutable);
 ZEND_METHOD(CFData, getLength);
@@ -351,6 +361,7 @@ ZEND_METHOD(CGBitmapContext, createImage);
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(vDSP_vfltu16, arginfo_vDSP_vfltu16)
 	ZEND_FE(vDSP_vfixu16, arginfo_vDSP_vfixu16)
+	ZEND_FE(vDSP_mmovD, arginfo_vDSP_mmovD)
 	ZEND_FE_END
 };
 

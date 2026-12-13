@@ -739,6 +739,24 @@ ZEND_FUNCTION(vDSP_vfixu16)
 	}
 }
 
+ZEND_FUNCTION(vDSP_mmovD)
+{
+	zend_long a, c, m, n, ta, tc;
+
+	ZEND_PARSE_PARAMETERS_START(6, 6)
+		Z_PARAM_LONG(a)
+		Z_PARAM_LONG(c)
+		Z_PARAM_LONG(m)
+		Z_PARAM_LONG(n)
+		Z_PARAM_LONG(ta)
+		Z_PARAM_LONG(tc)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (m > 0 && n > 0) {
+		vDSP_mmovD((const double *) (uintptr_t) a, (double *) (uintptr_t) c, (vDSP_Length) m, (vDSP_Length) n, (vDSP_Length) ta, (vDSP_Length) tc);
+	}
+}
+
 ZEND_METHOD(CGContext, clipToRects)
 {
 	HashTable *rects_ht;

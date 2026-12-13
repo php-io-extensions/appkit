@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 29a529bb354bbbe1b0851aa22dfb92667f570f60 */
+ * Stub hash: 8d0865bd131201599338006aa848da53c929a46f */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_isEnabled, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -505,6 +505,17 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSImage_setSize, 0, 1, IS_
 	ZEND_ARG_OBJ_INFO(0, size, NSSize, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSImageRep_imageRepWithContentsOfFile, 0, 1, NSImageRep, 1)
+	ZEND_ARG_TYPE_INFO(0, filename, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSImageRep_pixelsWide arginfo_class_NSControl_integerValue
+
+#define arginfo_class_NSImageRep_pixelsHigh arginfo_class_NSControl_integerValue
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSBitmapImageRep_CGImage, 0, 0, CGImage, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSAttributedString_initWithStringAttributes, 0, 2, IS_STATIC, 0)
 	ZEND_ARG_TYPE_INFO(0, string, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, attributes, IS_ARRAY, 0)
@@ -926,6 +937,10 @@ ZEND_METHOD(NSImage, initWithCGImageSize);
 ZEND_METHOD(NSImage, imageWithSystemSymbolNameAccessibilityDescription);
 ZEND_METHOD(NSImage, size);
 ZEND_METHOD(NSImage, setSize);
+ZEND_METHOD(NSImageRep, imageRepWithContentsOfFile);
+ZEND_METHOD(NSImageRep, pixelsWide);
+ZEND_METHOD(NSImageRep, pixelsHigh);
+ZEND_METHOD(NSBitmapImageRep, CGImage);
 ZEND_METHOD(NSAttributedString, initWithStringAttributes);
 ZEND_METHOD(NSAttributedString, string);
 ZEND_METHOD(NSAttributedString, length);
@@ -1222,6 +1237,18 @@ static const zend_function_entry class_NSImage_methods[] = {
 	ZEND_ME(NSImage, imageWithSystemSymbolNameAccessibilityDescription, arginfo_class_NSImage_imageWithSystemSymbolNameAccessibilityDescription, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSImage, size, arginfo_class_NSImage_size, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSImage, setSize, arginfo_class_NSImage_setSize, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_NSImageRep_methods[] = {
+	ZEND_ME(NSImageRep, imageRepWithContentsOfFile, arginfo_class_NSImageRep_imageRepWithContentsOfFile, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSImageRep, pixelsWide, arginfo_class_NSImageRep_pixelsWide, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSImageRep, pixelsHigh, arginfo_class_NSImageRep_pixelsHigh, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_NSBitmapImageRep_methods[] = {
+	ZEND_ME(NSBitmapImageRep, CGImage, arginfo_class_NSBitmapImageRep_CGImage, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -2061,6 +2088,26 @@ static zend_class_entry *register_class_NSImage(zend_class_entry *class_entry_NS
 
 	INIT_CLASS_ENTRY(ce, "NSImage", class_NSImage_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSImageRep(zend_class_entry *class_entry_NSObject)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "NSImageRep", class_NSImageRep_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSBitmapImageRep(zend_class_entry *class_entry_NSImageRep)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "NSBitmapImageRep", class_NSBitmapImageRep_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSImageRep, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

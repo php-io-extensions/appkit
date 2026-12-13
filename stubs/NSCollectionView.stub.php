@@ -112,6 +112,9 @@ class NSCollectionView extends NSView
     public function selectionIndexPaths(): array {}
 
     /** $indexPaths: [NSIndexPath] as an NSSet. */
+    public function setSelectionIndexPaths(array $indexPaths): void {}
+
+    /** $indexPaths: [NSIndexPath] as an NSSet. */
     public function deselectItemsAtIndexPaths(array $indexPaths): void {}
 
     /** $indexPaths: [NSIndexPath] as an NSSet. */

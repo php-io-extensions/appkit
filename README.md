@@ -6,7 +6,7 @@
 
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/appkit/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/appkit/actions/workflows/ci.yml)
-[![AppKit API](https://img.shields.io/badge/AppKit_API-11.9%25_%28861%2F7210%29-blue?style=flat-square)](SUPPORT.md)
+[![AppKit API](https://img.shields.io/badge/AppKit_API-12.0%25_%28866%2F7210%29-blue?style=flat-square)](SUPPORT.md)
 [![Packagist](https://img.shields.io/packagist/v/php-io-extensions/appkit?style=flat-square)](https://packagist.org/packages/php-io-extensions/appkit)
 [![PHP](https://img.shields.io/packagist/dependency-v/php-io-extensions/appkit/php?style=flat-square&label=PHP)](https://packagist.org/packages/php-io-extensions/appkit)
 [![License](https://img.shields.io/github/license/php-io-extensions/appkit?style=flat-square)](LICENSE)

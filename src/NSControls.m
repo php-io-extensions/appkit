@@ -77,6 +77,8 @@ void appkit_register_NSControls(int module_number)
 	APPKIT_MAP(NSDatePicker, appkit_ce_NSControl);
 	APPKIT_MAP(NSProgressIndicator, appkit_ce_NSView);
 	APPKIT_MAP(NSImage, appkit_ce_NSObject);
+	APPKIT_MAP(NSImageRep, appkit_ce_NSObject);
+	APPKIT_MAP(NSBitmapImageRep, appkit_ce_NSImageRep);
 	APPKIT_MAP(NSAttributedString, appkit_ce_NSObject);
 	APPKIT_MAP(NSMutableAttributedString, appkit_ce_NSAttributedString);
 	APPKIT_MAP(NSTextStorage, appkit_ce_NSMutableAttributedString);
@@ -631,6 +633,18 @@ ZEND_METHOD(NSImage, initWithCGImageSize)
 		[made release];
 	APPKIT_END
 }
+/* NSImageRep */
+ANY_METHOD(NSImageRep, imageRepWithContentsOfFile, PARSE_STR,
+	appkit_box_objc(return_value, [CALLED imageRepWithContentsOfFile:appkit_nsstring(v)]);
+)
+ANY_LONG_GET(NSImageRep, NSImageRep, pixelsWide, pixelsWide)
+ANY_LONG_GET(NSImageRep, NSImageRep, pixelsHigh, pixelsHigh)
+
+/* NSBitmapImageRep */
+ANY_METHOD(NSBitmapImageRep, CGImage, PARSE_NONE,
+	appkit_box_cf(return_value, [SELF(NSBitmapImageRep) CGImage]);
+)
+
 ANY_SIZE_GET(NSImage, NSImage, size, size)
 ZEND_METHOD(NSImage, setSize)
 {

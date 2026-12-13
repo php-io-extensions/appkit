@@ -178,6 +178,8 @@ extern zend_class_entry *appkit_ce_NSDatePicker;
 extern zend_class_entry *appkit_ce_NSProgressIndicatorStyle;
 extern zend_class_entry *appkit_ce_NSProgressIndicator;
 extern zend_class_entry *appkit_ce_NSImage;
+extern zend_class_entry *appkit_ce_NSImageRep;
+extern zend_class_entry *appkit_ce_NSBitmapImageRep;
 extern zend_class_entry *appkit_ce_NSAttributedString;
 extern zend_class_entry *appkit_ce_NSParagraphStyle;
 extern zend_class_entry *appkit_ce_NSMutableParagraphStyle;

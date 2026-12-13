@@ -284,3 +284,15 @@ it('builds CGPath, strokes, gradients, transparency layers, and converts u16 via
 
     expect(array_values(unpack('v*', $out)))->toBe([42, 100, 65535]);
 });
+
+it('copies two columns of three-wide rows of doubles into two-wide rows with vDSP_mmovD', function (): void {
+    // Three records of an id word, then x and y: the x and y pairs are copied out as CGPoints lie.
+    $src = CFData::create(null, pack('Qee', 7, 1.5, 2.5).pack('Qee', 8, 3.5, 4.5).pack('Qee', 9, 5.5, 6.5), 72);
+    $dst = CFData::createMutable(null, 0);
+    $dst->setLength(48);
+
+    vDSP_mmovD($src->getMutableBytePtr() + 8, $dst->getMutableBytePtr(), 2, 3, 3, 2);
+    $dst->getBytes(new CFRange(0, 48), $out);
+
+    expect(array_values(unpack('e*', $out)))->toBe([1.5, 2.5, 3.5, 4.5, 5.5, 6.5]);
+});

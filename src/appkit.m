@@ -137,6 +137,8 @@ zend_class_entry *appkit_ce_NSDatePicker;
 zend_class_entry *appkit_ce_NSProgressIndicatorStyle;
 zend_class_entry *appkit_ce_NSProgressIndicator;
 zend_class_entry *appkit_ce_NSImage;
+zend_class_entry *appkit_ce_NSImageRep;
+zend_class_entry *appkit_ce_NSBitmapImageRep;
 zend_class_entry *appkit_ce_NSAttributedString;
 zend_class_entry *appkit_ce_NSParagraphStyle;
 zend_class_entry *appkit_ce_NSMutableParagraphStyle;

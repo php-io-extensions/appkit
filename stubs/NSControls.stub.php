@@ -719,6 +719,28 @@ class NSImage extends NSObject
 /**
  * @not-serializable
  */
+class NSImageRep extends NSObject
+{
+    /** The representation of the file's type; null when no representation reads it. */
+    public static function imageRepWithContentsOfFile(string $filename): ?NSImageRep {}
+
+    public function pixelsWide(): int {}
+
+    public function pixelsHigh(): int {}
+}
+
+/**
+ * @not-serializable
+ */
+class NSBitmapImageRep extends NSImageRep
+{
+    /** Its pixels as a CGImage; null when it has none. */
+    public function CGImage(): ?CGImage {}
+}
+
+/**
+ * @not-serializable
+ */
 class NSAttributedString extends NSObject
 {
     /**

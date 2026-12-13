@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-12
+
+* **Image representations**: `NSImageRep::imageRepWithContentsOfFile()`, `pixelsWide()`, `pixelsHigh()` and `NSBitmapImageRep::CGImage()`, each 1:1, both classes mapped ([surface](/api/surface.md)). Test: ImageRepTest (a PNG read as an `NSBitmapImageRep` of 32 x 32 and its `CGImage`; a missing file answers null), passing on Homebrew PHP 8.4 NTS and ZTS after `install-macos.sh`; SurfaceTest passes. No version bump.
+
+## 2026-12-11
+
+* **NSCollectionView**: `NSCollectionView::setSelectionIndexPaths(array $indexPaths)` bound 1:1 via `INDEX_PATHS_METHOD`, regenerated `stubs/NSCollectionView_arginfo.h`, built and installed for Homebrew PHP 8.4 NTS and ZTS via `install-macos.sh`. No version bump.
+
 ## 2026-12-02
 
 * **Core Graphics and notifications**: `CGContext::setRGBFillColor()` and `fillRect()` (CGContextSetRGBFillColor, CGContextFillRect), `CGBitmapContext::getData()` (CGBitmapContextGetData), and the constants `NSWindowDidChangeBackingPropertiesNotification` and `NSWindowDidChangeScreenNotification`, each 1:1 ([surface](/api/surface.md)). Tests: CoreGraphicsTest (fill bytes read back, getData address) and ConstantsTest; 37 passed in the two files on Homebrew PHP 8.4 NTS and ZTS after `install-macos.sh`. No version bump.

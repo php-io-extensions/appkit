@@ -5,7 +5,7 @@ description: Classes, enums and constants ext-appkit binds, each method one AppK
 resource: stubs/
 tags: [appkit, corefoundation, api]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-12-02T04:32:36Z }
+generated: { by: claude-opus/5.5, at: 2026-12-12T06:20:00Z }
 sources:
   - id: stubs
     resource: stubs/
@@ -68,6 +68,7 @@ Naming, all fixed:
 | `NSDatePicker`, `NSTimeZone` | initWithFrame:, dateValue (+set), timeZone (+set; NSTimeZone timeZoneWithName:, name), setDatePickerStyle:, setDatePickerElements: (`ELEMENT_*` ints), setDatePickerMode: |
 | `NSProgressIndicator` | initWithFrame:, setStyle:, minValue/maxValue/doubleValue (+ setters), isIndeterminate (+set), startAnimation:, stopAnimation:, setDisplayedWhenStopped: |
 | `NSImage`, `NSImageView` | initWithContentsOfFile: (null when unreadable), initWithCGImage:size:, imageWithSystemSymbolName:accessibilityDescription: (SF Symbols; null for an unknown name), size (+set: the size it is drawn at, in points); imageViewWithImage:, initWithFrame:, image (+set), imageScaling (+set) |
+| `NSImageRep`, `NSBitmapImageRep` | imageRepWithContentsOfFile: (the representation the file's type reads as, boxed as its nearest mapped class; null when none reads it), pixelsWide, pixelsHigh; on a bitmap rep, CGImage (null when it has none) |
 | `NSCursor` (enums `NSCursorFrameResizePosition`, `NSCursorFrameResizeDirections`) | static currentCursor, arrowCursor, IBeamCursor, pointingHandCursor, crosshairCursor, openHandCursor, closedHandCursor, operationNotAllowedCursor, resizeLeftRightCursor, resizeUpDownCursor (both API_TO_BE_DEPRECATED in SDK 15), frameResizeCursorFromPosition:inDirections: (macOS 15; the diagonal resize cursors are its corners), +pop; set, push. The instance -pop is not bound: PHP has one `pop` per class |
 | `NSSplitView` (enum `NSSplitViewDividerStyle`; const `NSSplitViewDidResizeSubviewsNotification`) | initWithFrame:, isVertical (+set; true = side by side), dividerStyle (+set), dividerThickness, arrangesAllSubviews (+set), addArrangedSubview:, insertArrangedSubview:atIndex: (past the end raises NSRangeException), removeArrangedSubview:, arrangedSubviews, setPosition:ofDividerAtIndex: (an index that is no divider does nothing), adjustSubviews, isSubviewCollapsed: (a hidden arranged subview collapses), holdingPriorityForSubviewAtIndex: (+set) |
 | `NSTabView`, `NSTabViewItem` | initWithFrame:, addTabViewItem: (the first selects itself and tells the delegate), removeTabViewItem: (a foreign item does nothing; removing the selected one selects a neighbour and tells the delegate), tabViewItems, numberOfTabViewItems, indexOfTabViewItemWithIdentifier: (-1), selectTabViewItemWithIdentifier: (unknown raises NSInternalInconsistencyException; tells the delegate), selectedTabViewItem, delegate (+set; not retained; ObjCDelegate('NSTabViewDelegate')); item initWithIdentifier: (NSString), identifier (NSString as string, else boxed), label (+set), view (+set), tabView |

@@ -251,6 +251,7 @@ ZEND_METHOD(NSCollectionView, name) \
 INDEX_PATHS_METHOD(insertItemsAtIndexPaths, insertItemsAtIndexPaths)
 INDEX_PATHS_METHOD(deleteItemsAtIndexPaths, deleteItemsAtIndexPaths)
 INDEX_PATHS_METHOD(reloadItemsAtIndexPaths, reloadItemsAtIndexPaths)
+INDEX_PATHS_METHOD(setSelectionIndexPaths, setSelectionIndexPaths)
 INDEX_PATHS_METHOD(deselectItemsAtIndexPaths, deselectItemsAtIndexPaths)
 
 ZEND_METHOD(NSCollectionView, scrollToItemsAtIndexPathsScrollPosition)
