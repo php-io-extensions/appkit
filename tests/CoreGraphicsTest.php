@@ -374,3 +374,78 @@ it('sets text into a frame and reads its lines\' baseline origins', function ():
         ->and(fn () => $frame->getLineOrigins(new CFRange(0, -1), $refused))
         ->toThrow(ValueError::class, 'must have a non-negative location and length');
 });
+
+it('measures the frame a width wraps text into, and draws the frame', function (): void {
+    $font = CTFont::createWithFontDescriptor(CTFontManagerCreateFontDescriptorsFromURL(NSURL::fileURLWithPath('/System/Library/Fonts/Helvetica.ttc'))[0], 12.0, null);
+    $text = 'Hamburgefonstiv is set on more than one line here';
+    $string = NSAttributedString::initWithStringAttributes($text, [
+        NSFontAttributeName => $font,
+        kCTForegroundColorFromContextAttributeName => true,
+    ]);
+    $framesetter = CTFramesetter::createWithAttributedString($string);
+
+    $wrapped = $framesetter->suggestFrameSizeWithConstraints(new CFRange(0, 0), null, new NSSize(100.0, PHP_FLOAT_MAX), $fit);
+    $single = $framesetter->suggestFrameSizeWithConstraints(new CFRange(0, 0), null, new NSSize(PHP_FLOAT_MAX, PHP_FLOAT_MAX), $all);
+    $short = $framesetter->suggestFrameSizeWithConstraints(new CFRange(0, 0), null, new NSSize(100.0, 20.0), $cut);
+
+    $box = CGPath::createMutable();
+    $box->moveToPoint(null, 0.0, 0.0);
+    $box->addLineToPoint(null, 100.0, 0.0);
+    $box->addLineToPoint(null, 100.0, 64.0);
+    $box->addLineToPoint(null, 0.0, 64.0);
+    $box->closeSubpath();
+    $frame = $framesetter->createFrame(new CFRange(0, 0), $box, null);
+    $frame->getLineOrigins(new CFRange(0, 0), $origins);
+
+    $memory = CFData::createMutable(null, 0);
+    $memory->setLength(100 * 64 * 4);
+    $context = CGBitmapContext::create($memory->getMutableBytePtr(), 100, 64, 8, 100 * 4, CGColorSpace::createWithName(kCGColorSpaceSRGB), kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little);
+    $context->setRGBFillColor(1.0, 0.0, 0.0, 1.0);
+    $context->setTextMatrix(new CGAffineTransform(1.0, 0.0, 0.0, 1.0, 0.0, 0.0));
+    $frame->draw($context);
+    $memory->getBytes(new CFRange(0, 100 * 64 * 4), $bytes);
+
+    // The rows that hold ink, counted from the top: the frame's lines sit one under the other.
+    $inked_rows = 0;
+    foreach (str_split($bytes, 100 * 4) as $row) {
+        $inked_rows += (int) (trim($row, "\x00") !== '');
+    }
+
+    expect($wrapped)->toBeInstanceOf(NSSize::class)
+        ->and($wrapped->width)->toBeGreaterThan(50.0)->toBeLessThanOrEqual(100.0)
+        ->and($wrapped->height)->toBe(count($origins) * 15.0)
+        ->and(count($origins))->toBeGreaterThan(2)
+        ->and($fit)->toBeInstanceOf(CFRange::class)
+        ->and([$fit->location, $fit->length])->toBe([0, strlen($text)])
+        ->and($single->height)->toBe(15.0)
+        ->and($single->width)->toBeGreaterThan(200.0)
+        ->and([$all->location, $all->length])->toBe([0, strlen($text)])
+        ->and($short->height)->toBe(15.0)
+        ->and($cut->length)->toBeGreaterThan(0)->toBeLessThan(strlen($text))
+        ->and($inked_rows)->toBeGreaterThan(count($origins) * 8)
+        ->and(fn () => $framesetter->suggestFrameSizeWithConstraints(new CFRange(0, -1), null, new NSSize(100.0, 20.0), $refused))
+        ->toThrow(ValueError::class, 'must have a non-negative location and length');
+});
+
+it("answers a font's own descriptor, which for a variable font file's graphics font is its default face", function (): void {
+    $file = NSURL::fileURLWithPath('/System/Library/Fonts/SFNS.ttf');
+    $advance = function (CTFont $font): float {
+        $line = CTLine::createWithAttributedString(NSAttributedString::initWithStringAttributes('Hamburgefonstiv', [NSFontAttributeName => $font]));
+
+        return $line->getTypographicBounds($ascent, $descent, $leading);
+    };
+
+    $provider = CGDataProvider::createWithURL($file);
+    $default = CTFont::createWithGraphicsFont(CGFont::createWithDataProvider($provider), 32.0, null, null);
+    $descriptor = $default->copyFontDescriptor();
+    $again = CTFont::createWithFontDescriptor($descriptor, 32.0, null);
+    $first_instance = CTFont::createWithFontDescriptor(CTFontManagerCreateFontDescriptorsFromURL($file)[0], 32.0, null);
+
+    // Core Text lists the file's named instances, the first of them a compressed one; the graphics
+    // font is the file's default face, the regular.
+    expect($provider)->toBeInstanceOf(CGDataProvider::class)
+        ->and($descriptor)->toBeInstanceOf(CTFontDescriptor::class)
+        ->and($advance($again))->toBe($advance($default))
+        ->and($advance($default))->toBeGreaterThan($advance($first_instance) * 2)
+        ->and(CGDataProvider::createWithURL(NSURL::fileURLWithPath('/no/such/font.ttf')))->toBeNull();
+});

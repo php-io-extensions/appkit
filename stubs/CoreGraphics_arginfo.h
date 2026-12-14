@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: c8789fb51bfadb752e4a4bc17a40fae0f96b982f */
+ * Stub hash: a4aa89ccac5094a9aa8015fac81ad8b87ee20e2e */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_CTFontManagerCreateFontDescriptorsFromURL, 0, 1, IS_ARRAY, 1)
 	ZEND_ARG_OBJ_INFO(0, fileURL, NSURL, 0)
@@ -61,6 +61,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CGDataProvider_createDirect, 0, 2, CGDataProvider, 1)
 	ZEND_ARG_TYPE_INFO(0, address, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CGDataProvider_createWithURL, 0, 1, CGDataProvider, 1)
+	ZEND_ARG_OBJ_INFO(0, url, NSURL, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CGColorSpace_createWithName, 0, 1, CGColorSpace, 1)
@@ -157,6 +161,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTFont_createWithFontDescri
 	ZEND_ARG_OBJ_INFO(0, matrix, CGAffineTransform, 1)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTFont_copyFontDescriptor, 0, 0, CTFontDescriptor, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTLine_createWithAttributedString, 0, 1, CTLine, 1)
 	ZEND_ARG_OBJ_INFO(0, attrString, NSAttributedString, 0)
 ZEND_END_ARG_INFO()
@@ -183,10 +190,19 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTFramesetter_createFrame, 
 	ZEND_ARG_TYPE_INFO(0, frameAttributes, IS_ARRAY, 1)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CTFramesetter_suggestFrameSizeWithConstraints, 0, 4, NSSize, 0)
+	ZEND_ARG_OBJ_INFO(0, stringRange, CFRange, 0)
+	ZEND_ARG_TYPE_INFO(0, frameAttributes, IS_ARRAY, 1)
+	ZEND_ARG_OBJ_INFO(0, constraints, NSSize, 0)
+	ZEND_ARG_OBJ_INFO(1, fitRange, CFRange, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CTFrame_getLineOrigins, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, range, CFRange, 0)
 	ZEND_ARG_TYPE_INFO(1, origins, IS_ARRAY, 1)
 ZEND_END_ARG_INFO()
+
+#define arginfo_class_CTFrame_draw arginfo_class_CTLine_draw
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CGContext_setBlendMode, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, mode, CGBlendMode, 0)
@@ -358,6 +374,7 @@ ZEND_METHOD(CFData, setLength);
 ZEND_METHOD(CFRange, __construct);
 ZEND_METHOD(CGDataProvider, createWithCFData);
 ZEND_METHOD(CGDataProvider, createDirect);
+ZEND_METHOD(CGDataProvider, createWithURL);
 ZEND_METHOD(CGColorSpace, createWithName);
 ZEND_METHOD(CGColorSpace, copyICCData);
 ZEND_METHOD(CGImage, create);
@@ -375,13 +392,16 @@ ZEND_METHOD(CGFont, createWithDataProvider);
 ZEND_METHOD(CTFont, createWithGraphicsFont);
 ZEND_METHOD(CTFont, drawGlyphs);
 ZEND_METHOD(CTFont, createWithFontDescriptor);
+ZEND_METHOD(CTFont, copyFontDescriptor);
 ZEND_METHOD(CTLine, createWithAttributedString);
 ZEND_METHOD(CTLine, getTypographicBounds);
 ZEND_METHOD(CTLine, getGlyphCount);
 ZEND_METHOD(CTLine, draw);
 ZEND_METHOD(CTFramesetter, createWithAttributedString);
 ZEND_METHOD(CTFramesetter, createFrame);
+ZEND_METHOD(CTFramesetter, suggestFrameSizeWithConstraints);
 ZEND_METHOD(CTFrame, getLineOrigins);
+ZEND_METHOD(CTFrame, draw);
 ZEND_METHOD(CGContext, setBlendMode);
 ZEND_METHOD(CGContext, saveGState);
 ZEND_METHOD(CGContext, restoreGState);
@@ -450,6 +470,7 @@ static const zend_function_entry class_CFRange_methods[] = {
 static const zend_function_entry class_CGDataProvider_methods[] = {
 	ZEND_ME(CGDataProvider, createWithCFData, arginfo_class_CGDataProvider_createWithCFData, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(CGDataProvider, createDirect, arginfo_class_CGDataProvider_createDirect, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(CGDataProvider, createWithURL, arginfo_class_CGDataProvider_createWithURL, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_FE_END
 };
 
@@ -495,6 +516,7 @@ static const zend_function_entry class_CTFont_methods[] = {
 	ZEND_ME(CTFont, createWithGraphicsFont, arginfo_class_CTFont_createWithGraphicsFont, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(CTFont, drawGlyphs, arginfo_class_CTFont_drawGlyphs, ZEND_ACC_PUBLIC)
 	ZEND_ME(CTFont, createWithFontDescriptor, arginfo_class_CTFont_createWithFontDescriptor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(CTFont, copyFontDescriptor, arginfo_class_CTFont_copyFontDescriptor, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -509,11 +531,13 @@ static const zend_function_entry class_CTLine_methods[] = {
 static const zend_function_entry class_CTFramesetter_methods[] = {
 	ZEND_ME(CTFramesetter, createWithAttributedString, arginfo_class_CTFramesetter_createWithAttributedString, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(CTFramesetter, createFrame, arginfo_class_CTFramesetter_createFrame, ZEND_ACC_PUBLIC)
+	ZEND_ME(CTFramesetter, suggestFrameSizeWithConstraints, arginfo_class_CTFramesetter_suggestFrameSizeWithConstraints, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
 static const zend_function_entry class_CTFrame_methods[] = {
 	ZEND_ME(CTFrame, getLineOrigins, arginfo_class_CTFrame_getLineOrigins, ZEND_ACC_PUBLIC)
+	ZEND_ME(CTFrame, draw, arginfo_class_CTFrame_draw, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

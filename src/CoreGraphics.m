@@ -198,6 +198,19 @@ ZEND_METHOD(CGDataProvider, createWithCFData)
 	appkit_return_created(return_value, CGDataProviderCreateWithCFData((CFDataRef) APPKIT_CF(data)));
 }
 
+ZEND_METHOD(CGDataProvider, createWithURL)
+{
+	zend_object *url_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(url_obj, appkit_ce_NSURL)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		appkit_return_created(return_value, CGDataProviderCreateWithURL((CFURLRef) APPKIT_ID(url_obj)));
+	APPKIT_END
+}
+
 /* The provider's info is the address itself: getBytePointer hands it back, and nothing is owned or freed. */
 static const void *appkit_direct_provider_bytes(void *info)
 {
@@ -740,6 +753,15 @@ ZEND_METHOD(CTFont, createWithFontDescriptor)
 	APPKIT_END
 }
 
+ZEND_METHOD(CTFont, copyFontDescriptor)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_return_created_as(return_value, CTFontCopyFontDescriptor((CTFontRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS))), appkit_ce_CTFontDescriptor);
+	APPKIT_END
+}
+
 ZEND_FUNCTION(CTFontManagerCreateFontDescriptorsFromURL)
 {
 	zend_object *url_obj;
@@ -856,6 +878,57 @@ ZEND_METHOD(CTFramesetter, createFrame)
 		}
 		appkit_return_created_as(return_value, CTFramesetterCreateFrame((CTFramesetterRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS)),
 			CFRangeMake((CFIndex) range.location, (CFIndex) range.length), (CGPathRef) APPKIT_CF(path_obj), (CFDictionaryRef) dictionary), appkit_ce_CTFrame);
+	APPKIT_END
+}
+
+ZEND_METHOD(CTFramesetter, suggestFrameSizeWithConstraints)
+{
+	zend_object *range_obj, *constraints_obj;
+	HashTable *attributes = NULL;
+	zval *fit_ref;
+	NSRange range;
+	NSSize constraints;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(range_obj, appkit_ce_CFRange)
+		Z_PARAM_ARRAY_HT_OR_NULL(attributes)
+		Z_PARAM_OBJ_OF_CLASS(constraints_obj, appkit_ce_NSSize)
+		Z_PARAM_ZVAL(fit_ref)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!appkit_range_from(range_obj, 1, &range) || !appkit_size_from(constraints_obj, 3, &constraints)) {
+		RETURN_THROWS();
+	}
+
+	CFRange fit = CFRangeMake(0, 0);
+	CGSize size = CGSizeZero;
+	APPKIT_BEGIN
+		NSDictionary *dictionary = attributes != NULL ? appkit_nsdictionary(attributes, 2) : nil;
+		if (attributes != NULL && dictionary == nil) {
+			RETURN_THROWS();
+		}
+		size = CTFramesetterSuggestFrameSizeWithConstraints((CTFramesetterRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS)),
+			CFRangeMake((CFIndex) range.location, (CFIndex) range.length), (CFDictionaryRef) dictionary,
+			CGSizeMake(constraints.width, constraints.height), &fit);
+	APPKIT_END
+
+	zval fit_range;
+	object_init_ex(&fit_range, appkit_ce_CFRange);
+	ZVAL_LONG(OBJ_PROP_NUM(Z_OBJ(fit_range), 0), (zend_long) fit.location);
+	ZVAL_LONG(OBJ_PROP_NUM(Z_OBJ(fit_range), 1), (zend_long) fit.length);
+	ZEND_TRY_ASSIGN_REF_TMP(fit_ref, &fit_range);
+	appkit_return_size(return_value, NSMakeSize(size.width, size.height));
+}
+
+ZEND_METHOD(CTFrame, draw)
+{
+	zend_object *ctx_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(ctx_obj, appkit_ce_CGContext)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		CTFrameDraw((CTFrameRef) APPKIT_CF(Z_OBJ_P(ZEND_THIS)), (CGContextRef) APPKIT_CF(ctx_obj));
 	APPKIT_END
 }
 

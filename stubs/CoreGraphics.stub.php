@@ -262,6 +262,9 @@ final class CGDataProvider extends CFType
      * null when Core Graphics makes no provider (a size below 1).
      */
     public static function createDirect(int $address, int $size): ?CGDataProvider {}
+
+    /** CGDataProviderCreateWithURL: a provider that reads the file at $url; null when Core Graphics makes none. */
+    public static function createWithURL(NSURL $url): ?CGDataProvider {}
 }
 
 /**
@@ -385,6 +388,9 @@ final class CTFont extends CFType
     public function drawGlyphs(int $glyphs, int $positions, int $count, CGContext $context): void {}
 
     public static function createWithFontDescriptor(CTFontDescriptor $descriptor, float $size, ?CGAffineTransform $matrix): ?CTFont {}
+
+    /** CTFontCopyFontDescriptor: the font's normalized descriptor, its variation among the attributes. */
+    public function copyFontDescriptor(): ?CTFontDescriptor {}
 }
 
 /**
@@ -430,6 +436,14 @@ final class CTFramesetter extends CFType
      * into $path, in the path's coordinates, y up. $frameAttributes holds CFDictionary keys.
      */
     public function createFrame(CFRange $stringRange, CGPath $path, ?array $frameAttributes): ?CTFrame {}
+
+    /**
+     * CTFramesetterSuggestFrameSizeWithConstraints: the size the text in $stringRange (a length of 0
+     * runs to the string's end) needs inside $constraints, where a width or height of PHP_FLOAT_MAX
+     * (CGFLOAT_MAX) is unconstrained. $fitRange comes back as the range of the string that fit.
+     * $frameAttributes holds CFDictionary keys.
+     */
+    public function suggestFrameSizeWithConstraints(CFRange $stringRange, ?array $frameAttributes, NSSize $constraints, ?CFRange &$fitRange): NSSize {}
 }
 
 /**
@@ -443,6 +457,9 @@ final class CTFrame extends CFType
      * refused.
      */
     public function getLineOrigins(CFRange $range, ?array &$origins): void {}
+
+    /** CTFrameDraw: every line of the frame, in the frame path's coordinates, through the context's text matrix and drawing mode. */
+    public function draw(CGContext $context): void {}
 }
 
 function vDSP_vfltu16(int $A, int $IA, int $C, int $IC, int $N): void {}
