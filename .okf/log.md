@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-14
+
+* **Terminate reply**: the `NSApplicationTerminateReply` enum (`CANCEL`, `NOW`, `LATER`), `_Static_assert`-checked against the SDK ([surface](/api/surface.md)). An `ObjCDelegate` for `NSApplicationDelegate` answers `applicationShouldTerminate:` with its `->value`; the glue writes the integer as the reply. With no delegate, `terminate:` (Cmd+Q, the Dock's Quit) ends the process at once: PHP's shutdown functions do not run. Test: ConstantsTest (the three values), NSApplicationTest (a target-less menu item's `terminate:` asks the delegate once and the process carries on when it cancels), passing on Homebrew PHP 8.4 NTS and ZTS after `install-macos.sh`, with MenuTest and SurfaceTest. No version bump.
+
 ## 2026-12-13
 
 * **Core Text frame size and drawing, and a font's own descriptor**: `CTFramesetter::suggestFrameSizeWithConstraints()`, `CTFrame::draw()`, `CTFont::copyFontDescriptor()` and `CGDataProvider::createWithURL()`, each 1:1 ([surface](/api/surface.md)). `suggestFrameSizeWithConstraints()` returns the `NSSize` and gives the range that fit back by reference as a `CFRange`; its string range goes through the same marshalling `createFrame()` uses. A variable font file's default face is reached as `CGDataProvider::createWithURL()` → `CGFont::createWithDataProvider()` → `CTFont::createWithGraphicsFont()` → `copyFontDescriptor()`: `CTFontManagerCreateFontDescriptorsFromURL()` lists such a file's named instances only (369 for `SFNS.ttf`, the first a compressed one). Test: CoreGraphicsTest (Helvetica 12 wraps into lines 15 apart inside a width of 100, the whole string fits, a height of 20 fits one line and part of the string, the drawn frame inks its lines; the system font's default face sets a line over twice as wide as its first named instance, and its copied descriptor sets the same line), passing on Homebrew PHP 8.4 NTS and ZTS after `install-macos.sh`.

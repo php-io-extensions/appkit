@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 793a4fecad8fc7d8f858b2a0a16c184249f439dc */
+ * Stub hash: 4aa232b392725c46a35db790c926cf35372a9184 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSApplication_sharedApplication, 0, 0, NSApplication, 0)
 ZEND_END_ARG_INFO()
@@ -199,6 +199,25 @@ static zend_class_entry *register_class_NSRequestUserAttentionType(void)
 	zval enum_case_INFORMATIONAL_REQUEST_value;
 	ZVAL_LONG(&enum_case_INFORMATIONAL_REQUEST_value, 10);
 	zend_enum_add_case_cstr(class_entry, "INFORMATIONAL_REQUEST", &enum_case_INFORMATIONAL_REQUEST_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSApplicationTerminateReply(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("NSApplicationTerminateReply", IS_LONG, NULL);
+
+	zval enum_case_CANCEL_value;
+	ZVAL_LONG(&enum_case_CANCEL_value, 0);
+	zend_enum_add_case_cstr(class_entry, "CANCEL", &enum_case_CANCEL_value);
+
+	zval enum_case_NOW_value;
+	ZVAL_LONG(&enum_case_NOW_value, 1);
+	zend_enum_add_case_cstr(class_entry, "NOW", &enum_case_NOW_value);
+
+	zval enum_case_LATER_value;
+	ZVAL_LONG(&enum_case_LATER_value, 2);
+	zend_enum_add_case_cstr(class_entry, "LATER", &enum_case_LATER_value);
 
 	return class_entry;
 }

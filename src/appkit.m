@@ -18,6 +18,7 @@ zend_class_entry *appkit_ce_NSObject;
 zend_class_entry *appkit_ce_NSResponder;
 zend_class_entry *appkit_ce_NSApplication;
 zend_class_entry *appkit_ce_NSApplicationActivationPolicy;
+zend_class_entry *appkit_ce_NSApplicationTerminateReply;
 zend_class_entry *appkit_ce_NSRequestUserAttentionType;
 zend_class_entry *appkit_ce_NSEvent;
 zend_class_entry *appkit_ce_NSEventType;

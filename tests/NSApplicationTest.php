@@ -90,3 +90,24 @@ it('runs its own loop until stopped from inside it', function (): void {
 
     $fd->invalidate();
 });
+
+it('asks its delegate before terminating, and stays when the delegate cancels', function (): void {
+    $asked = 0;
+    $delegate = new ObjCDelegate('NSApplicationDelegate');
+    $delegate->on('applicationShouldTerminate:', function (NSApplication $sender) use (&$asked): int {
+        $asked++;
+
+        return NSApplicationTerminateReply::CANCEL->value;
+    });
+    $this->app->setDelegate($delegate);
+
+    // A menu item with no target sends terminate: up the responder chain to the application, as Cmd+Q
+    // and the Dock's Quit do.
+    $menu = NSMenu::initWithTitle('terminate');
+    $menu->addItem(NSMenuItem::initWithTitleActionKeyEquivalent('Quit', 'terminate:', 'q'));
+    $menu->performActionForItemAtIndex(0);
+    $this->app->setDelegate(null);
+
+    expect($asked)->toBe(1)
+        ->and($this->app->delegate())->toBeNull();
+});

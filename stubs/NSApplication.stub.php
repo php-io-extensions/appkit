@@ -8,6 +8,16 @@ enum NSRequestUserAttentionType: int
     case INFORMATIONAL_REQUEST = 10;
 }
 
+/**
+ * What an application delegate's applicationShouldTerminate: answers.
+ */
+enum NSApplicationTerminateReply: int
+{
+    case CANCEL = 0;
+    case NOW = 1;
+    case LATER = 2;
+}
+
 enum NSApplicationActivationPolicy: int
 {
     case REGULAR = 0;

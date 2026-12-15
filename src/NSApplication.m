@@ -4,10 +4,12 @@
 #import <AppKit/AppKit.h>
 
 _Static_assert(NSCriticalRequest == 0 && NSInformationalRequest == 10, "NSRequestUserAttentionType values moved");
+_Static_assert(NSTerminateCancel == 0 && NSTerminateNow == 1 && NSTerminateLater == 2, "NSApplicationTerminateReply values moved");
 
 void appkit_register_NSApplication(void)
 {
 	appkit_ce_NSRequestUserAttentionType = register_class_NSRequestUserAttentionType();
+	appkit_ce_NSApplicationTerminateReply = register_class_NSApplicationTerminateReply();
 	appkit_ce_NSApplicationActivationPolicy = register_class_NSApplicationActivationPolicy();
 	appkit_ce_NSApplication = register_class_NSApplication(appkit_ce_NSResponder);
 	appkit_object_setup(appkit_ce_NSApplication);

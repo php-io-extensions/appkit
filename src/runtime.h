@@ -59,6 +59,7 @@ extern zend_class_entry *appkit_ce_NSObject;
 extern zend_class_entry *appkit_ce_NSResponder;
 extern zend_class_entry *appkit_ce_NSApplication;
 extern zend_class_entry *appkit_ce_NSApplicationActivationPolicy;
+extern zend_class_entry *appkit_ce_NSApplicationTerminateReply;
 extern zend_class_entry *appkit_ce_NSRequestUserAttentionType;
 extern zend_class_entry *appkit_ce_NSEvent;
 extern zend_class_entry *appkit_ce_NSEventType;
