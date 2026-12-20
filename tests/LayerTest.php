@@ -99,6 +99,35 @@ it('hosts sublayers, a Metal layer among them, in the order they were added', fu
         ->and($sublayers[1]->className())->toBe('CAMetalLayer');
 })->skip(! class_exists(CAMetalLayer::class), 'needs ext-metal for a CAMetalLayer');
 
+it('joins a Metal layer to a view\'s backing layer at its bounds, resizes it with its host, and takes it away again, in a transaction', function (): void {
+    $view = NSView::initWithFrame(new NSRect(0.0, 0.0, 120.0, 80.0));
+    $view->setWantsLayer(true);
+    $host = $view->layer();
+    $metal = CALayer::fromPointer(CAMetalLayer::layer()->pointer());
+
+    CATransaction::begin();
+    $metal->setFrame($host->bounds());
+    $metal->setAutoresizingMask(CAAutoresizingMask::WIDTH_SIZABLE->value | CAAutoresizingMask::HEIGHT_SIZABLE->value);
+    $host->addSublayer($metal);
+    CATransaction::commit();
+
+    expect($metal->frame())->toEqual(new NSRect(0.0, 0.0, 120.0, 80.0))
+        ->and($metal->autoresizingMask())->toBe(18)
+        ->and($host->sublayers())->toContain($metal);
+
+    CATransaction::begin();
+    $host->setFrame(new NSRect(0.0, 0.0, 200.0, 100.0));
+    CATransaction::commit();
+
+    expect($metal->frame())->toEqual(new NSRect(0.0, 0.0, 200.0, 100.0));
+
+    CATransaction::begin();
+    $metal->removeFromSuperlayer();
+    CATransaction::commit();
+
+    expect($host->sublayers())->not->toContain($metal);
+})->skip(! class_exists(CAMetalLayer::class), 'needs ext-metal for a CAMetalLayer');
+
 it('reads and writes its background colour as a CGColor', function (): void {
     $layer = CALayer::layer();
     $red = NSColor::colorWithRedGreenBlueAlpha(1.0, 0.0, 0.0, 1.0)->CGColor();

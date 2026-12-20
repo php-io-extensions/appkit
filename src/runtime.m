@@ -49,7 +49,7 @@ void appkit_object_setup(zend_class_entry *ce)
 
 	if (!handlers_ready) {
 		memcpy(&appkit_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-		appkit_handlers.offset = XtOffsetOf(appkit_object, std);
+		appkit_handlers.offset = offsetof(appkit_object, std);
 		appkit_handlers.free_obj = appkit_free_object;
 		appkit_handlers.clone_obj = NULL;
 		appkit_handlers.compare = zend_objects_not_comparable;

@@ -10,6 +10,31 @@ enum CACornerMask: int
     case MAX_X_MAX_Y_CORNER = 8;
 }
 
+enum CAAutoresizingMask: int
+{
+    case NOT_SIZABLE = 0;
+    case MIN_X_MARGIN = 1;
+    case WIDTH_SIZABLE = 2;
+    case MAX_X_MARGIN = 4;
+    case MIN_Y_MARGIN = 8;
+    case HEIGHT_SIZABLE = 16;
+    case MAX_Y_MARGIN = 32;
+}
+
+/**
+ * Core Animation's transactions. begin() opens one on the current thread and commit() sends what
+ * changed inside it to the render server. A change made outside one is put in an implicit
+ * transaction, which Core Animation commits when the thread's run loop next turns.
+ *
+ * @not-serializable
+ */
+class CATransaction extends NSObject
+{
+    public static function begin(): void {}
+
+    public static function commit(): void {}
+}
+
 /**
  * @var string
  * @cvalue appkit_cfstring_constant((CFStringRef) kCAGravityCenter)
@@ -98,6 +123,19 @@ class CALayer extends NSObject
     public function sublayers(): array {}
 
     public function addSublayer(CALayer $layer): void {}
+
+    public function removeFromSuperlayer(): void {}
+
+    public function bounds(): NSRect {}
+
+    public function frame(): NSRect {}
+
+    public function setFrame(NSRect $frame): void {}
+
+    /** CAAutoresizingMask bits. */
+    public function autoresizingMask(): int {}
+
+    public function setAutoresizingMask(CAAutoresizingMask|int $autoresizingMask): void {}
 
     public function backgroundColor(): ?CGColor {}
 

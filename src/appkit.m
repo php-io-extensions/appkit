@@ -45,6 +45,8 @@ zend_class_entry *appkit_ce_NSSize;
 zend_class_entry *appkit_ce_NSRect;
 zend_class_entry *appkit_ce_CALayer;
 zend_class_entry *appkit_ce_CACornerMask;
+zend_class_entry *appkit_ce_CAAutoresizingMask;
+zend_class_entry *appkit_ce_CATransaction;
 zend_class_entry *appkit_ce_NSView;
 zend_class_entry *appkit_ce_NSWindow;
 zend_class_entry *appkit_ce_NSWindowStyleMask;

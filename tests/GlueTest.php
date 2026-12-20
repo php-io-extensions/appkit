@@ -34,12 +34,15 @@ it('accepts a selector outside the protocol, which nothing sends, and rejects no
 it('hands a delegate a struct argument and writes its struct answer back (windowWillUseStandardFrame:defaultFrame:)', function (): void {
     NSApplication::sharedApplication();
     $window = newWindow(200, 100);
+    // zoom: keeps the frame inside the screen's visible frame (clear of the menu bar and the Dock), so the answer lies within it
+    $visible = $window->screen()->visibleFrame();
+    $answer = new NSRect($visible->x + 40.0, $visible->y + 60.0, 360.0, 240.0);
     $delegate = new ObjCDelegate('NSWindowDelegate');
     $seen = [];
-    $delegate->on('windowWillUseStandardFrame:defaultFrame:', function (NSWindow $sender, NSRect $default) use (&$seen): NSRect {
+    $delegate->on('windowWillUseStandardFrame:defaultFrame:', function (NSWindow $sender, NSRect $default) use (&$seen, $answer): NSRect {
         $seen[] = [$sender, $default];
 
-        return new NSRect(40.0, 60.0, 360.0, 240.0);
+        return $answer;
     });
     // zoom: asks the delegate for the standard frame (windowWillResize:toSize: is sent only during a live resize by the user):
     // the delegate sees AppKit's default frame and the window takes the frame it answers.
@@ -50,7 +53,7 @@ it('hands a delegate a struct argument and writes its struct answer back (window
         ->and($seen[0][0])->toBe($window)
         ->and($seen[0][1])->toBeInstanceOf(NSRect::class)
         ->and($seen[0][1]->width)->toBeGreaterThan(0.0)
-        ->and([$window->frame()->x, $window->frame()->y, $window->frame()->width, $window->frame()->height])->toBe([40.0, 60.0, 360.0, 240.0]);
+        ->and([$window->frame()->x, $window->frame()->y, $window->frame()->width, $window->frame()->height])->toBe([$answer->x, $answer->y, $answer->width, $answer->height]);
     $window->setDelegate(null);
     $window->close();
 });

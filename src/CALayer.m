@@ -4,17 +4,110 @@
 
 _Static_assert(kCALayerMinXMinYCorner == 1 && kCALayerMaxXMinYCorner == 2 && kCALayerMinXMaxYCorner == 4 && kCALayerMaxXMaxYCorner == 8,
 	"CACornerMask values moved");
+_Static_assert(kCALayerNotSizable == 0 && kCALayerMinXMargin == 1 && kCALayerWidthSizable == 2 && kCALayerMaxXMargin == 4
+	&& kCALayerMinYMargin == 8 && kCALayerHeightSizable == 16 && kCALayerMaxYMargin == 32,
+	"CAAutoresizingMask values moved");
 
 void appkit_register_CALayer(int module_number)
 {
 	register_CALayer_symbols(module_number);
 	appkit_ce_CACornerMask = register_class_CACornerMask();
+	appkit_ce_CAAutoresizingMask = register_class_CAAutoresizingMask();
+	appkit_ce_CATransaction = register_class_CATransaction(appkit_ce_NSObject);
+	appkit_object_setup(appkit_ce_CATransaction);
+	appkit_map_objc_class("CATransaction", appkit_ce_CATransaction);
 	appkit_ce_CALayer = register_class_CALayer(appkit_ce_NSObject);
 	appkit_object_setup(appkit_ce_CALayer);
 	appkit_map_objc_class("CALayer", appkit_ce_CALayer);
 }
 
+ZEND_METHOD(CATransaction, begin)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		[CATransaction begin];
+	APPKIT_END
+}
+
+ZEND_METHOD(CATransaction, commit)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		[CATransaction commit];
+	APPKIT_END
+}
+
 #define THIS_LAYER ((CALayer *) APPKIT_ID(Z_OBJ_P(ZEND_THIS)))
+
+ZEND_METHOD(CALayer, removeFromSuperlayer)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		[THIS_LAYER removeFromSuperlayer];
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, bounds)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_return_rect(return_value, NSRectFromCGRect(THIS_LAYER.bounds));
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, frame)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_return_rect(return_value, NSRectFromCGRect(THIS_LAYER.frame));
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, setFrame)
+{
+	zend_object *frame;
+	NSRect rect;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(frame, appkit_ce_NSRect)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!appkit_rect_from(frame, 1, &rect)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		THIS_LAYER.frame = NSRectToCGRect(rect);
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, autoresizingMask)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		RETURN_LONG((zend_long) THIS_LAYER.autoresizingMask);
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, setAutoresizingMask)
+{
+	zend_object *mask_case = NULL;
+	zend_long mask_long = 0;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS_OR_LONG(mask_case, appkit_ce_CAAutoresizingMask, mask_long)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		THIS_LAYER.autoresizingMask = (CAAutoresizingMask) appkit_enum_value(mask_case, mask_long);
+	APPKIT_END
+}
 
 ZEND_METHOD(CALayer, layer)
 {

@@ -48,7 +48,7 @@ typedef struct {
 
 static zend_always_inline appkit_object *appkit_object_from(zend_object *obj)
 {
-	return (appkit_object *) ((char *) obj - XtOffsetOf(appkit_object, std));
+	return (appkit_object *) ((char *) obj - offsetof(appkit_object, std));
 }
 
 #define APPKIT_ID(zobj) ((id) appkit_object_from(zobj)->ptr)
@@ -86,6 +86,8 @@ extern zend_class_entry *appkit_ce_NSSize;
 extern zend_class_entry *appkit_ce_NSRect;
 extern zend_class_entry *appkit_ce_CALayer;
 extern zend_class_entry *appkit_ce_CACornerMask;
+extern zend_class_entry *appkit_ce_CAAutoresizingMask;
+extern zend_class_entry *appkit_ce_CATransaction;
 extern zend_class_entry *appkit_ce_NSView;
 extern zend_class_entry *appkit_ce_NSWindow;
 extern zend_class_entry *appkit_ce_NSWindowStyleMask;

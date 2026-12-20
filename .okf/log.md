@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-20
+
+* **Version**: 0.12.0 in `PHP_APPKIT_VERSION` (`php_appkit.h`); `branch-alias` `dev-main` is `0.12.x-dev`. Builds on PHP 8.6: `offsetof` in place of `XtOffsetOf`, which PHP 8.6 removed. CI builds and runs the suite on PHP 8.4, 8.5 and 8.6, NTS and ZTS; the suite moves to Pest 5, since Pest 4 does not install on PHP 8.6. A pushed `v*` tag asks the Homebrew tap to build and publish that version (`.github/workflows/brew.yml`). The tap's formula installs `appkit.so` alone, in its keg: no headers. The suite no longer assumes `install-macos.sh`: SurfaceTest reads what appkit registers from `ReflectionExtension`, GlueTest's zoomed frame lies inside the screen's visible frame (`zoom:` keeps it clear of the menu bar and Dock), ApiHeaderTest runs where `appkit.so` is in `extension_dir`. No API or behaviour change.
+
+## 2026-12-17
+
+* **A layer's geometry and Core Animation transactions**: `CALayer::removeFromSuperlayer()`, `bounds()`, `frame()`, `setFrame()`, `autoresizingMask()` and `setAutoresizingMask()` with the `CAAutoresizingMask` enum (`_Static_assert`-checked), and `CATransaction::begin()` and `commit()`, each 1:1 ([surface](/api/surface.md)). A `CAMetalLayer` joined to a view's backing layer this way follows the host's size through its autoresizing mask. Neither class carries the main-thread gate. Test: LayerTest (a Metal layer set to its host's bounds, width and height sizable, follows the host from 120 x 80 to 200 x 100 and leaves it again, each change inside a transaction), passing on Homebrew PHP 8.4 NTS and ZTS after `install-macos.sh`, with SupportTest; SUPPORT.md regenerated, the eight listed under "Bound outside the measured library" as QuartzCore, 866 / 7210 unchanged. No version bump.
+
 ## 2026-12-14
 
 * **Terminate reply**: the `NSApplicationTerminateReply` enum (`CANCEL`, `NOW`, `LATER`), `_Static_assert`-checked against the SDK ([surface](/api/surface.md)). An `ObjCDelegate` for `NSApplicationDelegate` answers `applicationShouldTerminate:` with its `->value`; the glue writes the integer as the reply. With no delegate, `terminate:` (Cmd+Q, the Dock's Quit) ends the process at once: PHP's shutdown functions do not run. Test: ConstantsTest (the three values), NSApplicationTest (a target-less menu item's `terminate:` asks the delegate once and the process carries on when it cancels), passing on Homebrew PHP 8.4 NTS and ZTS after `install-macos.sh`, with MenuTest and SurfaceTest. No version bump.

@@ -37,7 +37,7 @@ it('exposes every class, enum and method the stubs declare', function (): void {
 });
 
 it('reports its version', function (): void {
-    expect(phpversion('appkit'))->toBe('0.11.3');
+    expect(phpversion('appkit'))->toBe('0.12.0');
 });
 
 it('keeps the native class hierarchy', function (): void {
@@ -118,8 +118,14 @@ it('refuses to clone or serialize a native wrapper', function (): void {
 });
 
 it('binds no AVFoundation, AVKit or CoreMedia class of its own', function (): void {
-    $output = shell_exec(escapeshellarg(PHP_BINARY).' -n -d extension='.escapeshellarg(ini_get('extension_dir').'/appkit.so')
-        .' -r '.escapeshellarg('echo json_encode([class_exists("NSURL"), class_exists("AVPlayer"), class_exists("CMTime"), defined("AVPlayerItemDidPlayToEndTimeNotification")]);'));
+    // What appkit itself registers, whichever other extensions this PHP loads and wherever appkit.so was installed
+    $appkit = new ReflectionExtension('appkit');
+    $classes = $appkit->getClassNames();
 
-    expect($output)->toBe('[true,false,false,false]');
+    expect([
+        in_array('NSURL', $classes, true),
+        in_array('AVPlayer', $classes, true),
+        in_array('CMTime', $classes, true),
+        array_key_exists('AVPlayerItemDidPlayToEndTimeNotification', $appkit->getConstants()),
+    ])->toBe([true, false, false, false]);
 });
