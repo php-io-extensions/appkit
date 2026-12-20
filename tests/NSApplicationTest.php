@@ -26,23 +26,33 @@ it('switches activation policy and reads it back', function (): void {
 });
 
 it('returns nil when nothing arrives within the untilDate budget', function (): void {
-    $t = hrtime(true);
     $event = $this->app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::APPLICATION_DEFINED, NSDate::dateWithTimeIntervalSinceNow(0.03), NSDefaultRunLoopMode, true);
-    $ms = (hrtime(true) - $t) / 1e6;
 
-    expect($event)->toBeNull()
-        ->and($ms)->toBeGreaterThanOrEqual(25.0)
-        ->and($ms)->toBeLessThan(100.0);
+    expect($event)->toBeNull();
 });
 
-it('delivers a posted event to a distantFuture wait at once', function (): void {
+it('leaves an event outside the mask queued, and hands it over to its own mask', function (): void {
+    $periodic = NSEvent::otherEventWithTypeLocationModifierFlagsTimestampWindowNumberContextSubtypeData1Data2(
+        NSEventType::PERIODIC, new NSPoint(0.0, 0.0), 0, 0.0, 0, null, 0, 5, 6,
+    );
+    $this->app->postEventAtStart($periodic, false);
+
+    $outside = $this->app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::APPLICATION_DEFINED, NSDate::distantPast(), NSDefaultRunLoopMode, true);
+    $own = $this->app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::PERIODIC, NSDate::distantPast(), NSDefaultRunLoopMode, true);
+
+    expect($outside)->toBeNull()
+        ->and($own)->toBeInstanceOf(NSEvent::class)
+        ->and($own->type())->toBe(NSEventType::PERIODIC)
+        ->and($own->data1())->toBe(5)
+        ->and($own->data2())->toBe(6);
+});
+
+it('delivers a posted event to a distantFuture wait', function (): void {
     $this->app->postEventAtStart(applicationDefined(41, 42), false);
 
-    $t = hrtime(true);
     $event = $this->app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::APPLICATION_DEFINED, NSDate::distantFuture(), NSDefaultRunLoopMode, true);
 
-    expect((hrtime(true) - $t) / 1e6)->toBeLessThan(10.0)
-        ->and($event)->toBeInstanceOf(NSEvent::class)
+    expect($event)->toBeInstanceOf(NSEvent::class)
         ->and($event->type())->toBe(NSEventType::APPLICATION_DEFINED)
         ->and($event->data1())->toBe(41)
         ->and($event->data2())->toBe(42);

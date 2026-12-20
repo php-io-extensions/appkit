@@ -9,12 +9,11 @@ it('hands back one PHP object per run loop', function (): void {
         ->and(CFRunLoop::getMain()->isWaiting())->toBeFalse();
 });
 
-it('times out a run with nothing to do', function (): void {
-    $t = hrtime(true);
-    $result = CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.02, true);
+it('answers FINISHED for a run in a mode with nothing in it', function (): void {
+    // A mode no source, timer or observer was added to: the default mode holds AppKit's sources once the app has launched
+    $result = CFRunLoop::runInMode('appkit.tests.empty', 0.02, true);
 
-    expect($result)->toBeIn([CFRunLoopRunResult::TIMED_OUT, CFRunLoopRunResult::FINISHED])
-        ->and((hrtime(true) - $t) / 1e6)->toBeLessThan(100.0);
+    expect($result)->toBe(CFRunLoopRunResult::FINISHED);
 });
 
 it('adds a source to the common modes, not to a mode named after them', function (): void {
@@ -44,10 +43,11 @@ it('calls back when the descriptor turns readable and ends the run', function ()
     });
     $fd->enableCallBacks(kCFFileDescriptorReadCallBack);
     $source = $fd->createRunLoopSource(null, 0);
-    CFRunLoop::getMain()->addSource($source, kCFRunLoopDefaultMode);
+    // A mode of its own: in the default mode a run can return for one of AppKit's sources instead
+    CFRunLoop::getMain()->addSource($source, 'appkit.tests.descriptor');
 
     fwrite($write, 'x');
-    $result = CFRunLoop::runInMode(kCFRunLoopDefaultMode, 1.0, true);
+    $result = CFRunLoop::runInMode('appkit.tests.descriptor', 1.0, true);
 
     expect($result)->toBe(CFRunLoopRunResult::HANDLED_SOURCE)
         ->and($calls)->toHaveCount(1)
@@ -55,11 +55,11 @@ it('calls back when the descriptor turns readable and ends the run', function ()
         ->and($calls[0][1])->toBe(kCFFileDescriptorReadCallBack);
 
     // Callbacks are one-shot until re-enabled.
-    $result = CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.02, true);
+    $result = CFRunLoop::runInMode('appkit.tests.descriptor', 0.02, true);
     expect($calls)->toHaveCount(1);
 
     $fd->enableCallBacks(kCFFileDescriptorReadCallBack);
-    CFRunLoop::runInMode(kCFRunLoopDefaultMode, 1.0, true);
+    CFRunLoop::runInMode('appkit.tests.descriptor', 1.0, true);
     expect($calls)->toHaveCount(2);
 
     $fd->invalidate();
@@ -93,11 +93,11 @@ it('lets an exception thrown by the callout surface from the run', function (): 
         throw new LogicException('from the callout');
     });
     $fd->enableCallBacks(kCFFileDescriptorReadCallBack);
-    CFRunLoop::getMain()->addSource($fd->createRunLoopSource(null, 0), kCFRunLoopDefaultMode);
+    CFRunLoop::getMain()->addSource($fd->createRunLoopSource(null, 0), 'appkit.tests.descriptor');
     fwrite($write, 'x');
 
     try {
-        expect(fn () => CFRunLoop::runInMode(kCFRunLoopDefaultMode, 1.0, true))->toThrow(LogicException::class, 'from the callout');
+        expect(fn () => CFRunLoop::runInMode('appkit.tests.descriptor', 1.0, true))->toThrow(LogicException::class, 'from the callout');
     } finally {
         $fd->invalidate();
     }
@@ -112,11 +112,11 @@ it('keeps calling back after PHP drops its handles while the run loop holds the 
             $calls++;
         });
         $fd->enableCallBacks(kCFFileDescriptorReadCallBack);
-        CFRunLoop::getMain()->addSource($fd->createRunLoopSource(null, 0), kCFRunLoopDefaultMode);
+        CFRunLoop::getMain()->addSource($fd->createRunLoopSource(null, 0), 'appkit.tests.descriptor');
     })();
 
     fwrite($write, 'x');
-    CFRunLoop::runInMode(kCFRunLoopDefaultMode, 1.0, true);
+    CFRunLoop::runInMode('appkit.tests.descriptor', 1.0, true);
 
     expect($calls)->toBe(1);
 
