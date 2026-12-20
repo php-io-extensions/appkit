@@ -427,7 +427,7 @@ it('measures the frame a width wraps text into, and draws the frame', function (
         ->toThrow(ValueError::class, 'must have a non-negative location and length');
 });
 
-it("answers a font's own descriptor, which for a variable font file's graphics font is its default face", function (): void {
+it("round-trips a variable font through its own descriptor at the requested size", function (): void {
     $file = NSURL::fileURLWithPath('/System/Library/Fonts/SFNS.ttf');
     $advance = function (CTFont $font): float {
         $line = CTLine::createWithAttributedString(NSAttributedString::initWithStringAttributes('Hamburgefonstiv', [NSFontAttributeName => $font]));
@@ -439,13 +439,14 @@ it("answers a font's own descriptor, which for a variable font file's graphics f
     $default = CTFont::createWithGraphicsFont(CGFont::createWithDataProvider($provider), 32.0, null, null);
     $descriptor = $default->copyFontDescriptor();
     $again = CTFont::createWithFontDescriptor($descriptor, 32.0, null);
-    $first_instance = CTFont::createWithFontDescriptor(CTFontManagerCreateFontDescriptorsFromURL($file)[0], 32.0, null);
+    $smaller = CTFont::createWithFontDescriptor($descriptor, 16.0, null);
 
-    // Core Text lists the file's named instances, the first of them a compressed one; the graphics
-    // font is the file's default face, the regular.
+    // The order of the named faces in SFNS.ttf varies between macOS releases.
+    // Compare the same face at two sizes instead of assuming which face comes first.
     expect($provider)->toBeInstanceOf(CGDataProvider::class)
         ->and($descriptor)->toBeInstanceOf(CTFontDescriptor::class)
         ->and($advance($again))->toBe($advance($default))
-        ->and($advance($default))->toBeGreaterThan($advance($first_instance) * 2)
+        ->and($advance($smaller))->toBeGreaterThan(0.0)
+        ->and($advance($smaller))->toBeLessThan($advance($default))
         ->and(CGDataProvider::createWithURL(NSURL::fileURLWithPath('/no/such/font.ttf')))->toBeNull();
 });

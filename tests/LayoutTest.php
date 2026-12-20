@@ -300,7 +300,10 @@ it('converts a colour to another colour space', function (): void {
     $p3 = $red->colorUsingColorSpace(NSColorSpace::displayP3ColorSpace());
 
     expect($p3)->toBeInstanceOf(NSColor::class)
-        ->and($p3->description())->toBe('Display P3 colorspace 0.91747 0.200369 0.138521 1');
+        ->and($p3->redComponent())->toEqualWithDelta(0.917470, 0.0001)
+        ->and($p3->greenComponent())->toEqualWithDelta(0.200369, 0.0001)
+        ->and($p3->blueComponent())->toEqualWithDelta(0.138521, 0.0001)
+        ->and($p3->alphaComponent())->toBe(1.0);
 });
 
 it('inserts rows and columns and reads back spacing, sizes, padding and placement', function (): void {

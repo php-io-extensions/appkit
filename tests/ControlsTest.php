@@ -589,10 +589,13 @@ it('round-trips a button\'s image-hugs-title flag', function (): void {
 /** The rightmost x (pixels) of blue image pixels in a BMP screenshot of the window, and the bitmap's width. */
 function controlsBlueRightEdge(NSWindow $window): ?array
 {
-    $file = tempnam(sys_get_temp_dir(), 'hug').'.bmp';
+    $file = sys_get_temp_dir().'/hug-'.bin2hex(random_bytes(12)).'.bmp';
     exec('screencapture -x -o -t bmp -l'.$window->windowNumber().' '.escapeshellarg($file).' 2>/dev/null');
-    $bmp = is_file($file) ? file_get_contents($file) : false;
-    @unlink($file);
+    if (! is_file($file)) {
+        return null;
+    }
+    $bmp = file_get_contents($file);
+    unlink($file);
     if ($bmp === false || strlen($bmp) < 54) {
         return null;
     }

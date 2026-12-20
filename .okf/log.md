@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+* **0.12.1** AppKit CI now runs on Sequoia and Tahoe. The font descriptor test compares the same face at two sizes, and the Display P3 test checks numeric components. The [gesture test](api/surface.md) checks the hit view and the delay setting before verifying the action recipient observed on each release.
+
 * **Version**: 0.12.0 in `PHP_APPKIT_VERSION` (`php_appkit.h`); `branch-alias` `dev-main` is `0.12.x-dev`. Builds on PHP 8.6: `offsetof` in place of `XtOffsetOf`, which PHP 8.6 removed. CI builds and runs the suite on PHP 8.4, 8.5 and 8.6, NTS and ZTS; the suite moves to Pest 5, since Pest 4 does not install on PHP 8.6. A pushed `v*` tag asks the Homebrew tap to build and publish that version (`.github/workflows/brew.yml`). The tap's formula installs `appkit.so` alone, in its keg: no headers. The suite no longer assumes `install-macos.sh`: SurfaceTest reads what appkit registers from `ReflectionExtension`, GlueTest's zoomed frame lies inside the screen's visible frame (`zoom:` keeps it clear of the menu bar and Dock), ApiHeaderTest runs where `appkit.so` is in `extension_dir`. No API or behaviour change.
 
 ## 2026-12-17
