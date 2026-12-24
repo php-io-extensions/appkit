@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 650d6bad46a8643154ce723e6cd58d1b2e9289ae */
+ * Stub hash: b05425c39a6630c9715b06c66c785adb5883be92 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSIndexSet_indexSetWithIndex, 0, 1, IS_STATIC, 0)
 	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
@@ -186,6 +186,13 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSCell_objectValue, 0, 0, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSCell_sendsActionOnEndEditing, 0, 0, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSCell_setSendsActionOnEndEditing, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, sendsActionOnEndEditing, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSCell_startTrackingAtInView, 0, 2, _IS_BOOL, 0)
 	ZEND_ARG_OBJ_INFO(0, startPoint, NSPoint, 0)
 	ZEND_ARG_OBJ_INFO(0, controlView, NSView, 0)
@@ -257,6 +264,8 @@ ZEND_METHOD(NSOutlineView, reloadItemReloadChildren);
 ZEND_METHOD(NSOutlineView, indentationPerLevel);
 ZEND_METHOD(NSOutlineView, setIndentationPerLevel);
 ZEND_METHOD(NSCell, objectValue);
+ZEND_METHOD(NSCell, sendsActionOnEndEditing);
+ZEND_METHOD(NSCell, setSendsActionOnEndEditing);
 ZEND_METHOD(NSCell, startTrackingAtInView);
 ZEND_METHOD(NSCell, continueTrackingAtInView);
 ZEND_METHOD(NSCell, stopTrackingAtInViewMouseIsUp);
@@ -331,6 +340,8 @@ static const zend_function_entry class_NSOutlineView_methods[] = {
 
 static const zend_function_entry class_NSCell_methods[] = {
 	ZEND_ME(NSCell, objectValue, arginfo_class_NSCell_objectValue, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSCell, sendsActionOnEndEditing, arginfo_class_NSCell_sendsActionOnEndEditing, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSCell, setSendsActionOnEndEditing, arginfo_class_NSCell_setSendsActionOnEndEditing, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSCell, startTrackingAtInView, arginfo_class_NSCell_startTrackingAtInView, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSCell, continueTrackingAtInView, arginfo_class_NSCell_continueTrackingAtInView, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSCell, stopTrackingAtInViewMouseIsUp, arginfo_class_NSCell_stopTrackingAtInViewMouseIsUp, ZEND_ACC_PUBLIC)

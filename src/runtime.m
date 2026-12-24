@@ -183,6 +183,8 @@ void appkit_box_cf(zval *rv, CFTypeRef ref)
 		ce = appkit_ce_CFRunLoop;
 	} else if (type == CFRunLoopSourceGetTypeID()) {
 		ce = appkit_ce_CFRunLoopSource;
+	} else if (type == CFRunLoopObserverGetTypeID()) {
+		ce = appkit_ce_CFRunLoopObserver;
 	} else if (type == CFFileDescriptorGetTypeID()) {
 		ce = appkit_ce_CFFileDescriptor;
 	} else if (type == CFDataGetTypeID()) {

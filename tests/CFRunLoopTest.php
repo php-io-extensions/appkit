@@ -135,6 +135,75 @@ it('takes the descriptor as an int only', function (mixed $fd): void {
     'object' => [new stdClass()],
 ]);
 
+it('calls an observer at the activities it asked for, in the mode it was added to', function (): void {
+    $seen = [];
+    $observer = CFRunLoopObserver::create(null, kCFRunLoopEntry | kCFRunLoopExit, true, 7, function (CFRunLoopObserver $observer, int $activity) use (&$seen): void {
+        $seen[] = $activity;
+    });
+    $loop = CFRunLoop::getMain();
+
+    expect($observer)->toBeInstanceOf(CFRunLoopObserver::class)
+        ->and($observer->getActivities())->toBe(kCFRunLoopEntry | kCFRunLoopExit)
+        ->and($observer->doesRepeat())->toBeTrue()
+        ->and($observer->getOrder())->toBe(7)
+        ->and($observer->isValid())->toBeTrue()
+        ->and($loop->containsObserver($observer, 'appkit.tests.observer'))->toBeFalse();
+
+    $loop->addObserver($observer, 'appkit.tests.observer');
+    // A run loop leaves a mode with no source or timer in it without running, and calls no observer: a timer
+    // that is not due gives the mode something to wait on.
+    $timer = NSTimer::timerWithTimeIntervalTargetSelectorUserInfoRepeats(3600.0, new ObjCTarget(fn () => null), ObjCTarget::ACTION, null, false);
+    NSRunLoop::mainRunLoop()->addTimerForMode($timer, 'appkit.tests.observer');
+
+    expect($loop->containsObserver($observer, 'appkit.tests.observer'))->toBeTrue();
+
+    // Another mode's run does not reach it.
+    CFRunLoop::runInMode('appkit.tests.empty', 0.02, true);
+
+    expect($seen)->toBe([]);
+
+    CFRunLoop::runInMode('appkit.tests.observer', 0.02, false);
+
+    expect($seen)->toBe([kCFRunLoopEntry, kCFRunLoopExit]);
+
+    $loop->removeObserver($observer, 'appkit.tests.observer');
+
+    expect($loop->containsObserver($observer, 'appkit.tests.observer'))->toBeFalse();
+
+    $observer->invalidate();
+    $timer->invalidate();
+
+    expect($observer->isValid())->toBeFalse();
+});
+
+it('calls an observer that does not repeat once, then finds it invalid', function (): void {
+    $calls = 0;
+    $observer = CFRunLoopObserver::create(null, kCFRunLoopEntry, false, 0, function () use (&$calls): void {
+        $calls++;
+    });
+    CFRunLoop::getMain()->addObserver($observer, 'appkit.tests.once');
+    $timer = NSTimer::timerWithTimeIntervalTargetSelectorUserInfoRepeats(3600.0, new ObjCTarget(fn () => null), ObjCTarget::ACTION, null, false);
+    NSRunLoop::mainRunLoop()->addTimerForMode($timer, 'appkit.tests.once');
+
+    CFRunLoop::runInMode('appkit.tests.once', 0.02, false);
+    CFRunLoop::runInMode('appkit.tests.once', 0.02, false);
+    $timer->invalidate();
+
+    expect($calls)->toBe(1)
+        ->and($observer->doesRepeat())->toBeFalse()
+        ->and($observer->isValid())->toBeFalse();
+});
+
+it('names the run loop activities as Core Foundation does', function (): void {
+    expect([kCFRunLoopEntry, kCFRunLoopBeforeTimers, kCFRunLoopBeforeSources, kCFRunLoopBeforeWaiting, kCFRunLoopAfterWaiting, kCFRunLoopExit])
+        ->toBe([1, 2, 4, 32, 64, 128])
+        ->and(kCFRunLoopAllActivities)->toBe(0x0FFFFFFF);
+});
+
+it('rejects an observer callout that is not callable', function (): void {
+    expect(fn () => CFRunLoopObserver::create(null, kCFRunLoopEntry, true, 0, 'no_such_function'))->toThrow(TypeError::class);
+});
+
 it('rejects a callout that is not callable', function (): void {
     [$read] = stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0);
 

@@ -87,6 +87,28 @@ ZEND_METHOD(NSNumber, integerValue)
 	APPKIT_END
 }
 
+ZEND_METHOD(NSNumber, numberWithDouble)
+{
+	double value;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_DOUBLE(value)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [NSNumber numberWithDouble:value]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSNumber, doubleValue)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		RETURN_DOUBLE([(NSNumber *) APPKIT_ID(Z_OBJ_P(ZEND_THIS)) doubleValue]);
+	APPKIT_END
+}
+
 /* NSURL */
 ANY_METHOD(NSURL, fileURLWithPath, PARSE_STR, appkit_box_objc(return_value, [NSURL fileURLWithPath:appkit_nsstring(v)]);)
 ANY_STR_GET_OR_NULL(NSURL, NSURL, path, path)

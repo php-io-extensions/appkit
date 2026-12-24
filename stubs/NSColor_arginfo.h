@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d7ea9d07f3d3db54a5cd0db99a8d7be280638180 */
+ * Stub hash: b2641331dfe2bab94ee277e62cf638ec354a4d6d */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSColor_colorWithRedGreenBlueAlpha, 0, 4, NSColor, 0)
 	ZEND_ARG_TYPE_INFO(0, red, IS_DOUBLE, 0)
@@ -16,6 +16,106 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_NSColor_separatorColor arginfo_class_NSColor_controlAccentColor
 
 #define arginfo_class_NSColor_gridColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_labelColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_secondaryLabelColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_tertiaryLabelColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_quaternaryLabelColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_quinaryLabelColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_textColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_placeholderTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_selectedTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_textBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_selectedTextBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_unemphasizedSelectedTextBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_unemphasizedSelectedTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_textInsertionPointColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_headerTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_windowFrameTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_windowBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_underPageBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_controlBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_controlColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_controlTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_disabledControlTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_selectedControlColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_selectedControlTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_alternateSelectedControlTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_selectedMenuItemTextColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_selectedContentBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_unemphasizedSelectedContentBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_keyboardFocusIndicatorColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_findHighlightColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_highlightColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_shadowColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_scrubberTexturedBackgroundColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemFillColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_secondarySystemFillColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_tertiarySystemFillColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_quaternarySystemFillColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_quinarySystemFillColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemRedColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemGreenColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemBlueColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemOrangeColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemYellowColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemBrownColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemPinkColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemPurpleColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemGrayColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemTealColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemIndigoColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemMintColor arginfo_class_NSColor_controlAccentColor
+
+#define arginfo_class_NSColor_systemCyanColor arginfo_class_NSColor_controlAccentColor
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSColor_redComponent, 0, 0, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
@@ -57,6 +157,56 @@ ZEND_METHOD(NSColor, controlAccentColor);
 ZEND_METHOD(NSColor, linkColor);
 ZEND_METHOD(NSColor, separatorColor);
 ZEND_METHOD(NSColor, gridColor);
+ZEND_METHOD(NSColor, labelColor);
+ZEND_METHOD(NSColor, secondaryLabelColor);
+ZEND_METHOD(NSColor, tertiaryLabelColor);
+ZEND_METHOD(NSColor, quaternaryLabelColor);
+ZEND_METHOD(NSColor, quinaryLabelColor);
+ZEND_METHOD(NSColor, textColor);
+ZEND_METHOD(NSColor, placeholderTextColor);
+ZEND_METHOD(NSColor, selectedTextColor);
+ZEND_METHOD(NSColor, textBackgroundColor);
+ZEND_METHOD(NSColor, selectedTextBackgroundColor);
+ZEND_METHOD(NSColor, unemphasizedSelectedTextBackgroundColor);
+ZEND_METHOD(NSColor, unemphasizedSelectedTextColor);
+ZEND_METHOD(NSColor, textInsertionPointColor);
+ZEND_METHOD(NSColor, headerTextColor);
+ZEND_METHOD(NSColor, windowFrameTextColor);
+ZEND_METHOD(NSColor, windowBackgroundColor);
+ZEND_METHOD(NSColor, underPageBackgroundColor);
+ZEND_METHOD(NSColor, controlBackgroundColor);
+ZEND_METHOD(NSColor, controlColor);
+ZEND_METHOD(NSColor, controlTextColor);
+ZEND_METHOD(NSColor, disabledControlTextColor);
+ZEND_METHOD(NSColor, selectedControlColor);
+ZEND_METHOD(NSColor, selectedControlTextColor);
+ZEND_METHOD(NSColor, alternateSelectedControlTextColor);
+ZEND_METHOD(NSColor, selectedMenuItemTextColor);
+ZEND_METHOD(NSColor, selectedContentBackgroundColor);
+ZEND_METHOD(NSColor, unemphasizedSelectedContentBackgroundColor);
+ZEND_METHOD(NSColor, keyboardFocusIndicatorColor);
+ZEND_METHOD(NSColor, findHighlightColor);
+ZEND_METHOD(NSColor, highlightColor);
+ZEND_METHOD(NSColor, shadowColor);
+ZEND_METHOD(NSColor, scrubberTexturedBackgroundColor);
+ZEND_METHOD(NSColor, systemFillColor);
+ZEND_METHOD(NSColor, secondarySystemFillColor);
+ZEND_METHOD(NSColor, tertiarySystemFillColor);
+ZEND_METHOD(NSColor, quaternarySystemFillColor);
+ZEND_METHOD(NSColor, quinarySystemFillColor);
+ZEND_METHOD(NSColor, systemRedColor);
+ZEND_METHOD(NSColor, systemGreenColor);
+ZEND_METHOD(NSColor, systemBlueColor);
+ZEND_METHOD(NSColor, systemOrangeColor);
+ZEND_METHOD(NSColor, systemYellowColor);
+ZEND_METHOD(NSColor, systemBrownColor);
+ZEND_METHOD(NSColor, systemPinkColor);
+ZEND_METHOD(NSColor, systemPurpleColor);
+ZEND_METHOD(NSColor, systemGrayColor);
+ZEND_METHOD(NSColor, systemTealColor);
+ZEND_METHOD(NSColor, systemIndigoColor);
+ZEND_METHOD(NSColor, systemMintColor);
+ZEND_METHOD(NSColor, systemCyanColor);
 ZEND_METHOD(NSColor, redComponent);
 ZEND_METHOD(NSColor, greenComponent);
 ZEND_METHOD(NSColor, blueComponent);
@@ -76,6 +226,56 @@ static const zend_function_entry class_NSColor_methods[] = {
 	ZEND_ME(NSColor, linkColor, arginfo_class_NSColor_linkColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSColor, separatorColor, arginfo_class_NSColor_separatorColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSColor, gridColor, arginfo_class_NSColor_gridColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, labelColor, arginfo_class_NSColor_labelColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, secondaryLabelColor, arginfo_class_NSColor_secondaryLabelColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, tertiaryLabelColor, arginfo_class_NSColor_tertiaryLabelColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, quaternaryLabelColor, arginfo_class_NSColor_quaternaryLabelColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, quinaryLabelColor, arginfo_class_NSColor_quinaryLabelColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, textColor, arginfo_class_NSColor_textColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, placeholderTextColor, arginfo_class_NSColor_placeholderTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, selectedTextColor, arginfo_class_NSColor_selectedTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, textBackgroundColor, arginfo_class_NSColor_textBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, selectedTextBackgroundColor, arginfo_class_NSColor_selectedTextBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, unemphasizedSelectedTextBackgroundColor, arginfo_class_NSColor_unemphasizedSelectedTextBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, unemphasizedSelectedTextColor, arginfo_class_NSColor_unemphasizedSelectedTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, textInsertionPointColor, arginfo_class_NSColor_textInsertionPointColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, headerTextColor, arginfo_class_NSColor_headerTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, windowFrameTextColor, arginfo_class_NSColor_windowFrameTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, windowBackgroundColor, arginfo_class_NSColor_windowBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, underPageBackgroundColor, arginfo_class_NSColor_underPageBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, controlBackgroundColor, arginfo_class_NSColor_controlBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, controlColor, arginfo_class_NSColor_controlColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, controlTextColor, arginfo_class_NSColor_controlTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, disabledControlTextColor, arginfo_class_NSColor_disabledControlTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, selectedControlColor, arginfo_class_NSColor_selectedControlColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, selectedControlTextColor, arginfo_class_NSColor_selectedControlTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, alternateSelectedControlTextColor, arginfo_class_NSColor_alternateSelectedControlTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, selectedMenuItemTextColor, arginfo_class_NSColor_selectedMenuItemTextColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, selectedContentBackgroundColor, arginfo_class_NSColor_selectedContentBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, unemphasizedSelectedContentBackgroundColor, arginfo_class_NSColor_unemphasizedSelectedContentBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, keyboardFocusIndicatorColor, arginfo_class_NSColor_keyboardFocusIndicatorColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, findHighlightColor, arginfo_class_NSColor_findHighlightColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, highlightColor, arginfo_class_NSColor_highlightColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, shadowColor, arginfo_class_NSColor_shadowColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, scrubberTexturedBackgroundColor, arginfo_class_NSColor_scrubberTexturedBackgroundColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemFillColor, arginfo_class_NSColor_systemFillColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, secondarySystemFillColor, arginfo_class_NSColor_secondarySystemFillColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, tertiarySystemFillColor, arginfo_class_NSColor_tertiarySystemFillColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, quaternarySystemFillColor, arginfo_class_NSColor_quaternarySystemFillColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, quinarySystemFillColor, arginfo_class_NSColor_quinarySystemFillColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemRedColor, arginfo_class_NSColor_systemRedColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemGreenColor, arginfo_class_NSColor_systemGreenColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemBlueColor, arginfo_class_NSColor_systemBlueColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemOrangeColor, arginfo_class_NSColor_systemOrangeColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemYellowColor, arginfo_class_NSColor_systemYellowColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemBrownColor, arginfo_class_NSColor_systemBrownColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemPinkColor, arginfo_class_NSColor_systemPinkColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemPurpleColor, arginfo_class_NSColor_systemPurpleColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemGrayColor, arginfo_class_NSColor_systemGrayColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemTealColor, arginfo_class_NSColor_systemTealColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemIndigoColor, arginfo_class_NSColor_systemIndigoColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemMintColor, arginfo_class_NSColor_systemMintColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSColor, systemCyanColor, arginfo_class_NSColor_systemCyanColor, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSColor, redComponent, arginfo_class_NSColor_redComponent, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSColor, greenComponent, arginfo_class_NSColor_greenComponent, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSColor, blueComponent, arginfo_class_NSColor_blueComponent, ZEND_ACC_PUBLIC)

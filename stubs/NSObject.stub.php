@@ -57,6 +57,10 @@ class NSNumber extends NSObject
     public static function numberWithInteger(int $value): NSNumber {}
 
     public function integerValue(): int {}
+
+    public static function numberWithDouble(float $value): NSNumber {}
+
+    public function doubleValue(): float {}
 }
 
 /**

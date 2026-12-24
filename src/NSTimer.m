@@ -54,6 +54,28 @@ ZEND_METHOD(NSTimer, timerWithTimeIntervalTargetSelectorUserInfoRepeats)
 	APPKIT_END
 }
 
+ZEND_METHOD(NSTimer, fireDate)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [THIS_TIMER fireDate]);
+	APPKIT_END
+}
+
+ZEND_METHOD(NSTimer, setFireDate)
+{
+	zend_object *date;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(date, appkit_ce_NSDate)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_TIMER setFireDate:APPKIT_ID(date)];
+	APPKIT_END
+}
+
 ZEND_METHOD(NSTimer, invalidate)
 {
 	ZEND_PARSE_PARAMETERS_NONE();

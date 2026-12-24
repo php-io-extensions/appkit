@@ -58,6 +58,31 @@ it('fires a timer made apart and given to the run loop in the common modes', fun
     expect($hits)->toBe(1);
 });
 
+it('fires at the fire date it is moved to', function (): void {
+    $hits = 0;
+    $target = new ObjCTarget(function () use (&$hits): void {
+        $hits++;
+    });
+    // Due an hour from now, then moved to 0.05 seconds from now.
+    $timer = NSTimer::timerWithTimeIntervalTargetSelectorUserInfoRepeats(3600.0, $target, ObjCTarget::ACTION, null, true);
+    NSRunLoop::currentRunLoop()->addTimerForMode($timer, NSRunLoopCommonModes);
+
+    expect($timer->fireDate()->timeIntervalSinceNow())->toBeGreaterThan(3500.0);
+
+    $timer->setFireDate(NSDate::dateWithTimeIntervalSinceNow(0.05));
+
+    expect($timer->fireDate()->timeIntervalSinceNow())->toBeLessThan(0.06);
+
+    $until = microtime(true) + 1.0;
+    while ($hits === 0 && microtime(true) < $until) {
+        CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.05, false);
+    }
+
+    expect($hits)->toBe(1);
+
+    $timer->invalidate();
+});
+
 it('has no modal window outside a modal session', function (): void {
     expect(NSApplication::sharedApplication()->modalWindow())->toBeNull();
 });

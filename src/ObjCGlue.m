@@ -379,6 +379,50 @@ static void appkit_invocation_return(NSInvocation *invocation, zval *value)
 
 @end
 
+/* ---- PHPClipView --------------------------------------------------------- */
+
+@interface PHPClipView : NSClipView {
+@public
+	NSMutableDictionary<NSString *, NSValue *> *handlers;  /* selector name => appkit_callout*, made by the first on() */
+}
+@end
+
+@implementation PHPClipView
+
+- (void)dealloc
+{
+	/* NSClipView's dealloc lets go of its document and asks isFlipped as it does: no handler is left to ask by then. */
+	NSMutableDictionary<NSString *, NSValue *> *held = handlers;
+
+	handlers = nil;
+	for (NSValue *value in [held allValues]) {
+		appkit_callout_release([value pointerValue]);
+	}
+	[held release];
+	[super dealloc];
+}
+
+- (BOOL)isFlipped
+{
+	NSValue *handler = handlers[@"isFlipped"];
+	zval retval;
+	bool called;
+	BOOL answer = NO;
+
+	if (handler == nil) {
+		return [super isFlipped];
+	}
+	called = appkit_callout_call([handler pointerValue], 0, NULL, &retval);
+	if (called) {
+		answer = zend_is_true(&retval) ? YES : NO;
+	}
+	zval_ptr_dtor(&retval);
+
+	return called ? answer : [super isFlipped];
+}
+
+@end
+
 /* ---- PHPStageWindow ------------------------------------------------------ */
 
 @interface PHPStageWindow : NSWindow {
@@ -884,6 +928,10 @@ void appkit_register_ObjCGlue(void)
 	appkit_object_setup(appkit_ce_ObjCOpenGLView);
 	appkit_map_objc_class("PHPOpenGLView", appkit_ce_ObjCOpenGLView);
 
+	appkit_ce_ObjCClipView = register_class_ObjCClipView(appkit_ce_NSClipView);
+	appkit_object_setup(appkit_ce_ObjCClipView);
+	appkit_map_objc_class("PHPClipView", appkit_ce_ObjCClipView);
+
 	appkit_ce_ObjCStageWindow = register_class_ObjCStageWindow(appkit_ce_NSWindow);
 	appkit_object_setup(appkit_ce_ObjCStageWindow);
 	appkit_map_objc_class("PHPStageWindow", appkit_ce_ObjCStageWindow);
@@ -1168,6 +1216,60 @@ ZEND_METHOD(ObjCStageWindow, off)
 			/* The pointer first: removing the entry releases the NSValue holding it. */
 			appkit_callout *callout = [existing pointerValue];
 			[window->handlers removeObjectForKey:name];
+			appkit_callout_release(callout);
+		}
+	APPKIT_END
+}
+
+#define THIS_CLIP_VIEW ((PHPClipView *) APPKIT_ID(Z_OBJ_P(ZEND_THIS)))
+
+ZEND_METHOD(ObjCClipView, on)
+{
+	zend_string *selector_name;
+	zend_fcall_info fci;
+	zend_fcall_info_cache fcc;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR(selector_name)
+		Z_PARAM_FUNC(fci, fcc)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		PHPClipView *view = THIS_CLIP_VIEW;
+		NSString *name = appkit_nsstring(selector_name);
+		/* No detach: a callout whose callable is freed at request end goes inert, and dealloc frees the record. */
+		appkit_callout *callout = appkit_callout_new(&fci.function_name, NULL);
+
+		appkit_callout_retain(callout);
+		if (view->handlers == nil) {
+			view->handlers = [[NSMutableDictionary alloc] init];
+		}
+		/* The pointer first: replacing the entry releases the NSValue holding it. */
+		appkit_callout *replaced = view->handlers[name] != nil ? [view->handlers[name] pointerValue] : NULL;
+		view->handlers[name] = [NSValue valueWithPointer:callout];
+		if (replaced != NULL) {
+			appkit_callout_release(replaced);
+		}
+	APPKIT_END
+}
+
+ZEND_METHOD(ObjCClipView, off)
+{
+	zend_string *selector_name;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(selector_name)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		PHPClipView *view = THIS_CLIP_VIEW;
+		NSString *name = appkit_nsstring(selector_name);
+		NSValue *existing = view->handlers[name];
+
+		if (existing != nil) {
+			/* The pointer first: removing the entry releases the NSValue holding it. */
+			appkit_callout *callout = [existing pointerValue];
+			[view->handlers removeObjectForKey:name];
 			appkit_callout_release(callout);
 		}
 	APPKIT_END

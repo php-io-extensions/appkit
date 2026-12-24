@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 32a827af20e6380abadf1b74ce4987e90ebeff7c */
+ * Stub hash: 8a886e5cafa737f1dcd2722b76a10ba9e65bf363 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CATransaction_begin, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
@@ -62,7 +62,29 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_CALayer_opacity arginfo_class_CALayer_contentsScale
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_setOpacity, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, opacity, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CALayer_presentationLayer, 0, 0, CALayer, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_addAnimationForKey, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, anim, CAAnimation, 0)
+	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_removeAnimationForKey, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_CALayer_removeAllAnimations arginfo_class_CATransaction_begin
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CALayer_animationForKey, 0, 1, CAAnimation, 1)
+	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CALayer_animationKeys, 0, 0, IS_ARRAY, 1)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_TYPE_MASK_EX(arginfo_class_CALayer_contents, 0, 0, NSObject|CFType, MAY_BE_NULL)
@@ -118,7 +140,13 @@ ZEND_METHOD(CALayer, setBorderWidth);
 ZEND_METHOD(CALayer, borderColor);
 ZEND_METHOD(CALayer, setBorderColor);
 ZEND_METHOD(CALayer, opacity);
+ZEND_METHOD(CALayer, setOpacity);
 ZEND_METHOD(CALayer, presentationLayer);
+ZEND_METHOD(CALayer, addAnimationForKey);
+ZEND_METHOD(CALayer, removeAnimationForKey);
+ZEND_METHOD(CALayer, removeAllAnimations);
+ZEND_METHOD(CALayer, animationForKey);
+ZEND_METHOD(CALayer, animationKeys);
 ZEND_METHOD(CALayer, contents);
 ZEND_METHOD(CALayer, setContents);
 ZEND_METHOD(CALayer, contentsGravity);
@@ -155,7 +183,13 @@ static const zend_function_entry class_CALayer_methods[] = {
 	ZEND_ME(CALayer, borderColor, arginfo_class_CALayer_borderColor, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, setBorderColor, arginfo_class_CALayer_setBorderColor, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, opacity, arginfo_class_CALayer_opacity, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, setOpacity, arginfo_class_CALayer_setOpacity, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, presentationLayer, arginfo_class_CALayer_presentationLayer, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, addAnimationForKey, arginfo_class_CALayer_addAnimationForKey, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, removeAnimationForKey, arginfo_class_CALayer_removeAnimationForKey, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, removeAllAnimations, arginfo_class_CALayer_removeAllAnimations, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, animationForKey, arginfo_class_CALayer_animationForKey, ZEND_ACC_PUBLIC)
+	ZEND_ME(CALayer, animationKeys, arginfo_class_CALayer_animationKeys, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, contents, arginfo_class_CALayer_contents, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, setContents, arginfo_class_CALayer_setContents, ZEND_ACC_PUBLIC)
 	ZEND_ME(CALayer, contentsGravity, arginfo_class_CALayer_contentsGravity, ZEND_ACC_PUBLIC)

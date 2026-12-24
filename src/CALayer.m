@@ -251,6 +251,85 @@ ZEND_METHOD(CALayer, presentationLayer)
 	APPKIT_END
 }
 
+ZEND_METHOD(CALayer, setOpacity)
+{
+	double opacity;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_DOUBLE(opacity)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		THIS_LAYER.opacity = (float) opacity;
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, addAnimationForKey)
+{
+	zend_object *anim;
+	zend_string *key = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(anim, appkit_ce_CAAnimation)
+		Z_PARAM_STR_OR_NULL(key)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_LAYER addAnimation:(CAAnimation *) APPKIT_ID(anim) forKey:(key != NULL ? appkit_nsstring(key) : nil)];
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, removeAnimationForKey)
+{
+	zend_string *key;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(key)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[THIS_LAYER removeAnimationForKey:appkit_nsstring(key)];
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, removeAllAnimations)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		[THIS_LAYER removeAllAnimations];
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, animationForKey)
+{
+	zend_string *key;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(key)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		appkit_box_objc(return_value, [THIS_LAYER animationForKey:appkit_nsstring(key)]);
+	APPKIT_END
+}
+
+ZEND_METHOD(CALayer, animationKeys)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	APPKIT_BEGIN
+		NSArray<NSString *> *keys = [THIS_LAYER animationKeys];
+		if (keys == nil) {
+			RETURN_NULL();
+		}
+		array_init(return_value);
+		for (NSString *key in keys) {
+			add_next_index_str(return_value, appkit_zend_string((CFStringRef) key));
+		}
+	APPKIT_END
+}
+
 /* A CGImageRef is a CF object: it comes back as its CF class, any other contents object as its Objective-C class. */
 ZEND_METHOD(CALayer, contents)
 {

@@ -116,6 +116,27 @@ final class ObjCStageWindow extends NSWindow
 }
 
 /**
+ * An NSClipView whose isFlipped override asks a PHP handler, and answers NSClipView's own (its
+ * document view's) while none is set or it did not run. A scroll view takes it with
+ * setContentView(); flipped, it keeps a document shorter than itself at its top. Made with
+ * initWithFrame().
+ *
+ * @not-serializable
+ */
+final class ObjCClipView extends NSClipView
+{
+    /**
+     * Sets the handler for 'isFlipped', replacing one set before. The override asks only that
+     * name; a handler under any other name is kept and never called.
+     *
+     * @param callable $handler called as $handler(): bool
+     */
+    public function on(string $selector, callable $handler): void {}
+
+    public function off(string $selector): void {}
+}
+
+/**
  * An NSView whose overrides ask PHP handlers: acceptsFirstResponder (answers NSView's own, NO,
  * while none is set or it did not run); keyDown:, keyUp:, flagsChanged: with the NSEvent;
  * insertText:replacementRange: with the text; doCommandBySelector: with the selector's name. For

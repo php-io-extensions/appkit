@@ -458,3 +458,30 @@ it('answers a standard edit action only while PHP handles it, and hands it to PH
     $view->off($action);
     $window->close();
 })->with(['cut:', 'copy:', 'paste:', 'selectAll:', 'undo:', 'redo:']);
+
+it('answers NSClipView\'s own isFlipped until a handler answers instead, and a scroll view takes it as its content view', function (): void {
+    $clip = ObjCClipView::initWithFrame(new NSRect(0.0, 0.0, 100.0, 100.0));
+
+    expect($clip)->toBeInstanceOf(NSClipView::class)
+        ->and($clip->isFlipped())->toBeFalse();
+
+    $clip->on('isFlipped', fn (): bool => true);
+    expect($clip->isFlipped())->toBeTrue();
+
+    $scroll = NSScrollView::initWithFrame(new NSRect(0.0, 0.0, 100.0, 100.0));
+    $scroll->setContentView($clip);
+    expect($scroll->contentView())->toBeInstanceOf(ObjCClipView::class)
+        ->and($scroll->contentView()->isFlipped())->toBeTrue();
+
+    $clip->off('isFlipped');
+    expect($clip->isFlipped())->toBeFalse();
+
+    // Freed with a handler set and a document in it: AppKit asks isFlipped as it lets the document go.
+    $held = NSScrollView::initWithFrame(new NSRect(0.0, 0.0, 100.0, 100.0));
+    $flipped = ObjCClipView::initWithFrame(new NSRect(0.0, 0.0, 100.0, 100.0));
+    $flipped->on('isFlipped', fn (): bool => true);
+    $held->setContentView($flipped);
+    $held->setDocumentView(NSView::initWithFrame(new NSRect(0.0, 0.0, 100.0, 300.0)));
+    unset($flipped, $held);
+    expect(gc_collect_cycles())->toBeGreaterThanOrEqual(0);
+});

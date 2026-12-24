@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 33548abaf459924ea61fe2f7372def733b57d741 */
+ * Stub hash: 68fcdf2c64039d2d626badaf0682d0f30d795125 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CFRunLoop_getMain, 0, 0, CFRunLoop, 0)
 ZEND_END_ARG_INFO()
@@ -37,8 +37,38 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CFRunLoop_containsSource, 
 	ZEND_ARG_TYPE_INFO(0, mode, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CFRunLoopSource_getOrder, 0, 0, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CFRunLoop_addObserver, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, observer, CFRunLoopObserver, 0)
+	ZEND_ARG_TYPE_INFO(0, mode, IS_STRING, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_class_CFRunLoop_removeObserver arginfo_class_CFRunLoop_addObserver
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CFRunLoop_containsObserver, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, observer, CFRunLoopObserver, 0)
+	ZEND_ARG_TYPE_INFO(0, mode, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_CFRunLoopObserver_create, 0, 5, CFRunLoopObserver, 1)
+	ZEND_ARG_OBJ_INFO(0, allocator, CFAllocator, 1)
+	ZEND_ARG_TYPE_INFO(0, activities, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, repeats, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, order, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, callout, IS_CALLABLE, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CFRunLoopObserver_getActivities, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_CFRunLoopObserver_doesRepeat arginfo_class_CFRunLoop_isWaiting
+
+#define arginfo_class_CFRunLoopObserver_getOrder arginfo_class_CFRunLoopObserver_getActivities
+
+#define arginfo_class_CFRunLoopObserver_invalidate arginfo_class_CFRunLoop_run
+
+#define arginfo_class_CFRunLoopObserver_isValid arginfo_class_CFRunLoop_isWaiting
+
+#define arginfo_class_CFRunLoopSource_getOrder arginfo_class_CFRunLoopObserver_getActivities
 
 #define arginfo_class_CFRunLoopSource_invalidate arginfo_class_CFRunLoop_run
 
@@ -57,6 +87,15 @@ ZEND_METHOD(CFRunLoop, copyCurrentMode);
 ZEND_METHOD(CFRunLoop, addSource);
 ZEND_METHOD(CFRunLoop, removeSource);
 ZEND_METHOD(CFRunLoop, containsSource);
+ZEND_METHOD(CFRunLoop, addObserver);
+ZEND_METHOD(CFRunLoop, removeObserver);
+ZEND_METHOD(CFRunLoop, containsObserver);
+ZEND_METHOD(CFRunLoopObserver, create);
+ZEND_METHOD(CFRunLoopObserver, getActivities);
+ZEND_METHOD(CFRunLoopObserver, doesRepeat);
+ZEND_METHOD(CFRunLoopObserver, getOrder);
+ZEND_METHOD(CFRunLoopObserver, invalidate);
+ZEND_METHOD(CFRunLoopObserver, isValid);
 ZEND_METHOD(CFRunLoopSource, getOrder);
 ZEND_METHOD(CFRunLoopSource, invalidate);
 ZEND_METHOD(CFRunLoopSource, isValid);
@@ -74,6 +113,19 @@ static const zend_function_entry class_CFRunLoop_methods[] = {
 	ZEND_ME(CFRunLoop, addSource, arginfo_class_CFRunLoop_addSource, ZEND_ACC_PUBLIC)
 	ZEND_ME(CFRunLoop, removeSource, arginfo_class_CFRunLoop_removeSource, ZEND_ACC_PUBLIC)
 	ZEND_ME(CFRunLoop, containsSource, arginfo_class_CFRunLoop_containsSource, ZEND_ACC_PUBLIC)
+	ZEND_ME(CFRunLoop, addObserver, arginfo_class_CFRunLoop_addObserver, ZEND_ACC_PUBLIC)
+	ZEND_ME(CFRunLoop, removeObserver, arginfo_class_CFRunLoop_removeObserver, ZEND_ACC_PUBLIC)
+	ZEND_ME(CFRunLoop, containsObserver, arginfo_class_CFRunLoop_containsObserver, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_CFRunLoopObserver_methods[] = {
+	ZEND_ME(CFRunLoopObserver, create, arginfo_class_CFRunLoopObserver_create, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(CFRunLoopObserver, getActivities, arginfo_class_CFRunLoopObserver_getActivities, ZEND_ACC_PUBLIC)
+	ZEND_ME(CFRunLoopObserver, doesRepeat, arginfo_class_CFRunLoopObserver_doesRepeat, ZEND_ACC_PUBLIC)
+	ZEND_ME(CFRunLoopObserver, getOrder, arginfo_class_CFRunLoopObserver_getOrder, ZEND_ACC_PUBLIC)
+	ZEND_ME(CFRunLoopObserver, invalidate, arginfo_class_CFRunLoopObserver_invalidate, ZEND_ACC_PUBLIC)
+	ZEND_ME(CFRunLoopObserver, isValid, arginfo_class_CFRunLoopObserver_isValid, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -84,6 +136,17 @@ static const zend_function_entry class_CFRunLoopSource_methods[] = {
 	ZEND_ME(CFRunLoopSource, signal, arginfo_class_CFRunLoopSource_signal, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
+
+static void register_CFRunLoop_symbols(int module_number)
+{
+	REGISTER_LONG_CONSTANT("kCFRunLoopEntry", kCFRunLoopEntry, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("kCFRunLoopBeforeTimers", kCFRunLoopBeforeTimers, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("kCFRunLoopBeforeSources", kCFRunLoopBeforeSources, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("kCFRunLoopBeforeWaiting", kCFRunLoopBeforeWaiting, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("kCFRunLoopAfterWaiting", kCFRunLoopAfterWaiting, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("kCFRunLoopExit", kCFRunLoopExit, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("kCFRunLoopAllActivities", kCFRunLoopAllActivities, CONST_PERSISTENT);
+}
 
 static zend_class_entry *register_class_CFRunLoopRunResult(void)
 {
@@ -113,6 +176,16 @@ static zend_class_entry *register_class_CFRunLoop(zend_class_entry *class_entry_
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "CFRunLoop", class_CFRunLoop_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_CFRunLoopObserver(zend_class_entry *class_entry_CFType)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "CFRunLoopObserver", class_CFRunLoopObserver_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

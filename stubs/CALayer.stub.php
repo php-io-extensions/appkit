@@ -151,8 +151,23 @@ class CALayer extends NSObject
 
     public function opacity(): float {}
 
+    public function setOpacity(float $opacity): void {}
+
     /** A copy of the layer as it is drawn now, mid-animation values included; null before the layer is committed. */
     public function presentationLayer(): ?CALayer {}
+
+    /** addAnimation:forKey: the layer runs a copy of $anim; an animation already under $key is replaced. */
+    public function addAnimationForKey(CAAnimation $anim, ?string $key): void {}
+
+    public function removeAnimationForKey(string $key): void {}
+
+    public function removeAllAnimations(): void {}
+
+    /** The copy of the animation the layer runs under $key; null when it runs none. */
+    public function animationForKey(string $key): ?CAAnimation {}
+
+    /** The keys of the animations the layer runs, as a list of strings; null when it runs none. */
+    public function animationKeys(): ?array {}
 
     /** The contents object: a CGImageRef comes back as CGImage, any other object boxed as its class. */
     public function contents(): NSObject|CFType|null {}

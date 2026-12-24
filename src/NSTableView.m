@@ -202,6 +202,8 @@ ZEND_METHOD(NSOutlineView, reloadItemReloadChildren)
 
 /* NSCell */
 ANY_METHOD(NSCell, objectValue, PARSE_NONE, appkit_zval_from_id(return_value, [SELF(NSCell) objectValue]);)
+ANY_BOOL_GET(NSCell, NSCell, sendsActionOnEndEditing, sendsActionOnEndEditing)
+ANY_BOOL_SET(NSCell, NSCell, setSendsActionOnEndEditing, setSendsActionOnEndEditing)
 
 ZEND_METHOD(NSCell, startTrackingAtInView)
 {

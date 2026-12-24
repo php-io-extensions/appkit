@@ -16,6 +16,10 @@ class NSTimer extends NSObject
 
     public static function scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(float $ti, NSObject $aTarget, string $aSelector, ?NSObject $userInfo, bool $yesOrNo): NSTimer {}
 
+    public function fireDate(): NSDate {}
+
+    public function setFireDate(NSDate $fireDate): void {}
+
     public function invalidate(): void {}
 
     public function isValid(): bool {}

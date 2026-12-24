@@ -65,6 +65,67 @@ ZEND_METHOD(NSColor, gridColor)
 	APPKIT_END
 }
 
+/* The system's catalog colours: +<name> on NSColor, boxed as it comes. */
+#define APPKIT_SYSTEM_COLOR(name) \
+ZEND_METHOD(NSColor, name) \
+{ \
+	ZEND_PARSE_PARAMETERS_NONE(); \
+	APPKIT_BEGIN \
+		appkit_box_objc(return_value, [NSColor name]); \
+	APPKIT_END \
+}
+
+APPKIT_SYSTEM_COLOR(labelColor)
+APPKIT_SYSTEM_COLOR(secondaryLabelColor)
+APPKIT_SYSTEM_COLOR(tertiaryLabelColor)
+APPKIT_SYSTEM_COLOR(quaternaryLabelColor)
+APPKIT_SYSTEM_COLOR(quinaryLabelColor)
+APPKIT_SYSTEM_COLOR(textColor)
+APPKIT_SYSTEM_COLOR(placeholderTextColor)
+APPKIT_SYSTEM_COLOR(selectedTextColor)
+APPKIT_SYSTEM_COLOR(textBackgroundColor)
+APPKIT_SYSTEM_COLOR(selectedTextBackgroundColor)
+APPKIT_SYSTEM_COLOR(unemphasizedSelectedTextBackgroundColor)
+APPKIT_SYSTEM_COLOR(unemphasizedSelectedTextColor)
+APPKIT_SYSTEM_COLOR(textInsertionPointColor)
+APPKIT_SYSTEM_COLOR(headerTextColor)
+APPKIT_SYSTEM_COLOR(windowFrameTextColor)
+APPKIT_SYSTEM_COLOR(windowBackgroundColor)
+APPKIT_SYSTEM_COLOR(underPageBackgroundColor)
+APPKIT_SYSTEM_COLOR(controlBackgroundColor)
+APPKIT_SYSTEM_COLOR(controlColor)
+APPKIT_SYSTEM_COLOR(controlTextColor)
+APPKIT_SYSTEM_COLOR(disabledControlTextColor)
+APPKIT_SYSTEM_COLOR(selectedControlColor)
+APPKIT_SYSTEM_COLOR(selectedControlTextColor)
+APPKIT_SYSTEM_COLOR(alternateSelectedControlTextColor)
+APPKIT_SYSTEM_COLOR(selectedMenuItemTextColor)
+APPKIT_SYSTEM_COLOR(selectedContentBackgroundColor)
+APPKIT_SYSTEM_COLOR(unemphasizedSelectedContentBackgroundColor)
+APPKIT_SYSTEM_COLOR(keyboardFocusIndicatorColor)
+APPKIT_SYSTEM_COLOR(findHighlightColor)
+APPKIT_SYSTEM_COLOR(highlightColor)
+APPKIT_SYSTEM_COLOR(shadowColor)
+APPKIT_SYSTEM_COLOR(scrubberTexturedBackgroundColor)
+APPKIT_SYSTEM_COLOR(systemFillColor)
+APPKIT_SYSTEM_COLOR(secondarySystemFillColor)
+APPKIT_SYSTEM_COLOR(tertiarySystemFillColor)
+APPKIT_SYSTEM_COLOR(quaternarySystemFillColor)
+APPKIT_SYSTEM_COLOR(quinarySystemFillColor)
+APPKIT_SYSTEM_COLOR(systemRedColor)
+APPKIT_SYSTEM_COLOR(systemGreenColor)
+APPKIT_SYSTEM_COLOR(systemBlueColor)
+APPKIT_SYSTEM_COLOR(systemOrangeColor)
+APPKIT_SYSTEM_COLOR(systemYellowColor)
+APPKIT_SYSTEM_COLOR(systemBrownColor)
+APPKIT_SYSTEM_COLOR(systemPinkColor)
+APPKIT_SYSTEM_COLOR(systemPurpleColor)
+APPKIT_SYSTEM_COLOR(systemGrayColor)
+APPKIT_SYSTEM_COLOR(systemTealColor)
+APPKIT_SYSTEM_COLOR(systemIndigoColor)
+APPKIT_SYSTEM_COLOR(systemMintColor)
+APPKIT_SYSTEM_COLOR(systemCyanColor)
+
 /* The component of the colour as it is: AppKit raises for a colour without RGB components (translated). */
 #define APPKIT_COLOR_COMPONENT(name, sel) \
 ZEND_METHOD(NSColor, name) \

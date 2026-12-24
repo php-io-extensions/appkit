@@ -5,7 +5,7 @@ description: "The native code beyond 1:1 calls: subclasses and callbacks PHP can
 resource: src/ObjCGlue.m
 tags: [appkit, callbacks, delegate, target-action, kvo, glue]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-10-26T23:00:00Z }
+generated: { by: claude-fable/5.2, at: 2026-12-23T22:10:00Z }
 sources:
   - id: glue
     resource: src/ObjCGlue.m
@@ -29,11 +29,13 @@ Rule: glue forwards the native arguments it receives to PHP and returns PHP's re
 | `ObjCDrawView::initWithFrameDraw` | `drawRect:` |
 | `ObjCOpenGLView::initWithFramePixelFormatDraw` | `drawRect:` |
 | `ObjCStageWindow` `on` / `off` | `canBecomeKeyWindow`, `canBecomeMainWindow` |
+| `ObjCClipView` `on` / `off` | `isFlipped` |
 | `ObjCFocusView` `on` / `off` | `acceptsFirstResponder`; `keyDown:`, `keyUp:`, `flagsChanged:` with the event; `insertText:replacementRange:` with the text; `doCommandBySelector:` with the selector name; `cut:`, `copy:`, `paste:`, `selectAll:`, `undo:`, `redo:` with the sender, answered by `respondsToSelector:` only while handled |
 | `ObjCKeyWindow` `on` / `off` | `keyDown:` with the event |
 | `NSEvent::addLocalMonitorForEventsMatchingMaskHandler` | handler block `^NSEvent *(NSEvent *)` |
 | `NSNotificationCenter::addObserverForNameObjectQueueUsingBlock` | block `^(NSNotification *)` |
 | `CFFileDescriptor::create` | `CFFileDescriptorCallBack` |
+| `CFRunLoopObserver::create` | `CFRunLoopObserverCallBack` |
 | `GCController::startWirelessControllerDiscoveryWithCompletionHandler` | completion block |
 | `CGDataProvider::createDirect` | `CGDataProviderDirectCallbacks.getBytePointer` (the address itself is the info; nothing owned or freed) |
 | `NSObject::pointer` / `fromPointer`, `CFType::pointer` | address hand-off to and from other extensions |
@@ -61,6 +63,10 @@ KVO observer. `observe(object, keyPath, options, context)` = `addObserver:forKey
 
 NSWindow subclass `PHPStageWindow`. `on('canBecomeKeyWindow' | 'canBecomeMainWindow', fn (): bool)` sets the handler that override asks; `off()` clears it. Without a handler, or when it did not run, the override answers `super`'s (NO for a borderless window). Other names are kept and never asked. Made through the inherited `initWithContentRectStyleMaskBackingDefer()`: `appkit_called_class` maps a glue class to its runtime class through the class map when no ObjC class carries the PHP name.
 
+# ObjCClipView
+
+NSClipView subclass `PHPClipView`. `on('isFlipped', fn (): bool)` sets the handler the override asks; `off()` clears it. Without a handler, or when it did not run, the override answers `super`'s. Other names are kept and never asked. AppKit holds a document shorter than its clip view at the clip view's origin: the bottom unflipped, the top flipped. Made through the inherited `initWithFrame()`; a scroll view takes it with `NSScrollView::setContentView()`.
+
 # ObjCFocusView
 
 NSView subclass `PHPFocusView`, conforming to `NSTextInputClient`. `on('acceptsFirstResponder', fn (): bool)` sets the handler the override asks; `off()` clears it. Without a handler, or when it did not run, the override answers `super`'s (NO). AppKit asks on a click and on a Tab along the key-view loop; `makeFirstResponder:` does not ask. Made through the inherited `initWithFrame()`.
@@ -86,6 +92,7 @@ NSOpenGLView subclass `PHPOpenGLView`; `drawRect:` calls `$draw(view, dirty NSRe
 * Local event monitor: AppKit gets the NSEvent the handler returns, nil for `null`; any other return, or a handler that did not run, hands AppKit its own event. Kept until `removeMonitor:`; after request end the handler no longer runs (the callout is inert). A second removal = ValueError (kept refusal `monitor-remove-once`).
 * Notification block: `(NSNotification)` to PHP; queue as given (`NSOperationQueue::mainQueue()` to deliver on the main thread).
 * `CFFileDescriptor` callout: `(CFFileDescriptor, int callBackTypes)`.
+* `CFRunLoopObserver` callout: `(CFRunLoopObserver, int activity)`, at each of the activities it was created for, in the modes it was added to.
 * GameController discovery completion: no arguments.
 
 [^glue]: PHPAppKitDelegate, PHPAppKitTarget, PHPAppKitObserver, PHPStageWindow, PHPFocusView, PHPKeyWindow, PHPDrawView, PHPOpenGLView

@@ -297,6 +297,37 @@ class NSSecureTextField extends NSTextField
  */
 class NSSearchField extends NSTextField
 {
+    public function searchTextBounds(): NSRect {}
+
+    public function searchButtonBounds(): NSRect {}
+
+    public function cancelButtonBounds(): NSRect {}
+
+    /** The searches as a list of strings; empty when there are none. */
+    public function recentSearches(): array {}
+
+    /** A list of strings; an entry that is not one is taken as PHP converts it to a string. */
+    public function setRecentSearches(array $recentSearches): void {}
+
+    public function recentsAutosaveName(): ?string {}
+
+    public function setRecentsAutosaveName(?string $recentsAutosaveName): void {}
+
+    public function searchMenuTemplate(): ?NSMenu {}
+
+    public function setSearchMenuTemplate(?NSMenu $searchMenuTemplate): void {}
+
+    public function sendsWholeSearchString(): bool {}
+
+    public function setSendsWholeSearchString(bool $sendsWholeSearchString): void {}
+
+    public function maximumRecents(): int {}
+
+    public function setMaximumRecents(int $maximumRecents): void {}
+
+    public function sendsSearchStringImmediately(): bool {}
+
+    public function setSendsSearchStringImmediately(bool $sendsSearchStringImmediately): void {}
 }
 
 enum NSButtonType: int
@@ -914,6 +945,8 @@ class NSScrollView extends NSView
 {
     /** The clip view showing the document view. */
     public function contentView(): NSClipView {}
+
+    public function setContentView(NSClipView $contentView): void {}
 
     public function documentView(): ?NSView {}
 

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 8d0865bd131201599338006aa848da53c929a46f */
+ * Stub hash: 5a836698620f7f8915c19c86d5920e9aa1465a63 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_isEnabled, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -178,6 +178,51 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTextField_setDelegate, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, delegate, NSObject, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSSearchField_searchTextBounds, 0, 0, NSRect, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSSearchField_searchButtonBounds arginfo_class_NSSearchField_searchTextBounds
+
+#define arginfo_class_NSSearchField_cancelButtonBounds arginfo_class_NSSearchField_searchTextBounds
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSSearchField_recentSearches, 0, 0, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSSearchField_setRecentSearches, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, recentSearches, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSSearchField_recentsAutosaveName arginfo_class_NSControl_action
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSSearchField_setRecentsAutosaveName, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, recentsAutosaveName, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSSearchField_searchMenuTemplate, 0, 0, NSMenu, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSSearchField_setSearchMenuTemplate, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, searchMenuTemplate, NSMenu, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSSearchField_sendsWholeSearchString arginfo_class_NSControl_isEnabled
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSSearchField_setSendsWholeSearchString, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, sendsWholeSearchString, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSSearchField_maximumRecents arginfo_class_NSControl_integerValue
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSSearchField_setMaximumRecents, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, maximumRecents, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSSearchField_sendsSearchStringImmediately arginfo_class_NSControl_isEnabled
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSSearchField_setSendsSearchStringImmediately, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, sendsSearchStringImmediately, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_buttonWithTitleTargetAction, 0, 3, IS_STATIC, 0)
@@ -370,8 +415,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSPopUpButton_titleOfSelectedItem arginfo_class_NSControl_action
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSPopUpButton_itemTitles, 0, 0, IS_ARRAY, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_NSPopUpButton_itemTitles arginfo_class_NSSearchField_recentSearches
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSComboBox_addItemWithObjectValue, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, object, IS_STRING, 0)
@@ -572,11 +616,11 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSParagraphStyle_alignment arginfo_class_NSControl_alignment
 
-#define arginfo_class_NSParagraphStyle_textBlocks arginfo_class_NSPopUpButton_itemTitles
+#define arginfo_class_NSParagraphStyle_textBlocks arginfo_class_NSSearchField_recentSearches
 
 #define arginfo_class_NSParagraphStyle_defaultTabInterval arginfo_class_NSControl_doubleValue
 
-#define arginfo_class_NSParagraphStyle_tabStops arginfo_class_NSPopUpButton_itemTitles
+#define arginfo_class_NSParagraphStyle_tabStops arginfo_class_NSSearchField_recentSearches
 
 #define arginfo_class_NSMutableParagraphStyle_init arginfo_class_NSTextBlock_init
 
@@ -626,6 +670,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSScrollView_contentView, 0, 0, NSClipView, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSScrollView_setContentView, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, contentView, NSClipView, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSScrollView_documentView, 0, 0, NSView, 1)
 ZEND_END_ARG_INFO()
 
@@ -653,8 +701,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSScrollView_reflectScroll
 	ZEND_ARG_OBJ_INFO(0, clipView, NSClipView, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSScrollView_documentVisibleRect, 0, 0, NSRect, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_NSScrollView_documentVisibleRect arginfo_class_NSSearchField_searchTextBounds
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSScrollView_contentInsets, 0, 0, NSEdgeInsets, 0)
 ZEND_END_ARG_INFO()
@@ -836,6 +883,21 @@ ZEND_METHOD(NSTextField, preferredMaxLayoutWidth);
 ZEND_METHOD(NSTextField, setPreferredMaxLayoutWidth);
 ZEND_METHOD(NSTextField, delegate);
 ZEND_METHOD(NSTextField, setDelegate);
+ZEND_METHOD(NSSearchField, searchTextBounds);
+ZEND_METHOD(NSSearchField, searchButtonBounds);
+ZEND_METHOD(NSSearchField, cancelButtonBounds);
+ZEND_METHOD(NSSearchField, recentSearches);
+ZEND_METHOD(NSSearchField, setRecentSearches);
+ZEND_METHOD(NSSearchField, recentsAutosaveName);
+ZEND_METHOD(NSSearchField, setRecentsAutosaveName);
+ZEND_METHOD(NSSearchField, searchMenuTemplate);
+ZEND_METHOD(NSSearchField, setSearchMenuTemplate);
+ZEND_METHOD(NSSearchField, sendsWholeSearchString);
+ZEND_METHOD(NSSearchField, setSendsWholeSearchString);
+ZEND_METHOD(NSSearchField, maximumRecents);
+ZEND_METHOD(NSSearchField, setMaximumRecents);
+ZEND_METHOD(NSSearchField, sendsSearchStringImmediately);
+ZEND_METHOD(NSSearchField, setSendsSearchStringImmediately);
 ZEND_METHOD(NSButton, buttonWithTitleTargetAction);
 ZEND_METHOD(NSButton, checkboxWithTitleTargetAction);
 ZEND_METHOD(NSButton, setButtonType);
@@ -975,6 +1037,7 @@ ZEND_METHOD(NSImageView, setImageScaling);
 ZEND_METHOD(NSBox, boxType);
 ZEND_METHOD(NSBox, setBoxType);
 ZEND_METHOD(NSScrollView, contentView);
+ZEND_METHOD(NSScrollView, setContentView);
 ZEND_METHOD(NSScrollView, documentView);
 ZEND_METHOD(NSScrollView, setDocumentView);
 ZEND_METHOD(NSScrollView, hasVerticalScroller);
@@ -1092,6 +1155,25 @@ static const zend_function_entry class_NSTextField_methods[] = {
 	ZEND_ME(NSTextField, setPreferredMaxLayoutWidth, arginfo_class_NSTextField_setPreferredMaxLayoutWidth, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTextField, delegate, arginfo_class_NSTextField_delegate, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTextField, setDelegate, arginfo_class_NSTextField_setDelegate, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_NSSearchField_methods[] = {
+	ZEND_ME(NSSearchField, searchTextBounds, arginfo_class_NSSearchField_searchTextBounds, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, searchButtonBounds, arginfo_class_NSSearchField_searchButtonBounds, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, cancelButtonBounds, arginfo_class_NSSearchField_cancelButtonBounds, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, recentSearches, arginfo_class_NSSearchField_recentSearches, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, setRecentSearches, arginfo_class_NSSearchField_setRecentSearches, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, recentsAutosaveName, arginfo_class_NSSearchField_recentsAutosaveName, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, setRecentsAutosaveName, arginfo_class_NSSearchField_setRecentsAutosaveName, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, searchMenuTemplate, arginfo_class_NSSearchField_searchMenuTemplate, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, setSearchMenuTemplate, arginfo_class_NSSearchField_setSearchMenuTemplate, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, sendsWholeSearchString, arginfo_class_NSSearchField_sendsWholeSearchString, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, setSendsWholeSearchString, arginfo_class_NSSearchField_setSendsWholeSearchString, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, maximumRecents, arginfo_class_NSSearchField_maximumRecents, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, setMaximumRecents, arginfo_class_NSSearchField_setMaximumRecents, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, sendsSearchStringImmediately, arginfo_class_NSSearchField_sendsSearchStringImmediately, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSSearchField, setSendsSearchStringImmediately, arginfo_class_NSSearchField_setSendsSearchStringImmediately, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -1319,6 +1401,7 @@ static const zend_function_entry class_NSBox_methods[] = {
 
 static const zend_function_entry class_NSScrollView_methods[] = {
 	ZEND_ME(NSScrollView, contentView, arginfo_class_NSScrollView_contentView, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSScrollView, setContentView, arginfo_class_NSScrollView_setContentView, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, documentView, arginfo_class_NSScrollView_documentView, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, setDocumentView, arginfo_class_NSScrollView_setDocumentView, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, hasVerticalScroller, arginfo_class_NSScrollView_hasVerticalScroller, ZEND_ACC_PUBLIC)
@@ -1596,7 +1679,7 @@ static zend_class_entry *register_class_NSSearchField(zend_class_entry *class_en
 {
 	zend_class_entry ce, *class_entry;
 
-	INIT_CLASS_ENTRY(ce, "NSSearchField", NULL);
+	INIT_CLASS_ENTRY(ce, "NSSearchField", class_NSSearchField_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSTextField, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

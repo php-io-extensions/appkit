@@ -716,6 +716,68 @@ it('makes a search field, a text field of its own class', function (): void {
         ->and($search->stringValue())->toBe('find me');
 });
 
+it('reads and sets whether a text field\'s cell sends the action as editing ends', function (): void {
+    $cell = NSTextField::textFieldWithString('typed')->cell();
+
+    // AppKit's default for a text field: the action goes when editing ends by any means.
+    expect($cell)->toBeInstanceOf(NSCell::class)
+        ->and($cell->sendsActionOnEndEditing())->toBeTrue();
+
+    $cell->setSendsActionOnEndEditing(false);
+    expect($cell->sendsActionOnEndEditing())->toBeFalse();
+
+    $cell->setSendsActionOnEndEditing(true);
+    expect($cell->sendsActionOnEndEditing())->toBeTrue();
+});
+
+it('reads and sets a search field\'s own properties', function (): void {
+    $search = NSSearchField::initWithFrame(new NSRect(0, 0, 160, 22));
+
+    // AppKit's defaults: the action goes as the text is typed, there is no menu and no autosave.
+    expect($search->sendsWholeSearchString())->toBeFalse()
+        ->and($search->sendsSearchStringImmediately())->toBeFalse()
+        ->and($search->searchMenuTemplate())->toBeNull()
+        ->and($search->recentsAutosaveName())->toBeNull()
+        ->and($search->recentSearches())->toBe([]);
+
+    $search->setSendsWholeSearchString(true);
+    $search->setSendsSearchStringImmediately(true);
+    $search->setMaximumRecents(5);
+    $search->setRecentSearches(['mars', 'apollo 11']);
+    $search->setRecentsAutosaveName('appkit-test-searches');
+    $menu = NSMenu::initWithTitle('Kinds');
+    $search->setSearchMenuTemplate($menu);
+
+    expect($search->sendsWholeSearchString())->toBeTrue()
+        ->and($search->sendsSearchStringImmediately())->toBeTrue()
+        ->and($search->maximumRecents())->toBe(5)
+        ->and($search->recentSearches())->toBe(['mars', 'apollo 11'])
+        ->and($search->recentsAutosaveName())->toBe('appkit-test-searches')
+        ->and($search->searchMenuTemplate()?->isEqual($menu))->toBeTrue();
+
+    $search->setSearchMenuTemplate(null);
+    $search->setRecentsAutosaveName(null);
+
+    expect($search->searchMenuTemplate())->toBeNull()
+        ->and($search->recentsAutosaveName())->toBeNull();
+});
+
+it('places a search field\'s text between its search and cancel buttons', function (): void {
+    $search = NSSearchField::initWithFrame(new NSRect(0, 0, 160, 22));
+    $button = $search->searchButtonBounds();
+    $text = $search->searchTextBounds();
+    $cancel = $search->cancelButtonBounds();
+
+    // Left to right inside the field: the search button, the text, the cancel button.
+    expect($button)->toBeInstanceOf(NSRect::class)
+        ->and($button->x)->toBeGreaterThanOrEqual(0.0)
+        ->and($button->width)->toBeGreaterThan(0.0)
+        ->and($text->x)->toBeGreaterThan($button->x)
+        ->and($text->width)->toBeGreaterThan($button->width)
+        ->and($cancel->x)->toBeGreaterThan($text->x)
+        ->and($cancel->x + $cancel->width)->toBeLessThanOrEqual(160.0);
+});
+
 it('gives a button an attributed title and reads it back', function (): void {
     $button = NSButton::buttonWithTitleTargetAction('Plain', null, null);
     $title = NSAttributedString::initWithStringAttributes('Styled', [NSFontAttributeName => NSFont::systemFontOfSizeWeight(15.0, NSFont::WEIGHT_BOLD)]);
@@ -773,6 +835,33 @@ it('has the link colour, a catalog colour that converts to sRGB', function (): v
     expect($link)->toBeInstanceOf(NSColor::class)
         ->and($link->description())->toContain('linkColor')
         ->and($link->colorUsingColorSpace(NSColorSpace::sRGBColorSpace())->alphaComponent())->toBe(1.0);
+});
+
+it('has the system\'s catalog colours, each under its own name', function (string $name): void {
+    $color = NSColor::{$name}();
+
+    // A catalog colour describes itself by its name.
+    expect($color)->toBeInstanceOf(NSColor::class)
+        ->and($color->description())->toContain($name);
+})->with([
+    'labelColor', 'secondaryLabelColor', 'tertiaryLabelColor', 'quaternaryLabelColor', 'quinaryLabelColor',
+    'textColor', 'placeholderTextColor', 'selectedTextColor', 'textBackgroundColor', 'selectedTextBackgroundColor',
+    'unemphasizedSelectedTextBackgroundColor', 'unemphasizedSelectedTextColor', 'textInsertionPointColor',
+    'headerTextColor', 'windowFrameTextColor', 'windowBackgroundColor', 'underPageBackgroundColor',
+    'controlBackgroundColor', 'controlColor', 'controlTextColor', 'disabledControlTextColor', 'selectedControlColor',
+    'selectedControlTextColor', 'alternateSelectedControlTextColor', 'selectedMenuItemTextColor',
+    'selectedContentBackgroundColor', 'unemphasizedSelectedContentBackgroundColor', 'keyboardFocusIndicatorColor',
+    'findHighlightColor', 'highlightColor', 'shadowColor',
+    'systemFillColor', 'secondarySystemFillColor', 'tertiarySystemFillColor', 'quaternarySystemFillColor', 'quinarySystemFillColor',
+    'systemRedColor', 'systemGreenColor', 'systemBlueColor', 'systemOrangeColor', 'systemYellowColor', 'systemBrownColor',
+    'systemPinkColor', 'systemPurpleColor', 'systemGrayColor', 'systemTealColor', 'systemIndigoColor', 'systemMintColor', 'systemCyanColor',
+]);
+
+it('has the scrubber\'s textured background, a pattern colour with no RGB form', function (): void {
+    $texture = NSColor::scrubberTexturedBackgroundColor();
+
+    expect($texture)->toBeInstanceOf(NSColor::class)
+        ->and($texture->colorUsingColorSpace(NSColorSpace::sRGBColorSpace()))->toBeNull();
 });
 
 it('has the separator and grid colours, the system line colours', function (): void {

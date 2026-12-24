@@ -181,6 +181,11 @@ class NSCell extends NSObject
     /** NSString → string, NSNumber → int/float/bool, NSNull/nil → null, other objects boxed */
     public function objectValue(): mixed {}
 
+    /** Whether the cell's control sends its action as editing ends, by any means, and not on Return alone. */
+    public function sendsActionOnEndEditing(): bool {}
+
+    public function setSendsActionOnEndEditing(bool $sendsActionOnEndEditing): void {}
+
     /** startTrackingAt:inView: — the points are in $controlView's coordinates; false when the cell does not track from there. */
     public function startTrackingAtInView(NSPoint $startPoint, NSView $controlView): bool {}
 

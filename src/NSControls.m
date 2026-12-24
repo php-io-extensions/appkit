@@ -189,6 +189,37 @@ BOOL_SET(NSTextField, NSTextField, setAllowsEditingTextAttributes, setAllowsEdit
 BOOL_GET(NSTextField, NSTextField, isSelectable, isSelectable)
 BOOL_SET(NSTextField, NSTextField, setSelectable, setSelectable)
 
+/* NSSearchField */
+METHOD(NSSearchField, searchTextBounds, PARSE_NONE, appkit_return_rect(return_value, [SELF(NSSearchField) searchTextBounds]);) /* binding:main-thread-nssearchfield-search-text-bounds */
+METHOD(NSSearchField, searchButtonBounds, PARSE_NONE, appkit_return_rect(return_value, [SELF(NSSearchField) searchButtonBounds]);) /* binding:main-thread-nssearchfield-search-button-bounds */
+METHOD(NSSearchField, cancelButtonBounds, PARSE_NONE, appkit_return_rect(return_value, [SELF(NSSearchField) cancelButtonBounds]);) /* binding:main-thread-nssearchfield-cancel-button-bounds */
+METHOD(NSSearchField, recentSearches, PARSE_NONE, /* binding:main-thread-nssearchfield-recent-searches */
+	array_init(return_value);
+	for (NSString *search in [SELF(NSSearchField) recentSearches]) {
+		add_next_index_str(return_value, appkit_zend_string((CFStringRef) search));
+	}
+)
+METHOD(NSSearchField, setRecentSearches, HashTable *ht; ZEND_PARSE_PARAMETERS_START(1, 1) Z_PARAM_ARRAY_HT(ht) ZEND_PARSE_PARAMETERS_END();, /* binding:main-thread-nssearchfield-set-recent-searches */
+	zval *entry;
+	NSMutableArray *searches = [NSMutableArray arrayWithCapacity:zend_hash_num_elements(ht)];
+	ZEND_HASH_FOREACH_VAL(ht, entry) {
+		zend_string *search = zval_get_string(entry);
+		[searches addObject:appkit_nsstring(search)];
+		zend_string_release(search);
+	} ZEND_HASH_FOREACH_END();
+	[SELF(NSSearchField) setRecentSearches:searches];
+)
+STR_GET_OR_NULL(NSSearchField, NSSearchField, recentsAutosaveName, recentsAutosaveName) /* binding:main-thread-nssearchfield-recents-autosave-name */
+STR_SET_OR_NULL(NSSearchField, NSSearchField, setRecentsAutosaveName, setRecentsAutosaveName) /* binding:main-thread-nssearchfield-set-recents-autosave-name */
+OBJ_GET(NSSearchField, NSSearchField, searchMenuTemplate, searchMenuTemplate) /* binding:main-thread-nssearchfield-search-menu-template */
+OBJ_SET_OR_NULL(NSSearchField, NSSearchField, setSearchMenuTemplate, setSearchMenuTemplate, appkit_ce_NSMenu, NSMenu *) /* binding:main-thread-nssearchfield-set-search-menu-template */
+BOOL_GET(NSSearchField, NSSearchField, sendsWholeSearchString, sendsWholeSearchString) /* binding:main-thread-nssearchfield-sends-whole-search-string */
+BOOL_SET(NSSearchField, NSSearchField, setSendsWholeSearchString, setSendsWholeSearchString) /* binding:main-thread-nssearchfield-set-sends-whole-search-string */
+LONG_GET(NSSearchField, NSSearchField, maximumRecents, maximumRecents) /* binding:main-thread-nssearchfield-maximum-recents */
+LONG_SET(NSSearchField, NSSearchField, setMaximumRecents, setMaximumRecents, NSInteger) /* binding:main-thread-nssearchfield-set-maximum-recents */
+BOOL_GET(NSSearchField, NSSearchField, sendsSearchStringImmediately, sendsSearchStringImmediately) /* binding:main-thread-nssearchfield-sends-search-string-immediately */
+BOOL_SET(NSSearchField, NSSearchField, setSendsSearchStringImmediately, setSendsSearchStringImmediately) /* binding:main-thread-nssearchfield-set-sends-search-string-immediately */
+
 /* NSButton */
 TITLE_TARGET_ACTION(NSButton, NSButton, buttonWithTitleTargetAction, buttonWithTitle)
 TITLE_TARGET_ACTION(NSButton, NSButton, checkboxWithTitleTargetAction, checkboxWithTitle)
@@ -916,6 +947,7 @@ ENUM_SET(NSBox, NSBox, setBoxType, setBoxType, appkit_ce_NSBoxType, NSBoxType)
 
 /* NSScrollView */
 OBJ_GET(NSScrollView, NSScrollView, contentView, contentView)
+OBJ_SET(NSScrollView, NSScrollView, setContentView, setContentView, appkit_ce_NSClipView, NSClipView *) /* binding:main-thread-nsscrollview-set-content-view */
 OBJ_GET(NSScrollView, NSScrollView, documentView, documentView)
 OBJ_SET_OR_NULL(NSScrollView, NSScrollView, setDocumentView, setDocumentView, appkit_ce_NSView, NSView *)
 BOOL_GET(NSScrollView, NSScrollView, hasVerticalScroller, hasVerticalScroller)
