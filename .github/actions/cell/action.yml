@@ -1,0 +1,74 @@
+# One cell of the CI matrix: one PHP line, NTS or ZTS, on the runner the job chose.
+# The gate job and the matrix both run this, so a cell is described once.
+name: Build and test one cell
+description: Set up one PHP, build ext-appkit against it, load it and run the Pest suite.
+
+inputs:
+  php:
+    description: PHP line, such as 8.4
+    required: true
+  ts:
+    description: nts or zts
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Set up PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ inputs.php }}
+        tools: composer
+        coverage: none
+      env:
+        phpts: ${{ inputs.ts == 'zts' && 'ts' || 'nts' }}
+
+    # A cell that silently got another PHP would pass while testing nothing it claims to.
+    - name: Verify PHP line and thread safety
+      shell: bash
+      env:
+        PHP_SERIES: ${{ inputs.php }}
+        PHP_ZTS: ${{ inputs.ts == 'zts' && '1' || '0' }}
+      run: |
+        php -r 'if (PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION !== getenv("PHP_SERIES")) {
+            fwrite(STDERR, "Expected PHP ".getenv("PHP_SERIES").", got ".PHP_VERSION.PHP_EOL);
+            exit(1);
+          }
+          if ((int) PHP_ZTS !== (int) getenv("PHP_ZTS")) {
+            fwrite(STDERR, "PHP ".PHP_VERSION." is ".(PHP_ZTS ? "ZTS" : "NTS").", the cell asked for the other".PHP_EOL);
+            exit(1);
+          }
+          echo "PHP ", PHP_VERSION, PHP_ZTS ? " ZTS" : " NTS", PHP_EOL;'
+
+    - name: Build
+      shell: bash
+      run: |
+        phpize
+        ./configure --enable-appkit
+        make -j"$(sysctl -n hw.ncpu)"
+
+    - name: Load
+      shell: bash
+      run: |
+        php -n -d extension="$PWD/modules/appkit.so" -r 'exit(extension_loaded("appkit") ? 0 : 1);'
+        php -n -d extension="$PWD/modules/appkit.so" --ri appkit
+
+    - name: Find Composer's download cache
+      id: composer
+      shell: bash
+      run: echo "dir=$(composer config --global cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+    # Package archives do not depend on the PHP line, so every cell shares one entry.
+    # The gate cell saves it; the matrix cells that follow restore it.
+    - name: Share Composer downloads between cells
+      uses: actions/cache@v4
+      with:
+        path: ${{ steps.composer.outputs.dir }}
+        key: composer-${{ hashFiles('composer.json') }}
+        restore-keys: composer-
+
+    - name: Test
+      shell: bash
+      run: |
+        composer install --no-interaction --no-progress
+        php -d extension="$PWD/modules/appkit.so" -d memory_limit=128M vendor/bin/pest --ci
