@@ -41,6 +41,12 @@ class GCController extends NSObject
 
     public static function stopWirelessControllerDiscovery(): void {}
 
+    /** A snapshot controller with an extended gamepad profile and no hardware behind it: its elements take values through their setters. controllers() does not list it. macOS 10.15+. */
+    public static function controllerWithExtendedGamepad(): GCController {}
+
+    /** As controllerWithExtendedGamepad(), with a micro gamepad profile and no extended one. macOS 10.15+. */
+    public static function controllerWithMicroGamepad(): GCController {}
+
     /** macOS 11.3+; before that AppKitException (NSInvalidArgumentException: the property does not exist). */
     public static function shouldMonitorBackgroundEvents(): bool {}
 
@@ -136,6 +142,9 @@ class GCControllerButtonInput extends GCControllerElement
 
     /** 0.0 released to 1.0 fully pressed; analog for triggers. */
     public function value(): float {}
+
+    /** Sets the value and, with it, isPressed. GameController ignores it unless the controller is a snapshot. macOS 10.15+. */
+    public function setValue(float $value): void {}
 }
 
 /**
@@ -145,6 +154,9 @@ class GCControllerAxisInput extends GCControllerElement
 {
     /** -1.0 to 1.0; a stick's y is +1.0 pushed up. */
     public function value(): float {}
+
+    /** GameController ignores it unless the controller is a snapshot. macOS 10.15+. */
+    public function setValue(float $value): void {}
 }
 
 /**
@@ -163,4 +175,7 @@ class GCControllerDirectionPad extends GCControllerElement
     public function left(): GCControllerButtonInput {}
 
     public function right(): GCControllerButtonInput {}
+
+    /** Sets both axes and, with them, the four direction buttons. GameController ignores it unless the controller is a snapshot. macOS 10.15+. */
+    public function setValueForXAxisYAxis(float $xAxis, float $yAxis): void {}
 }

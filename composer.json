@@ -21,6 +21,7 @@
         "php": ">=8.4"
     },
     "require-dev": {
+        "ext-posi": "*",
         "pestphp/pest": "^5.0"
     },
     "config": {

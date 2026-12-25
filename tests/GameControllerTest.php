@@ -3,17 +3,10 @@
 declare(strict_types=1);
 
 /*
- * GameController.framework with whatever pads this Mac has: none, or a DualSense. The pad tests
- * skip without one. GameController gives input only to the active app (macOS 15.4.x ignores
- * shouldMonitorBackgroundEvents), so they read at-rest values without asserting presses.
+ * GameController.framework. The pads are snapshot controllers the framework makes itself
+ * (controllerWithExtendedGamepad, controllerWithMicroGamepad), whose elements take the values
+ * the tests set: no hardware is read.
  */
-
-function anyGamePad(): ?GCController
-{
-    CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.2, false);
-
-    return GCController::controllers()[0] ?? null;
-}
 
 it('keeps the GameController class hierarchy', function (): void {
     expect(get_parent_class(GCController::class))->toBe(NSObject::class)
@@ -71,40 +64,94 @@ it('names the connect notifications and numbers player indexes as GameController
         ->and(array_map(fn (GCControllerPlayerIndex $i): int => $i->value, GCControllerPlayerIndex::cases()))->toBe([-1, 0, 1, 2, 3]);
 });
 
-it('reads a connected pad\'s elements and sets its player index', function (): void {
-    $controller = anyGamePad();
+it('makes a controller with an extended gamepad and no hardware: at rest, and not among the connected ones', function (): void {
+    $controller = GCController::controllerWithExtendedGamepad();
     $pad = $controller->extendedGamepad();
-    $micro = $controller->microGamepad();
+    $connected = array_map(fn (GCController $listed): int => $listed->pointer(), GCController::controllers());
 
-    expect(is_null($pad) && is_null($micro))->toBeFalse()
-        ->and($controller->vendorName())->toBeString();
-    if (! is_null($pad)) {
-        $stick = $pad->leftThumbstick();
-        expect($pad)->toBeInstanceOf(GCExtendedGamepad::class)
-            ->and($pad->buttonY())->toBeInstanceOf(GCControllerButtonInput::class)
-            ->and($pad->buttonY()->isPressed())->toBeBool()
-            ->and($pad->rightTrigger()->value())->toBeFloat()->toBeGreaterThanOrEqual(0.0)->toBeLessThanOrEqual(1.0)
-            ->and($stick)->toBeInstanceOf(GCControllerDirectionPad::class)
-            ->and($stick->xAxis())->toBeInstanceOf(GCControllerAxisInput::class)
-            ->and($stick->yAxis()->value())->toBeFloat()->toBeGreaterThanOrEqual(-1.0)->toBeLessThanOrEqual(1.0)
-            ->and($pad->dpad()->up())->toBeInstanceOf(GCControllerButtonInput::class)
-            ->and($pad->buttonMenu())->toBeInstanceOf(GCControllerButtonInput::class);
-        foreach ([$pad->buttonOptions(), $pad->buttonHome(), $pad->leftThumbstickButton(), $pad->rightThumbstickButton()] as $optional) {
-            expect(is_null($optional) || $optional instanceof GCControllerButtonInput)->toBeTrue();
+    expect($controller)->toBeInstanceOf(GCController::class)
+        ->and($controller->vendorName())->toBeString()
+        ->and($pad)->toBeInstanceOf(GCExtendedGamepad::class)
+        ->and($controller->extendedGamepad())->toBe($pad)
+        ->and([$pad->buttonA()->value(), $pad->buttonA()->isPressed()])->toBe([0.0, false])
+        ->and($pad->rightTrigger()->value())->toBe(0.0)
+        ->and($pad->leftThumbstick()->xAxis()->value())->toBe(0.0)
+        ->and($connected)->not->toContain($controller->pointer());
+});
+
+it('reaches every element of an extended gamepad', function (): void {
+    $controller = GCController::controllerWithExtendedGamepad();
+    $pad = $controller->extendedGamepad();
+
+    foreach ([$pad->buttonA(), $pad->buttonB(), $pad->buttonX(), $pad->buttonY(), $pad->leftShoulder(), $pad->rightShoulder(), $pad->leftTrigger(), $pad->rightTrigger(), $pad->buttonMenu()] as $button) {
+        expect($button)->toBeInstanceOf(GCControllerButtonInput::class);
+    }
+    foreach ([$pad->buttonOptions(), $pad->buttonHome(), $pad->leftThumbstickButton(), $pad->rightThumbstickButton()] as $optional) {
+        expect(is_null($optional) || $optional instanceof GCControllerButtonInput)->toBeTrue();
+    }
+    foreach ([$pad->dpad(), $pad->leftThumbstick(), $pad->rightThumbstick()] as $direction) {
+        expect($direction)->toBeInstanceOf(GCControllerDirectionPad::class)
+            ->and($direction->xAxis())->toBeInstanceOf(GCControllerAxisInput::class)
+            ->and($direction->yAxis())->toBeInstanceOf(GCControllerAxisInput::class);
+        foreach ([$direction->up(), $direction->down(), $direction->left(), $direction->right()] as $button) {
+            expect($button)->toBeInstanceOf(GCControllerButtonInput::class);
         }
     }
-    if (! is_null($micro)) {
-        expect($micro->buttonA())->toBeInstanceOf(GCControllerButtonInput::class)
-            ->and($micro->buttonX())->toBeInstanceOf(GCControllerButtonInput::class)
-            ->and($micro->dpad())->toBeInstanceOf(GCControllerDirectionPad::class);
-    }
+});
 
+it('sets a button, a trigger and a stick axis on a snapshot pad and reads them back', function (): void {
+    $controller = GCController::controllerWithExtendedGamepad();
+    $pad = $controller->extendedGamepad();
+
+    $pad->buttonA()->setValue(1.0);
+    $pad->rightTrigger()->setValue(0.25);
+    $pad->leftThumbstick()->xAxis()->setValue(-0.5);
+
+    expect([$pad->buttonA()->value(), $pad->buttonA()->isPressed()])->toBe([1.0, true])
+        ->and($pad->rightTrigger()->value())->toBe(0.25)
+        ->and($pad->leftThumbstick()->xAxis()->value())->toBe(-0.5)
+        ->and($pad->leftThumbstick()->left()->value())->toBe(0.5)
+        ->and([$pad->buttonB()->value(), $pad->buttonB()->isPressed()])->toBe([0.0, false]);
+
+    $pad->buttonA()->setValue(0.0);
+    expect($pad->buttonA()->isPressed())->toBeFalse();
+});
+
+it('sets a direction pad by its two axes, and its four buttons follow', function (): void {
+    $controller = GCController::controllerWithExtendedGamepad();
+    $dpad = $controller->extendedGamepad()->dpad();
+
+    $dpad->setValueForXAxisYAxis(-1.0, 1.0);
+    expect([$dpad->xAxis()->value(), $dpad->yAxis()->value()])->toBe([-1.0, 1.0])
+        ->and([$dpad->up()->isPressed(), $dpad->left()->isPressed()])->toBe([true, true])
+        ->and([$dpad->down()->isPressed(), $dpad->right()->isPressed()])->toBe([false, false]);
+
+    $dpad->setValueForXAxisYAxis(0.5, -0.25);
+    expect([$dpad->right()->value(), $dpad->down()->value()])->toBe([0.5, 0.25])
+        ->and([$dpad->left()->value(), $dpad->up()->value()])->toBe([0.0, 0.0]);
+});
+
+it('makes a controller with a micro gamepad and no extended one', function (): void {
+    $controller = GCController::controllerWithMicroGamepad();
+    $micro = $controller->microGamepad();
+
+    expect($controller->extendedGamepad())->toBeNull()
+        ->and($micro)->toBeInstanceOf(GCMicroGamepad::class)
+        ->and($micro->buttonX())->toBeInstanceOf(GCControllerButtonInput::class)
+        ->and($micro->buttonMenu())->toBeInstanceOf(GCControllerButtonInput::class)
+        ->and($micro->dpad())->toBeInstanceOf(GCControllerDirectionPad::class);
+
+    $micro->buttonA()->setValue(1.0);
+    expect($micro->buttonA()->isPressed())->toBeTrue();
+});
+
+it('sets a controller\'s player index and reads it back', function (): void {
+    $controller = GCController::controllerWithExtendedGamepad();
     $before = $controller->playerIndex();
-    $controller->setPlayerIndex(GCControllerPlayerIndex::INDEX_2);
-    $set = $controller->playerIndex();
-    $controller->setPlayerIndex($before);
 
-    expect($set)->toBe(GCControllerPlayerIndex::INDEX_2)
-        ->and($controller->playerIndex())->toBe($before)
-        ->and($controller->hash())->toBe(GCController::controllers()[0]->hash());
-})->skip(fn (): bool => is_null(anyGamePad()), 'needs a game pad connected to this Mac');
+    $controller->setPlayerIndex(GCControllerPlayerIndex::INDEX_2);
+    expect($controller->playerIndex())->toBe(GCControllerPlayerIndex::INDEX_2);
+
+    $controller->setPlayerIndex($before);
+    expect($controller->playerIndex())->toBe($before);
+});

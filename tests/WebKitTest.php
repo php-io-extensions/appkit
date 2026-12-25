@@ -151,8 +151,9 @@ it('loads a file with read access to its folder', function (): void {
     $view->setNavigationDelegate($delegate);
 
     $navigation = $view->loadFileURLAllowingReadAccessToURL(NSURL::fileURLWithPath("{$folder}/page.html"), NSURL::fileURLWithPath($folder));
-    pumpUntil($this->app, function () use (&$finished): bool {
-        return $finished;
+    // The title the script sets reaches the view in a message of its own, which can follow the one that ends the navigation.
+    pumpUntil($this->app, function () use (&$finished, $view): bool {
+        return $finished && $view->title() === 'Read File page';
     }, 10.0);
 
     expect($navigation)->toBeInstanceOf(WKNavigation::class)

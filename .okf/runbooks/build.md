@@ -5,7 +5,7 @@ description: install-macos.sh into php84 + zhp, Pest, the probe build, smoke, cl
 resource: install-macos.sh
 tags: [build, macos, pest]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-10-16T23:00:00Z }
+generated: { by: claude-opus/5.5, at: 2026-12-25T15:47:00Z }
 sources:
   - id: installer
     resource: install-macos.sh
@@ -33,6 +33,8 @@ php84 examples/smoke.php          # SMOKE_OK
 php84 examples/smoke.php --hold=10 # icon stays up 10 s to look at
 rm -rf vendor composer.lock
 ```
+
+The suite needs no extension but appkit. Three tests in `tests/PartialRedrawTest.php` take a buffer from ext-posi (`posi_mem_alloc`) and skip without it; nothing else in `tests` calls another extension.
 
 Probe build (`tests/Probes`; skipped by any other build). Build in a scratch copy, never install it:
 

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 2b89475dd4c4770994b81e4e36d7c208c28b663c */
+ * Stub hash: b98e32d8f75f2e0784a15b1d54e583d0c5760912 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GCController_controllers, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
@@ -10,6 +10,11 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GCController_stopWirelessControllerDiscovery, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GCController_controllerWithExtendedGamepad, 0, 0, GCController, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_GCController_controllerWithMicroGamepad arginfo_class_GCController_controllerWithExtendedGamepad
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GCController_shouldMonitorBackgroundEvents, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -82,7 +87,13 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GCControllerButtonInput_value, 0, 0, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GCControllerButtonInput_setValue, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, value, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_GCControllerAxisInput_value arginfo_class_GCControllerButtonInput_value
+
+#define arginfo_class_GCControllerAxisInput_setValue arginfo_class_GCControllerButtonInput_setValue
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GCControllerDirectionPad_xAxis, 0, 0, GCControllerAxisInput, 0)
 ZEND_END_ARG_INFO()
@@ -97,9 +108,16 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_GCControllerDirectionPad_right arginfo_class_GCExtendedGamepad_buttonA
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GCControllerDirectionPad_setValueForXAxisYAxis, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, xAxis, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, yAxis, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(GCController, controllers);
 ZEND_METHOD(GCController, startWirelessControllerDiscoveryWithCompletionHandler);
 ZEND_METHOD(GCController, stopWirelessControllerDiscovery);
+ZEND_METHOD(GCController, controllerWithExtendedGamepad);
+ZEND_METHOD(GCController, controllerWithMicroGamepad);
 ZEND_METHOD(GCController, shouldMonitorBackgroundEvents);
 ZEND_METHOD(GCController, setShouldMonitorBackgroundEvents);
 ZEND_METHOD(GCController, vendorName);
@@ -129,18 +147,23 @@ ZEND_METHOD(GCMicroGamepad, buttonX);
 ZEND_METHOD(GCMicroGamepad, buttonMenu);
 ZEND_METHOD(GCControllerButtonInput, isPressed);
 ZEND_METHOD(GCControllerButtonInput, value);
+ZEND_METHOD(GCControllerButtonInput, setValue);
 ZEND_METHOD(GCControllerAxisInput, value);
+ZEND_METHOD(GCControllerAxisInput, setValue);
 ZEND_METHOD(GCControllerDirectionPad, xAxis);
 ZEND_METHOD(GCControllerDirectionPad, yAxis);
 ZEND_METHOD(GCControllerDirectionPad, up);
 ZEND_METHOD(GCControllerDirectionPad, down);
 ZEND_METHOD(GCControllerDirectionPad, left);
 ZEND_METHOD(GCControllerDirectionPad, right);
+ZEND_METHOD(GCControllerDirectionPad, setValueForXAxisYAxis);
 
 static const zend_function_entry class_GCController_methods[] = {
 	ZEND_ME(GCController, controllers, arginfo_class_GCController_controllers, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GCController, startWirelessControllerDiscoveryWithCompletionHandler, arginfo_class_GCController_startWirelessControllerDiscoveryWithCompletionHandler, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GCController, stopWirelessControllerDiscovery, arginfo_class_GCController_stopWirelessControllerDiscovery, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(GCController, controllerWithExtendedGamepad, arginfo_class_GCController_controllerWithExtendedGamepad, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(GCController, controllerWithMicroGamepad, arginfo_class_GCController_controllerWithMicroGamepad, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GCController, shouldMonitorBackgroundEvents, arginfo_class_GCController_shouldMonitorBackgroundEvents, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GCController, setShouldMonitorBackgroundEvents, arginfo_class_GCController_setShouldMonitorBackgroundEvents, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GCController, vendorName, arginfo_class_GCController_vendorName, ZEND_ACC_PUBLIC)
@@ -182,11 +205,13 @@ static const zend_function_entry class_GCMicroGamepad_methods[] = {
 static const zend_function_entry class_GCControllerButtonInput_methods[] = {
 	ZEND_ME(GCControllerButtonInput, isPressed, arginfo_class_GCControllerButtonInput_isPressed, ZEND_ACC_PUBLIC)
 	ZEND_ME(GCControllerButtonInput, value, arginfo_class_GCControllerButtonInput_value, ZEND_ACC_PUBLIC)
+	ZEND_ME(GCControllerButtonInput, setValue, arginfo_class_GCControllerButtonInput_setValue, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
 static const zend_function_entry class_GCControllerAxisInput_methods[] = {
 	ZEND_ME(GCControllerAxisInput, value, arginfo_class_GCControllerAxisInput_value, ZEND_ACC_PUBLIC)
+	ZEND_ME(GCControllerAxisInput, setValue, arginfo_class_GCControllerAxisInput_setValue, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -197,6 +222,7 @@ static const zend_function_entry class_GCControllerDirectionPad_methods[] = {
 	ZEND_ME(GCControllerDirectionPad, down, arginfo_class_GCControllerDirectionPad_down, ZEND_ACC_PUBLIC)
 	ZEND_ME(GCControllerDirectionPad, left, arginfo_class_GCControllerDirectionPad_left, ZEND_ACC_PUBLIC)
 	ZEND_ME(GCControllerDirectionPad, right, arginfo_class_GCControllerDirectionPad_right, ZEND_ACC_PUBLIC)
+	ZEND_ME(GCControllerDirectionPad, setValueForXAxisYAxis, arginfo_class_GCControllerDirectionPad_setValueForXAxisYAxis, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

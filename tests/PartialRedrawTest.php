@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 beforeEach(function (): void {
-    extension_loaded('posi') || $this->markTestSkipped('needs ext-posi for a buffer that stays put');
     $this->app = NSApplication::sharedApplication();
     $this->app->finishLaunching();
 });
@@ -31,7 +30,7 @@ it('reads an image straight from memory it does not copy', function (): void {
         ->and([$image->getWidth(), $image->getHeight()])->toBe([16, 8]);
 
     posi_mem_free($memory);
-});
+})->skip(! extension_loaded('posi'), 'needs ext-posi for a buffer that stays put');
 
 it('describes a sub-rect of a frame by its stride, the last row without the padding', function (): void {
     // A 4x2 rect at (2, 1) inside a 16-wide frame: 64-byte rows, the rect ends 16 bytes into its last row.
@@ -44,7 +43,7 @@ it('describes a sub-rect of a frame by its stride, the last row without the padd
         ->and(imageAt($address + $offset, 64 + 15, 4, 2, 64))->toBeNull();
 
     posi_mem_free($memory);
-});
+})->skip(! extension_loaded('posi'), 'needs ext-posi for a buffer that stays put');
 
 it('passes a provider\'s address and size to Core Graphics, which makes none for a size below 1', function (): void {
     expect(CGDataProvider::createDirect(0, 16))->toBeInstanceOf(CGDataProvider::class)
@@ -116,7 +115,7 @@ it('draws a dirty rect from memory through the context, nearest-neighbour', func
 
     $window->close();
     posi_mem_free($memory);
-});
+})->skip(! extension_loaded('posi'), 'needs ext-posi for a buffer that stays put');
 
 it('measures a view and converts it to backing pixels', function (): void {
     $window = newWindow(120, 80);

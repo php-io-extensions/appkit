@@ -64,6 +64,10 @@ ZEND_METHOD(GCController, startWirelessControllerDiscoveryWithCompletionHandler)
 }
 
 ANY_METHOD(GCController, stopWirelessControllerDiscovery, PARSE_NONE, [GCController stopWirelessControllerDiscovery];)
+ANY_METHOD(GCController, controllerWithExtendedGamepad, PARSE_NONE,
+	appkit_box_objc(return_value, [GCController controllerWithExtendedGamepad]);)
+ANY_METHOD(GCController, controllerWithMicroGamepad, PARSE_NONE,
+	appkit_box_objc(return_value, [GCController controllerWithMicroGamepad]);)
 ANY_METHOD(GCController, shouldMonitorBackgroundEvents, PARSE_NONE,
 	RETURN_BOOL(GCController.shouldMonitorBackgroundEvents);)
 ANY_METHOD(GCController, setShouldMonitorBackgroundEvents, PARSE_BOOL,
@@ -100,7 +104,9 @@ ANY_OBJ_GET(GCMicroGamepad, GCMicroGamepad, buttonMenu, buttonMenu)
 
 ANY_BOOL_GET(GCControllerButtonInput, GCControllerButtonInput, isPressed, isPressed)
 ANY_DOUBLE_GET(GCControllerButtonInput, GCControllerButtonInput, value, value)
+ANY_METHOD(GCControllerButtonInput, setValue, PARSE_DOUBLE, [SELF(GCControllerButtonInput) setValue:(float) v];)
 ANY_DOUBLE_GET(GCControllerAxisInput, GCControllerAxisInput, value, value)
+ANY_METHOD(GCControllerAxisInput, setValue, PARSE_DOUBLE, [SELF(GCControllerAxisInput) setValue:(float) v];)
 
 ANY_OBJ_GET(GCControllerDirectionPad, GCControllerDirectionPad, xAxis, xAxis)
 ANY_OBJ_GET(GCControllerDirectionPad, GCControllerDirectionPad, yAxis, yAxis)
@@ -108,3 +114,17 @@ ANY_OBJ_GET(GCControllerDirectionPad, GCControllerDirectionPad, up, up)
 ANY_OBJ_GET(GCControllerDirectionPad, GCControllerDirectionPad, down, down)
 ANY_OBJ_GET(GCControllerDirectionPad, GCControllerDirectionPad, left, left)
 ANY_OBJ_GET(GCControllerDirectionPad, GCControllerDirectionPad, right, right)
+
+ZEND_METHOD(GCControllerDirectionPad, setValueForXAxisYAxis)
+{
+	double x, y;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_DOUBLE(x)
+		Z_PARAM_DOUBLE(y)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+		[SELF(GCControllerDirectionPad) setValueForXAxis:(float) x yAxis:(float) y];
+	APPKIT_END
+}

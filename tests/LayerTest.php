@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * A view's layer: the one AppKit backs it with, or one set from outside (a
- * CAMetalLayer made by ext-metal, reached by its address).
+ * A view's layer: the one AppKit backs it with, or one set from outside,
+ * reached by its address.
  */
 
 it('makes a layer of its own and reads its scale', function (): void {
@@ -82,51 +82,47 @@ it('shows contents on the layer it went back to', function (): void {
     expect($view->layer()->contents())->toBe($image);
 });
 
-it('hosts sublayers, a Metal layer among them, in the order they were added', function (): void {
+it('hosts sublayers in the order they were added, one of them handed over by its address', function (): void {
     $host = CALayer::layer();
     $first = CALayer::layer();
-    $metal = CAMetalLayer::layer();
+    $second = CALayer::layer();
 
     expect($host->sublayers())->toBe([]);
 
     $host->addSublayer($first);
-    $host->addSublayer(CALayer::fromPointer($metal->pointer()));
+    $host->addSublayer(CALayer::fromPointer($second->pointer()));
 
-    $sublayers = $host->sublayers();
-    expect($sublayers)->toHaveCount(2)
-        ->and($sublayers[0])->toBe($first)
-        ->and($sublayers[1]->pointer())->toBe($metal->pointer())
-        ->and($sublayers[1]->className())->toBe('CAMetalLayer');
-})->skip(! class_exists(CAMetalLayer::class), 'needs ext-metal for a CAMetalLayer');
+    expect($host->sublayers())->toBe([$first, $second]);
+});
 
-it('joins a Metal layer to a view\'s backing layer at its bounds, resizes it with its host, and takes it away again, in a transaction', function (): void {
+it('joins a layer to a view\'s backing layer at its bounds, resizes it with its host, and takes it away again, in a transaction', function (): void {
     $view = NSView::initWithFrame(new NSRect(0.0, 0.0, 120.0, 80.0));
     $view->setWantsLayer(true);
     $host = $view->layer();
-    $metal = CALayer::fromPointer(CAMetalLayer::layer()->pointer());
+    $layer = CALayer::layer();
 
     CATransaction::begin();
-    $metal->setFrame($host->bounds());
-    $metal->setAutoresizingMask(CAAutoresizingMask::WIDTH_SIZABLE->value | CAAutoresizingMask::HEIGHT_SIZABLE->value);
-    $host->addSublayer($metal);
+    $layer->setFrame($host->bounds());
+    $layer->setAutoresizingMask(CAAutoresizingMask::WIDTH_SIZABLE->value | CAAutoresizingMask::HEIGHT_SIZABLE->value);
+    $host->addSublayer($layer);
     CATransaction::commit();
 
-    expect($metal->frame())->toEqual(new NSRect(0.0, 0.0, 120.0, 80.0))
-        ->and($metal->autoresizingMask())->toBe(18)
-        ->and($host->sublayers())->toContain($metal);
+    expect($layer->frame())->toEqual(new NSRect(0.0, 0.0, 120.0, 80.0))
+        ->and($layer->autoresizingMask())->toBe(18)
+        ->and($host->sublayers())->toContain($layer);
 
     CATransaction::begin();
     $host->setFrame(new NSRect(0.0, 0.0, 200.0, 100.0));
     CATransaction::commit();
 
-    expect($metal->frame())->toEqual(new NSRect(0.0, 0.0, 200.0, 100.0));
+    expect($layer->frame())->toEqual(new NSRect(0.0, 0.0, 200.0, 100.0));
 
     CATransaction::begin();
-    $metal->removeFromSuperlayer();
+    $layer->removeFromSuperlayer();
     CATransaction::commit();
 
-    expect($host->sublayers())->not->toContain($metal);
-})->skip(! class_exists(CAMetalLayer::class), 'needs ext-metal for a CAMetalLayer');
+    expect($host->sublayers())->not->toContain($layer);
+});
 
 it('reads and writes its background colour as a CGColor', function (): void {
     $layer = CALayer::layer();
