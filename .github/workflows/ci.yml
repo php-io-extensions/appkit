@@ -68,8 +68,24 @@ jobs:
     needs: verify
     # Branches, pull requests and manual runs skip verification and still run every cell.
     if: ${{ !cancelled() && needs.verify.outputs.reuse != 'true' }}
-    # Always GitHub's own runner, whose user owns the screen: the two tests a runner logged in
-    # beside someone else must skip still run here on every push.
+    # RUNNER_MACOS_15 is an optional repository or organization variable naming another runner
+    # label. Pull requests always stay on GitHub's own runners.
+    runs-on: ${{ github.event_name != 'pull_request' && vars.RUNNER_MACOS_15 || 'macos-15' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cell
+        with:
+          php: '8.4'
+          ts: nts
+
+  # A runner logged in beside someone else skips the tests that need the screen. When the gate
+  # ran on such a runner, GitHub's own, whose user owns the screen, runs the same cell with them.
+  # Nothing waits for this job: it reports beside the matrix.
+  screen:
+    name: PHP 8.4 nts on macos-15, with the screen
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.outputs.reuse != 'true' && github.event_name != 'pull_request' && vars.RUNNER_MACOS_15 != '' }}
     runs-on: macos-15
     timeout-minutes: 10
     steps:
