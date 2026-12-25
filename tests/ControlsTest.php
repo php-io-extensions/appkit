@@ -117,6 +117,11 @@ it('tracks a slider\'s cell one step at a time, without sending the action', fun
     $slider = NSSlider::sliderWithValueMinValueMaxValueTargetAction(100.0, 100.0, 300.0, $target, ObjCTarget::ACTION);
     $slider->setContinuous(true);
     $slider->setFrame(new NSRect(0, 0, 200, 24));
+    // A slider's track has no width until the slider is laid out in a window: on macOS 26 a
+    // slider that never was reads its maximum wherever it is tracked.
+    $window = newWindow(320, 200);
+    $window->contentView()->addSubview($slider);
+    $window->contentView()->layoutSubtreeIfNeeded();
     $cell = $slider->cell();
 
     $started = $cell->startTrackingAtInView(new NSPoint(12.0, 12.0), $slider);
@@ -131,6 +136,7 @@ it('tracks a slider\'s cell one step at a time, without sending the action', fun
         ->and($midway)->toBeGreaterThan(150.0)->toBeLessThan(250.0)
         ->and($slider->doubleValue())->toBe(300.0)
         ->and($fired)->toBe(0);
+    $window->close();
 });
 
 it('slides a value between its bounds', function (): void {
