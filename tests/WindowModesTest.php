@@ -185,7 +185,7 @@ it('reports itself visible to the occlusion state once on screen, and orders fro
         ->and(pumpUntil($this->app, fn (): bool => ($window->occlusionState() & NSWindowOcclusionState::VISIBLE->value) !== 0, 2.0))->toBeTrue();
 
     $window->close();
-});
+})->skip(fn (): bool => sessionOffConsole(), 'needs the session at the console for a window to reach the screen');
 
 it('sets and reads the window\'s alpha', function (): void {
     $window = newWindow();

@@ -14,7 +14,29 @@ inputs:
 runs:
   using: composite
   steps:
+    # A runner we host keeps every PHP line installed under Homebrew, so there is nothing to fetch.
+    - name: Use the PHP already installed on a self-hosted runner
+      id: installed
+      shell: bash
+      env:
+        PHP_KEG: php@${{ inputs.php }}${{ inputs.ts == 'zts' && '-zts' || '' }}
+      run: |
+        bin="/opt/homebrew/opt/$PHP_KEG/bin"
+        if [[ "$RUNNER_ENVIRONMENT" != self-hosted || ! -x "$bin/php" ]]; then
+          exit 0
+        fi
+        echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+        echo "$bin" >> "$GITHUB_PATH"
+        # That PHP's conf.d may load an installed appkit; the cell tests only the one it builds.
+        echo "PHP_INI_SCAN_DIR=" >> "$GITHUB_ENV"
+        # The runner's user is logged in beside whoever is at the Mac: two tests need the screen.
+        if [[ "$(stat -f %u /dev/console)" != "$(id -u)" ]]; then
+          echo "APPKIT_OFF_CONSOLE=1" >> "$GITHUB_ENV"
+        fi
+        echo "found=true" >> "$GITHUB_OUTPUT"
+
     - name: Set up PHP
+      if: steps.installed.outputs.found != 'true'
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ inputs.php }}
@@ -22,6 +44,10 @@ runs:
         coverage: none
       env:
         phpts: ${{ inputs.ts == 'zts' && 'ts' || 'nts' }}
+        # setup-php downloads its prebuilt PHP on GitHub's runners and falls back to Homebrew on
+        # any other vendor's. This keeps the prebuilt download on those too, so no cell waits on
+        # a Homebrew update or install.
+        use_builds_cache: true
 
     # A cell that silently got another PHP would pass while testing nothing it claims to.
     - name: Verify PHP line and thread safety
@@ -53,14 +79,52 @@ runs:
         php -n -d extension="$PWD/modules/appkit.so" -r 'exit(extension_loaded("appkit") ? 0 : 1);'
         php -n -d extension="$PWD/modules/appkit.so" --ri appkit
 
+    # Some of the suite drives appkit together with another extension: buffers from ext-posi, a
+    # CAMetalLayer from ext-metal, CGL contexts from ext-opengl. The cell builds all three, so
+    # those tests run in CI as they do on a developer's Mac.
+    - name: Build ext-posi, ext-metal and ext-opengl
+      shell: bash
+      env:
+        ONLY_THIS_DIR: ${{ steps.installed.outputs.found }}
+      run: |
+        conf="$RUNNER_TEMP/cell-conf.d"
+        src="$RUNNER_TEMP/cell-ext"
+        rm -rf "$conf" "$src"
+        mkdir -p "$conf" "$src"
+        echo "extension=$PWD/modules/appkit.so" > "$conf/30-appkit.ini"
+        for pair in posi:posi metal:metal opengl:open-gl; do
+          ext="${pair%%:*}"
+          git clone --depth 1 --branch 0.12.x "https://github.com/php-io-extensions/${pair##*:}.git" "$src/$ext"
+          (cd "$src/$ext" && phpize && ./configure "--enable-$ext" && make -j"$(sysctl -n hw.ncpu)")
+          echo "extension=$src/$ext/modules/$ext.so" > "$conf/30-$ext.ini"
+        done
+        # A self-hosted runner's PHP reads only this folder, never an installed appkit. Elsewhere
+        # the leading colon keeps PHP's own folder and adds this one.
+        if [[ "$ONLY_THIS_DIR" == true ]]; then
+          echo "PHP_INI_SCAN_DIR=$conf" >> "$GITHUB_ENV"
+        else
+          echo "PHP_INI_SCAN_DIR=:$conf" >> "$GITHUB_ENV"
+        fi
+
+    # A missing extension makes its tests skip, which would pass a cell that tested less than it claims.
+    - name: Refuse a cell missing an extension the suite needs
+      shell: bash
+      run: |
+        php -r '$needed = ["appkit", "posi", "metal", "opengl"];
+          $missing = array_values(array_diff($needed, get_loaded_extensions()));
+          if ($missing !== []) { fwrite(STDERR, "not loaded: ".implode(", ", $missing).PHP_EOL); exit(1); }
+          echo "loaded: ", implode(", ", $needed), PHP_EOL;'
+
     - name: Find Composer's download cache
       id: composer
       shell: bash
       run: echo "dir=$(composer config --global cache-files-dir)" >> "$GITHUB_OUTPUT"
 
     # Package archives do not depend on the PHP line, so every cell shares one entry.
-    # The gate cell saves it; the matrix cells that follow restore it.
+    # The gate cell saves it; the matrix cells that follow restore it. A self-hosted runner keeps
+    # its own copy on disk between jobs.
     - name: Share Composer downloads between cells
+      if: steps.installed.outputs.found != 'true'
       uses: actions/cache@v4
       with:
         path: ${{ steps.composer.outputs.dir }}
@@ -71,4 +135,4 @@ runs:
       shell: bash
       run: |
         composer install --no-interaction --no-progress
-        php -d extension="$PWD/modules/appkit.so" -d memory_limit=128M vendor/bin/pest --ci
+        php -d memory_limit=128M vendor/bin/pest --ci

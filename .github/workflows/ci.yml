@@ -68,9 +68,9 @@ jobs:
     needs: verify
     # Branches, pull requests and manual runs skip verification and still run every cell.
     if: ${{ !cancelled() && needs.verify.outputs.reuse != 'true' }}
-    # RUNNER_MACOS_15 is an optional repository or organization variable naming another runner
-    # label. Pull requests always stay on GitHub's own runners.
-    runs-on: ${{ github.event_name != 'pull_request' && vars.RUNNER_MACOS_15 || 'macos-15' }}
+    # Always GitHub's own runner, whose user owns the screen: the two tests a runner logged in
+    # beside someone else must skip still run here on every push.
+    runs-on: macos-15
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
@@ -84,7 +84,8 @@ jobs:
     needs: [verify, gate]
     if: ${{ !cancelled() && needs.verify.outputs.reuse != 'true' && needs.gate.result == 'success' }}
     # AppKit is macOS only; the runner's logged-in session lets the suite open windows.
-    # RUNNER_MACOS_15 and RUNNER_MACOS_26 are optional variables, as on the gate.
+    # RUNNER_MACOS_15 and RUNNER_MACOS_26 are optional repository or organization variables, each
+    # naming another runner label for that macOS. Pull requests always stay on GitHub's runners.
     runs-on: ${{ github.event_name != 'pull_request' && vars[matrix.runner] || matrix.os }}
     # A cell finishes in under two minutes; a hung window must not hold a runner for hours.
     timeout-minutes: 10
