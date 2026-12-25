@@ -96,10 +96,15 @@ it('fires its target on a left click on its view, with the click\'s location whi
         return $senders !== [];
     }, 2.0);
 
-    // Once the action has run, the recognizer is reset to POSSIBLE.
+    // Once the action has run, the recognizer is reset to POSSIBLE. AppKit converts the click's
+    // location through the window's place on the screen, so it comes back to within a rounding
+    // step of where it was posted (119.99999999999997 for 120.0 on macOS 26), not always to the bit.
     expect($fired)->toBeTrue()
         ->and($senders)->toBe([$click])
-        ->and($seen)->toBe([[120.0, 80.0, NSGestureRecognizerState::ENDED]])
+        ->and($seen)->toHaveCount(1)
+        ->and($seen[0][0])->toEqualWithDelta(120.0, 0.001)
+        ->and($seen[0][1])->toEqualWithDelta(80.0, 0.001)
+        ->and($seen[0][2])->toBe(NSGestureRecognizerState::ENDED)
         ->and($click->state())->toBe(NSGestureRecognizerState::POSSIBLE);
 });
 
