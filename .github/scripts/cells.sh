@@ -111,7 +111,10 @@ for cell in $CELLS; do
 
     started=$SECONDS
     result=passed
-    (cd "$ROOT" && "${run[@]}" vendor/bin/pest --ci) || result=failed
+    # The suite takes under a minute. One that has not ended in five is hung: it is stopped here,
+    # with its output so far, and does not hold the runner until the job's own limit. macOS has
+    # no timeout command; perl's alarm ends the PHP it becomes.
+    (cd "$ROOT" && perl -e 'alarm shift; exec @ARGV or die "cannot run $ARGV[0]: $!"' 300 "${run[@]}" vendor/bin/pest --ci) || result=failed
     printf '| %s %s | %s | %s s | %s |\n' "$series" "$ts" "$build_note" "$((SECONDS - started))" "$result" >> "$SUMMARY"
     echo "::endgroup::"
     [[ "$result" == passed ]] || { echo "The suite failed on PHP $series $ts" >&2; exit 1; }

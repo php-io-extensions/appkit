@@ -109,12 +109,5 @@ jobs:
           path: ${{ runner.temp }}/cells/modules
           key: modules-${{ matrix.job.macos }}-${{ hashFiles('config.m4', 'php_appkit.h', 'php_appkit_api.h', 'src/**', 'stubs/**', '.github/scripts/cells.sh', '.github/workflows/ci.yml') }}
 
-      # Two tests need the screen. A runner's user logged in beside whoever is at the Mac has none.
-      - name: Tell the suite when this session is not at the console
-        run: |
-          if [[ "$(stat -f %u /dev/console)" != "$(id -u)" ]]; then
-            echo "APPKIT_OFF_CONSOLE=1" >> "$GITHUB_ENV"
-          fi
-
       - name: Build, load and test each PHP
         run: bash .github/scripts/cells.sh "${{ matrix.job.cells }}"

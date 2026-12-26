@@ -200,13 +200,3 @@ function streamDescriptor($stream): int
 
     throw new RuntimeException('No /dev/fd entry matches the stream');
 }
-
-/**
- * Whether this session is logged in but not the one at the Mac's console, as a CI runner's user is
- * while someone else works at the machine. Such a session opens windows that never reach the
- * screen and may not capture the display. The CI workflow sets APPKIT_OFF_CONSOLE=1 for it.
- */
-function sessionOffConsole(): bool
-{
-    return getenv('APPKIT_OFF_CONSOLE') === '1';
-}

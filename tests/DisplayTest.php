@@ -59,7 +59,7 @@ it('captures the display and releases it', function (): void {
 
     expect([$captured, $released])->toBe([kCGErrorSuccess, kCGErrorSuccess])
         ->and(CGDisplay::shieldingWindowLevel())->toBeGreaterThan(NSScreenSaverWindowLevel);
-})->skip(fn (): bool => sessionOffConsole(), 'needs the session at the console to capture the display');
+});
 
 it('answers Core Graphics\' CGError, and refuses an id that is no display id', function (): void {
     $mode = CGDisplay::copyDisplayMode(CGDisplay::mainDisplayID());
