@@ -9,13 +9,13 @@
   },
   "glue": {
     "AppKitException": {"methods": []},
-    "ObjCDelegate": {"methods": ["__construct", "on", "off", "protocolName"], "forwards": "forwardInvocation: for the named protocol's selectors"},
+    "ObjCDelegate": {"methods": ["__construct", "on", "off", "protocolName"], "forwards": "forwardInvocation: for the named protocols' selectors"},
     "ObjCTarget": {"methods": ["__construct"], "forwards": "action:"},
     "ObjCObserver": {"methods": ["__construct", "observe", "stop"], "forwards": "observeValueForKeyPath:ofObject:change:context:"},
     "ObjCDrawView": {"methods": ["initWithFrameDraw"], "forwards": "drawRect:"},
     "ObjCOpenGLView": {"methods": ["initWithFramePixelFormatDraw"], "forwards": "drawRect:"},
     "ObjCStageWindow": {"methods": ["on", "off"], "forwards": "canBecomeKeyWindow, canBecomeMainWindow"},
-    "ObjCFocusView": {"methods": ["on", "off"], "forwards": "acceptsFirstResponder; keyDown:, keyUp:, flagsChanged:, insertText:replacementRange:, doCommandBySelector: (false calls super); conforms to NSTextInputClient, the other required methods answered in the glue; cut:, copy:, paste:, selectAll:, undo:, redo: with the sender (false passes to the next responder), answered by respondsToSelector: only while handled"},
+    "ObjCFocusView": {"methods": ["on", "off"], "forwards": "acceptsFirstResponder; keyDown:, keyUp:, flagsChanged:, insertText:replacementRange:, doCommandBySelector: (false calls super); mouseDown:, mouseDragged:, mouseUp:, rightMouseDown:, rightMouseDragged:, rightMouseUp:, otherMouseDown:, otherMouseDragged:, otherMouseUp:, mouseMoved:, mouseEntered:, mouseExited:, scrollWheel: with the NSEvent (false calls super); resetCursorRects (false calls super); conforms to NSTextInputClient, the other required methods answered in the glue; cut:, copy:, paste:, selectAll:, undo:, redo: with the sender (false passes to the next responder), answered by respondsToSelector: only while handled"},
     "ObjCKeyWindow": {"methods": ["on", "off"], "forwards": "keyDown: (false calls super)"},
     "ObjCClipView": {"methods": ["on", "off"], "forwards": "isFlipped (no handler calls super)"},
     "NSEvent": {"methods": ["addLocalMonitorForEventsMatchingMaskHandler"], "forwards": "handler block ^NSEvent *(NSEvent *)"},
@@ -195,7 +195,21 @@
     "glue-construct-once": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/GlueConstructTest.php"},
     "monitor-remove-once": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MonitorRemoveTest.php"},
     "pixel-format-value": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/PixelFormatTest.php"},
-    "calayer-contents-value": {"kind": "marshal"}, "ctframe-line-origins-negative-length": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/LineOriginsTest.php"}
+    "calayer-contents-value": {"kind": "marshal"},
+    "ctframe-line-origins-negative-length": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/LineOriginsTest.php"},
+    "main-thread-nsview-add-cursor-rect-cursor": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsview-add-tool-tip-rect-owner-user-data": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsview-remove-tool-tip": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsview-register-for-dragged-types": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsview-unregister-dragged-types": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsview-registered-dragged-types": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nswindow-invalidate-cursor-rects-for-view": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nswindow-register-for-dragged-types": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nswindow-unregister-dragged-types": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsresponder-mouse-moved": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsresponder-mouse-entered": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsresponder-mouse-exited": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsresponder-scroll-wheel": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"}
   },
   "typemap": {"UInt8": ["string", "int"], "kern_return_t": ["int"], "CFURLRef": ["NSURL"], "CFAttributedStringRef": ["NSAttributedString"], "CGPoint": ["array"]}
 }

@@ -179,6 +179,11 @@ ZEND_METHOD(NSResponder, interpretKeyEvents)
 	APPKIT_END
 }
 
+OBJ_SET(NSResponder, NSResponder, mouseMoved, mouseMoved, appkit_ce_NSEvent, NSEvent *) /* binding:main-thread-nsresponder-mouse-moved */
+OBJ_SET(NSResponder, NSResponder, mouseEntered, mouseEntered, appkit_ce_NSEvent, NSEvent *) /* binding:main-thread-nsresponder-mouse-entered */
+OBJ_SET(NSResponder, NSResponder, mouseExited, mouseExited, appkit_ce_NSEvent, NSEvent *) /* binding:main-thread-nsresponder-mouse-exited */
+OBJ_SET(NSResponder, NSResponder, scrollWheel, scrollWheel, appkit_ce_NSEvent, NSEvent *) /* binding:main-thread-nsresponder-scroll-wheel */
+
 ZEND_METHOD(NSObject, __construct)
 {
 	ZEND_PARSE_PARAMETERS_NONE();

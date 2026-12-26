@@ -15,4 +15,12 @@ class NSResponder extends NSObject
 
     /** @param NSEvent[] $eventArray */
     public function interpretKeyEvents(array $eventArray): void {}
+
+    public function mouseMoved(NSEvent $event): void {}
+
+    public function mouseEntered(NSEvent $event): void {}
+
+    public function mouseExited(NSEvent $event): void {}
+
+    public function scrollWheel(NSEvent $event): void {}
 }

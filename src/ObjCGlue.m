@@ -237,20 +237,20 @@ static void appkit_invocation_return(NSInvocation *invocation, zval *value)
 
 @interface PHPAppKitDelegate : NSObject {
 @public
-	Protocol *protocol;
+	NSArray<Protocol *> *protocols;  /* as named at construction, never empty */
 	NSMutableDictionary<NSString *, NSValue *> *handlers;  /* selector name => appkit_callout* */
 }
-- (instancetype)initWithProtocol:(Protocol *)aProtocol;
+- (instancetype)initWithProtocols:(NSArray<Protocol *> *)theProtocols;
 - (void)setHandler:(appkit_callout *)callout forSelector:(NSString *)name;
 - (void)removeHandlerForSelector:(NSString *)name;
 @end
 
 @implementation PHPAppKitDelegate
 
-- (instancetype)initWithProtocol:(Protocol *)aProtocol
+- (instancetype)initWithProtocols:(NSArray<Protocol *> *)theProtocols
 {
 	if ((self = [super init])) {
-		protocol = aProtocol;
+		protocols = [theProtocols copy];
 		handlers = [[NSMutableDictionary alloc] init];
 	}
 
@@ -263,6 +263,7 @@ static void appkit_invocation_return(NSInvocation *invocation, zval *value)
 		appkit_callout_release([value pointerValue]);
 	}
 	[handlers release];
+	[protocols release];
 	[super dealloc];
 }
 
@@ -285,7 +286,7 @@ static void appkit_invocation_return(NSInvocation *invocation, zval *value)
 
 - (BOOL)conformsToProtocol:(Protocol *)aProtocol
 {
-	return aProtocol == protocol || [super conformsToProtocol:aProtocol];
+	return [protocols indexOfObjectIdenticalTo:aProtocol] != NSNotFound || [super conformsToProtocol:aProtocol];
 }
 
 - (BOOL)respondsToSelector:(SEL)selector
@@ -301,12 +302,17 @@ static void appkit_invocation_return(NSInvocation *invocation, zval *value)
 		return signature;
 	}
 
-	struct objc_method_description description = protocol_getMethodDescription(protocol, selector, NO, YES);
-	if (description.types == NULL) {
-		description = protocol_getMethodDescription(protocol, selector, YES, YES);
+	for (Protocol *protocol in protocols) {
+		struct objc_method_description description = protocol_getMethodDescription(protocol, selector, NO, YES);
+		if (description.types == NULL) {
+			description = protocol_getMethodDescription(protocol, selector, YES, YES);
+		}
+		if (description.types != NULL) {
+			return [NSMethodSignature signatureWithObjCTypes:description.types];
+		}
 	}
 
-	return description.types != NULL ? [NSMethodSignature signatureWithObjCTypes:description.types] : nil;
+	return nil;
 }
 
 - (void)forwardInvocation:(NSInvocation *)invocation
@@ -553,7 +559,9 @@ static BOOL appkit_handlers_answer(appkit_handlers *handlers, NSString *name, ui
 
 - (void)dealloc
 {
+	/* NSView's dealloc may still send the view a message it overrides: no handler is left to ask by then. */
 	appkit_handlers_release(handlers);
+	handlers = nil;
 	[marked release];
 	[super dealloc];
 }
@@ -597,6 +605,38 @@ static BOOL appkit_handlers_answer(appkit_handlers *handlers, NSString *name, ui
 {
 	if (![self forwardEvent:event to:@"flagsChanged:"]) {
 		[super flagsChanged:event];
+	}
+}
+
+/* The pointer's messages: one override each, all alike. */
+#define APPKIT_FOCUS_VIEW_EVENT(name) \
+- (void)name:(NSEvent *)event \
+{ \
+	if (![self forwardEvent:event to:NSStringFromSelector(_cmd)]) { \
+		[super name:event]; \
+	} \
+}
+
+APPKIT_FOCUS_VIEW_EVENT(mouseDown)
+APPKIT_FOCUS_VIEW_EVENT(mouseDragged)
+APPKIT_FOCUS_VIEW_EVENT(mouseUp)
+APPKIT_FOCUS_VIEW_EVENT(rightMouseDown)
+APPKIT_FOCUS_VIEW_EVENT(rightMouseDragged)
+APPKIT_FOCUS_VIEW_EVENT(rightMouseUp)
+APPKIT_FOCUS_VIEW_EVENT(otherMouseDown)
+APPKIT_FOCUS_VIEW_EVENT(otherMouseDragged)
+APPKIT_FOCUS_VIEW_EVENT(otherMouseUp)
+APPKIT_FOCUS_VIEW_EVENT(mouseMoved)
+APPKIT_FOCUS_VIEW_EVENT(mouseEntered)
+APPKIT_FOCUS_VIEW_EVENT(mouseExited)
+APPKIT_FOCUS_VIEW_EVENT(scrollWheel)
+
+- (void)resetCursorRects
+{
+	BOOL taken = NO;
+
+	if (!appkit_handlers_answer(handlers, @"resetCursorRects", 0, NULL, &taken) || !taken) {
+		[super resetCursorRects];
 	}
 }
 
@@ -964,9 +1004,12 @@ static bool appkit_require_unconstructed(zval *this_zv)
 ZEND_METHOD(ObjCDelegate, __construct)
 {
 	zend_string *protocol_name;
+	zval *more;
+	uint32_t more_count;
 
-	ZEND_PARSE_PARAMETERS_START(1, 1)
+	ZEND_PARSE_PARAMETERS_START(1, -1)
 		Z_PARAM_STR(protocol_name)
+		Z_PARAM_VARIADIC('*', more, more_count)
 	ZEND_PARSE_PARAMETERS_END();
 
 	if (!appkit_require_unconstructed(ZEND_THIS)) {
@@ -980,7 +1023,15 @@ ZEND_METHOD(ObjCDelegate, __construct)
 	}
 
 	APPKIT_BEGIN
-		appkit_adopt_objc(Z_OBJ_P(ZEND_THIS), [[PHPAppKitDelegate alloc] initWithProtocol:protocol]);
+		NSMutableArray<Protocol *> *protocols = [NSMutableArray arrayWithObject:protocol];
+		for (uint32_t i = 0; i < more_count; i++) {
+			zend_string *name = zval_get_string(&more[i]);
+			Protocol *another = objc_getProtocol(ZSTR_VAL(name));
+			zend_string_release(name);
+			/* No protocol of that name is nil, which the array raises NSInvalidArgumentException for. */
+			[protocols addObject:another];
+		}
+		appkit_adopt_objc(Z_OBJ_P(ZEND_THIS), [[PHPAppKitDelegate alloc] initWithProtocols:protocols]);
 	APPKIT_END
 }
 
@@ -1026,7 +1077,7 @@ ZEND_METHOD(ObjCDelegate, protocolName)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_STRING(protocol_getName(THIS_DELEGATE->protocol));
+	RETURN_STRING(protocol_getName(THIS_DELEGATE->protocols[0]));
 }
 
 ZEND_METHOD(ObjCTarget, __construct)

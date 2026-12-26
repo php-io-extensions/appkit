@@ -37,7 +37,7 @@ it('exposes every class, enum and method the stubs declare', function (): void {
 });
 
 it('reports its version', function (): void {
-    expect(phpversion('appkit'))->toBe('0.12.2');
+    expect(phpversion('appkit'))->toBe('0.12.3');
 });
 
 it('keeps the native class hierarchy', function (): void {
@@ -103,6 +103,7 @@ it('keeps the native class hierarchy', function (): void {
         ->and(get_parent_class(NSCell::class))->toBe(NSObject::class)
         ->and(get_parent_class(CALayer::class))->toBe(NSObject::class)
         ->and(get_parent_class(NSURL::class))->toBe(NSObject::class)
+        ->and(get_parent_class(NSDraggingInfo::class))->toBe(NSObject::class)
         ->and(get_parent_class(AppKitException::class))->toBe(RuntimeException::class);
 });
 

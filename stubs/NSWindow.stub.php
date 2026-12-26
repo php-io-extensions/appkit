@@ -324,4 +324,15 @@ class NSWindow extends NSResponder
     public function alphaValue(): float {}
 
     public function setAlphaValue(float $alphaValue): void {}
+
+    /** Asks $view for its cursor rectangles anew: at once in the key window, else when the window becomes key. */
+    public function invalidateCursorRectsForView(NSView $view): void {}
+
+    /**
+     * The pasteboard types a drag must carry one of to reach the window, whose delegate then answers
+     * the NSDraggingDestination messages. Entries that are not strings are skipped.
+     */
+    public function registerForDraggedTypes(array $newTypes): void {}
+
+    public function unregisterDraggedTypes(): void {}
 }

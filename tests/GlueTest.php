@@ -31,6 +31,53 @@ it('accepts a selector outside the protocol, which nothing sends, and rejects no
         ->and(fn () => new ObjCTarget('no_such_function'))->toThrow(TypeError::class);
 });
 
+it('answers the selectors of every protocol it was made for', function (): void {
+    NSApplication::sharedApplication();
+    $delegate = new ObjCDelegate('NSWindowDelegate', 'NSDraggingDestination');
+    $seen = [];
+    $delegate->on('windowWillClose:', function (NSNotification $notification) use (&$seen): void {
+        $seen[] = ['windowWillClose:', $notification->object()];
+    });
+    $delegate->on('concludeDragOperation:', function (?NSObject $sender) use (&$seen): void {
+        $seen[] = ['concludeDragOperation:', $sender];
+    });
+
+    expect($delegate->protocolName())->toBe('NSWindowDelegate')
+        ->and($delegate->respondsToSelector('windowWillClose:'))->toBeTrue()
+        ->and($delegate->respondsToSelector('concludeDragOperation:'))->toBeTrue()
+        ->and($delegate->respondsToSelector('draggingEntered:'))->toBeFalse();
+
+    // sendAction:to: sends the delegate a real message with one object argument, as a drag's messages have:
+    // the selector is only in the second protocol, so its signature comes from there.
+    $button = NSButton::initWithFrame(new NSRect(0.0, 0.0, 10.0, 10.0));
+    $button->sendActionTo('concludeDragOperation:', $delegate);
+    $window = newWindow();
+    $window->setDelegate($delegate);
+    $window->close();
+    $window->setDelegate(null);
+
+    expect($seen)->toBe([['concludeDragOperation:', $button], ['windowWillClose:', $window]]);
+});
+
+it('raises for a protocol it does not know in any place', function (): void {
+    expect(fn () => new ObjCDelegate('NoSuchProtocol', 'NSWindowDelegate'))->toThrow(ValueError::class)
+        ->and(fn () => new ObjCDelegate('NSWindowDelegate', 'NoSuchProtocol'))->toThrow(AppKitException::class, 'NSInvalidArgumentException')
+        ->and(fn () => new ObjCDelegate('NSWindowDelegate', 'NSDraggingDestination', 'NoSuchProtocol'))->toThrow(AppKitException::class, 'NSInvalidArgumentException');
+});
+
+it('has no signature for a selector of a protocol it was not made for', function (): void {
+    NSApplication::sharedApplication();
+    $delegate = new ObjCDelegate('NSWindowDelegate');
+    $calls = 0;
+    $delegate->on('concludeDragOperation:', function () use (&$calls): void {
+        $calls++;
+    });
+    $button = NSButton::initWithFrame(new NSRect(0.0, 0.0, 10.0, 10.0));
+
+    expect(fn () => $button->sendActionTo('concludeDragOperation:', $delegate))->toThrow(AppKitException::class, 'unrecognized selector')
+        ->and($calls)->toBe(0);
+});
+
 it('hands a delegate a struct argument and writes its struct answer back (windowWillUseStandardFrame:defaultFrame:)', function (): void {
     NSApplication::sharedApplication();
     $window = newWindow(200, 100);
@@ -402,6 +449,135 @@ it('hands a focus view\'s keyUp: and flagsChanged: to PHP', function (): void {
     $view->off('keyUp:');
     $view->off('flagsChanged:');
     $window->close();
+});
+
+/** A mouse event in $window at (50, 40) of its base coordinates. */
+function focusViewMouse(NSWindow $window, NSEventType $type): NSEvent
+{
+    return NSEvent::mouseEventWithTypeLocationModifierFlagsTimestampWindowNumberContextEventNumberClickCountPressure(
+        $type, new NSPoint(50.0, 40.0), 0, 0.0, $window->windowNumber(), null, 0, 1, 1.0,
+    );
+}
+
+it('hands a focus view a button\'s press, drag and release, and NSView when PHP declines', function (string $button, array $types): void {
+    [$app, $window, $outer] = focusViewWindow();
+    try {
+        $view = ObjCFocusView::initWithFrame(new NSRect(20.0, 10.0, 100.0, 60.0));
+        $outer->addSubview($view);
+        $selectors = array_map(static fn (string $phase): string => $button.$phase.':', ['Down', 'Dragged', 'Up']);
+        $takes = true;
+        $seen = [];
+        $passed = [];
+        foreach ($selectors as $selector) {
+            $view->on($selector, function (NSEvent $event) use (&$seen, &$takes, $selector): bool {
+                $seen[] = [$selector, $event->type(), $event->locationInWindow()->x, $event->locationInWindow()->y];
+
+                return $takes;
+            });
+            // NSView's own passes the event to the next responder: here the superview, a focus view too.
+            $outer->on($selector, function (NSEvent $event) use (&$passed, $selector): bool {
+                $passed[] = [$selector, $event->type()];
+
+                return true;
+            });
+        }
+        $send = function () use ($app, $window, $types): void {
+            foreach ($types as $type) {
+                $app->sendEvent(focusViewMouse($window, $type));
+            }
+        };
+
+        $send();
+        $forwarded = array_map(static fn (string $selector, NSEventType $type): array => [$selector, $type, 50.0, 40.0], $selectors, $types);
+        expect($seen)->toBe($forwarded)
+            ->and($passed)->toBe([]);
+
+        $takes = false;
+        $send();
+        $up = array_map(static fn (string $selector, NSEventType $type): array => [$selector, $type], $selectors, $types);
+        expect($seen)->toBe([...$forwarded, ...$forwarded])
+            ->and($passed)->toBe($up);
+
+        foreach ($selectors as $selector) {
+            $view->off($selector);
+        }
+        $send();
+        expect($seen)->toHaveCount(6)
+            ->and($passed)->toBe([...$up, ...$up]);
+    } finally {
+        $window->close();
+    }
+})->with([
+    'left' => ['mouse', [NSEventType::LEFT_MOUSE_DOWN, NSEventType::LEFT_MOUSE_DRAGGED, NSEventType::LEFT_MOUSE_UP]],
+    'right' => ['rightMouse', [NSEventType::RIGHT_MOUSE_DOWN, NSEventType::RIGHT_MOUSE_DRAGGED, NSEventType::RIGHT_MOUSE_UP]],
+    'other' => ['otherMouse', [NSEventType::OTHER_MOUSE_DOWN, NSEventType::OTHER_MOUSE_DRAGGED, NSEventType::OTHER_MOUSE_UP]],
+]);
+
+it('hands a focus view a move, an entry, an exit and a scroll, and NSView when PHP declines', function (string $method): void {
+    NSApplication::sharedApplication();
+    $outer = ObjCFocusView::initWithFrame(new NSRect(0.0, 0.0, 200.0, 100.0));
+    $view = ObjCFocusView::initWithFrame(new NSRect(20.0, 10.0, 100.0, 60.0));
+    $outer->addSubview($view);
+    // AppKit routes these for a real pointer only: the view is sent the message itself.
+    $event = $method === 'scrollWheel'
+        ? NSEvent::eventWithCGEvent(CGEvent::createScrollWheelEvent2(null, CGScrollEventUnit::PIXEL, 1, 4, 0, 0))
+        : NSEvent::mouseEventWithTypeLocationModifierFlagsTimestampWindowNumberContextEventNumberClickCountPressure(
+            NSEventType::MOUSE_MOVED, new NSPoint(50.0, 40.0), 0, 0.0, 0, null, 0, 0, 0.0,
+        );
+    $takes = true;
+    $seen = [];
+    $passed = [];
+    $view->on($method.':', function (NSEvent $given) use (&$seen, &$takes): bool {
+        $seen[] = $given;
+
+        return $takes;
+    });
+    $outer->on($method.':', function (NSEvent $given) use (&$passed): bool {
+        $passed[] = $given;
+
+        return true;
+    });
+
+    $view->$method($event);
+    expect($seen)->toBe([$event])
+        ->and($passed)->toBe([]);
+
+    $takes = false;
+    $view->$method($event);
+    expect($seen)->toBe([$event, $event])
+        ->and($passed)->toBe([$event]);
+
+    $view->off($method.':');
+    $view->$method($event);
+    expect($seen)->toHaveCount(2)
+        ->and($passed)->toBe([$event, $event]);
+})->with(['mouseMoved', 'mouseEntered', 'mouseExited', 'scrollWheel']);
+
+it('asks a focus view for its cursor rectangles when the window\'s are invalidated', function (): void {
+    [$app, $window, $view] = focusViewWindow();
+    try {
+        $asked = 0;
+        $view->on('resetCursorRects', function () use (&$asked, $view): bool {
+            $asked++;
+            $view->addCursorRectCursor(new NSRect(0.0, 0.0, 50.0, 50.0), NSCursor::pointingHandCursor());
+
+            return true;
+        });
+
+        $window->invalidateCursorRectsForView($view);
+        expect(pumpUntil($app, function () use (&$asked): bool {
+            return $asked > 0;
+        }, 2.0))->toBeTrue();
+
+        // Off: NSView's own is called and PHP is not asked again.
+        $view->off('resetCursorRects');
+        $before = $asked;
+        $window->invalidateCursorRectsForView($view);
+        pumpFor($app, 0.1);
+        expect($asked)->toBe($before);
+    } finally {
+        $window->close();
+    }
 });
 
 it('composes a dead key through the focus view\'s marked text and commits the result to insertText:', function (): void {

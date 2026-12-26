@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 4e187b3cd67c2f0b0a4b903e1317fad5769e0062 */
+ * Stub hash: 4ada766b172372d1b3af59bf41b63f26a4e7becd */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSWindow_initWithContentRectStyleMaskBackingDefer, 0, 4, NSWindow, 0)
 	ZEND_ARG_OBJ_INFO(0, contentRect, NSRect, 0)
@@ -283,6 +283,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSWindow_setAlphaValue, 0,
 	ZEND_ARG_TYPE_INFO(0, alphaValue, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSWindow_invalidateCursorRectsForView, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, view, NSView, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSWindow_registerForDraggedTypes, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, newTypes, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSWindow_unregisterDraggedTypes arginfo_class_NSWindow_close
+
 ZEND_METHOD(NSWindow, initWithContentRectStyleMaskBackingDefer);
 ZEND_METHOD(NSWindow, title);
 ZEND_METHOD(NSWindow, backingScaleFactor);
@@ -374,6 +384,9 @@ ZEND_METHOD(NSWindow, setMovableByWindowBackground);
 ZEND_METHOD(NSWindow, occlusionState);
 ZEND_METHOD(NSWindow, alphaValue);
 ZEND_METHOD(NSWindow, setAlphaValue);
+ZEND_METHOD(NSWindow, invalidateCursorRectsForView);
+ZEND_METHOD(NSWindow, registerForDraggedTypes);
+ZEND_METHOD(NSWindow, unregisterDraggedTypes);
 
 static const zend_function_entry class_NSWindow_methods[] = {
 	ZEND_ME(NSWindow, initWithContentRectStyleMaskBackingDefer, arginfo_class_NSWindow_initWithContentRectStyleMaskBackingDefer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -467,6 +480,9 @@ static const zend_function_entry class_NSWindow_methods[] = {
 	ZEND_ME(NSWindow, occlusionState, arginfo_class_NSWindow_occlusionState, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSWindow, alphaValue, arginfo_class_NSWindow_alphaValue, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSWindow, setAlphaValue, arginfo_class_NSWindow_setAlphaValue, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSWindow, invalidateCursorRectsForView, arginfo_class_NSWindow_invalidateCursorRectsForView, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSWindow, registerForDraggedTypes, arginfo_class_NSWindow_registerForDraggedTypes, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSWindow, unregisterDraggedTypes, arginfo_class_NSWindow_unregisterDraggedTypes, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

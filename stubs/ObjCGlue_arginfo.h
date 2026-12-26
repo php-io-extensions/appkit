@@ -1,8 +1,9 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: e8a8b2bc94a74ba320ed8fb00eaf7f482a0ee75b */
+ * Stub hash: ea893dfe4f2a1cc3c6a96324e3fa22479ce6308b */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_ObjCDelegate___construct, 0, 0, 1)
 	ZEND_ARG_TYPE_INFO(0, protocol, IS_STRING, 0)
+	ZEND_ARG_VARIADIC_TYPE_INFO(0, protocols, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_ObjCDelegate_on, 0, 2, IS_VOID, 0)

@@ -383,6 +383,32 @@ ZEND_METHOD(NSWindow, setAutorecalculatesKeyViewLoop)
 	APPKIT_END
 }
 
+OBJ_SET(NSWindow, NSWindow, invalidateCursorRectsForView, invalidateCursorRectsForView, appkit_ce_NSView, NSView *) /* binding:main-thread-nswindow-invalidate-cursor-rects-for-view */
+
+ZEND_METHOD(NSWindow, registerForDraggedTypes)
+{
+	HashTable *ht;
+	zval *entry;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_ARRAY_HT(ht)
+	ZEND_PARSE_PARAMETERS_END();
+	APPKIT_REQUIRE_MAIN_THREAD(); /* binding:main-thread-nswindow-register-for-dragged-types */
+
+	APPKIT_BEGIN
+		NSMutableArray *types = [NSMutableArray arrayWithCapacity:zend_hash_num_elements(ht)];
+		ZEND_HASH_FOREACH_VAL(ht, entry) {
+			ZVAL_DEREF(entry);
+			if (Z_TYPE_P(entry) == IS_STRING) {
+				[types addObject:appkit_nsstring(Z_STR_P(entry))];
+			}
+		} ZEND_HASH_FOREACH_END();
+		[THIS_WINDOW registerForDraggedTypes:types];
+	APPKIT_END
+}
+
+VOID_METHOD(NSWindow, NSWindow, unregisterDraggedTypes, unregisterDraggedTypes) /* binding:main-thread-nswindow-unregister-dragged-types */
+
 ZEND_METHOD(NSWindow, firstResponder)
 {
 	ZEND_PARSE_PARAMETERS_NONE();

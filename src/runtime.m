@@ -121,6 +121,11 @@ void appkit_box_objc(zval *rv, id obj)
 		}
 	}
 
+	/* A drag's sender is typed by protocol: its class is private, with no bound class nearer than NSObject. */
+	if (ce == appkit_ce_NSObject && [obj conformsToProtocol:@protocol(NSDraggingInfo)]) {
+		ce = appkit_ce_NSDraggingInfo;
+	}
+
 	appkit_box_new(rv, ce, (void *) [obj retain], false);
 }
 

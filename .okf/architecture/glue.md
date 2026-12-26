@@ -5,7 +5,7 @@ description: "The native code beyond 1:1 calls: subclasses and callbacks PHP can
 resource: src/ObjCGlue.m
 tags: [appkit, callbacks, delegate, target-action, kvo, glue]
 status: draft
-generated: { by: claude-fable/5.2, at: 2026-12-23T22:10:00Z }
+generated: { by: claude-opus/5.6, at: 2026-12-26T18:22:00Z }
 sources:
   - id: glue
     resource: src/ObjCGlue.m
@@ -23,14 +23,14 @@ Rule: glue forwards the native arguments it receives to PHP and returns PHP's re
 
 | Glue | Forwards |
 |---|---|
-| `ObjCDelegate` | `forwardInvocation:` for the named protocol's selectors |
+| `ObjCDelegate` | `forwardInvocation:` for the named protocols' selectors |
 | `ObjCTarget` | `action:` with the sender |
 | `ObjCObserver` | `observeValueForKeyPath:ofObject:change:context:` |
 | `ObjCDrawView::initWithFrameDraw` | `drawRect:` |
 | `ObjCOpenGLView::initWithFramePixelFormatDraw` | `drawRect:` |
 | `ObjCStageWindow` `on` / `off` | `canBecomeKeyWindow`, `canBecomeMainWindow` |
 | `ObjCClipView` `on` / `off` | `isFlipped` |
-| `ObjCFocusView` `on` / `off` | `acceptsFirstResponder`; `keyDown:`, `keyUp:`, `flagsChanged:` with the event; `insertText:replacementRange:` with the text; `doCommandBySelector:` with the selector name; `cut:`, `copy:`, `paste:`, `selectAll:`, `undo:`, `redo:` with the sender, answered by `respondsToSelector:` only while handled |
+| `ObjCFocusView` `on` / `off` | `acceptsFirstResponder`; `keyDown:`, `keyUp:`, `flagsChanged:`, `mouseDown:`, `mouseDragged:`, `mouseUp:`, `rightMouseDown:`, `rightMouseDragged:`, `rightMouseUp:`, `otherMouseDown:`, `otherMouseDragged:`, `otherMouseUp:`, `mouseMoved:`, `mouseEntered:`, `mouseExited:`, `scrollWheel:` with the event; `resetCursorRects`; `insertText:replacementRange:` with the text; `doCommandBySelector:` with the selector name; `cut:`, `copy:`, `paste:`, `selectAll:`, `undo:`, `redo:` with the sender, answered by `respondsToSelector:` only while handled |
 | `ObjCKeyWindow` `on` / `off` | `keyDown:` with the event |
 | `NSEvent::addLocalMonitorForEventsMatchingMaskHandler` | handler block `^NSEvent *(NSEvent *)` |
 | `NSNotificationCenter::addObserverForNameObjectQueueUsingBlock` | block `^(NSNotification *)` |
@@ -47,8 +47,9 @@ Handlers are [callouts](/architecture/callouts.md): each ObjC object or block ho
 
 `PHPAppKitDelegate` (NSObject subclass):
 
-* `conformsToProtocol:` YES for the protocol named at construction; `respondsToSelector:` YES only for selectors with a handler, so AppKit's optional-method checks see exactly what PHP registered.
-* `methodSignatureForSelector:` reads the signature from the protocol (`protocol_getMethodDescription`, optional then required). `on()` accepts any selector; one the protocol does not declare has no signature and is never sent.
+* Made for one protocol or more (`new ObjCDelegate('NSWindowDelegate', 'NSDraggingDestination')`), as a window's delegate also receives the window's drag messages. `protocolName()` = the first. An unknown name: ValueError for the first, AppKitException (`NSInvalidArgumentException`) for a later one.
+* `conformsToProtocol:` YES for each protocol named; `respondsToSelector:` YES only for selectors with a handler, so AppKit's optional-method checks see exactly what PHP registered.
+* `methodSignatureForSelector:` reads the signature from the first protocol that declares the selector (`protocol_getMethodDescription`, optional then required). `on()` accepts any selector; one no named protocol declares has no signature, and sending it raises the runtime's unrecognized-selector `NSInvalidArgumentException`.
 * `forwardInvocation:` converts each argument by its type encoding: objects boxed, `B` as bool, `c` (a signed char on arm64) and other integers as int, floats, `SEL` and `Class` as names, pointers as addresses, `CGRect`/`CGSize`/`CGPoint`/`NSRange`/`NSEdgeInsets` as their value classes. Calls the handler; writes its return into the invocation by the return type: BOOL, integers, floats, objects (+1 autoreleased; strings → NSString, numbers/bools → NSNumber), the five structs, selector or class name, address.
 
 # ObjCTarget
@@ -72,6 +73,8 @@ NSClipView subclass `PHPClipView`. `on('isFlipped', fn (): bool)` sets the handl
 NSView subclass `PHPFocusView`, conforming to `NSTextInputClient`. `on('acceptsFirstResponder', fn (): bool)` sets the handler the override asks; `off()` clears it. Without a handler, or when it did not run, the override answers `super`'s (NO). AppKit asks on a click and on a Tab along the key-view loop; `makeFirstResponder:` does not ask. Made through the inherited `initWithFrame()`.
 
 Five more overrides forward to PHP the same way, each calling `super` with the same arguments when PHP answers false, has no handler, or did not run: `keyDown:`, `keyUp:`, `flagsChanged:` (`fn (NSEvent): bool`), `insertText:replacementRange:` (`fn (string): bool`, an attributed string as its string), `doCommandBySelector:` (`fn (string): bool`, the selector's name). The plain `insertText:` of the key binding manager forwards to `insertText:replacementRange:`. The protocol's other required methods are answered in the glue: the marked text of a dead key is held in an ivar (`setMarkedText:`, `unmarkText`, `hasMarkedText`, `markedRange`); `selectedRange` is not found; the substring and character index are empty; `firstRectForCharacterRange:` is the view's bounds on screen, so an input method's candidate window has a place. The view's input context activates on the run-loop pass after it became first responder; before that, `interpretKeyEvents:` inserts nothing.
+
+The pointer's messages forward as `keyDown:` does (`fn (NSEvent): bool`): `mouseDown:`, `mouseDragged:`, `mouseUp:`, the same three of `rightMouse…` and `otherMouse…`, `mouseMoved:`, `mouseEntered:`, `mouseExited:`, `scrollWheel:`. NSView's own passes each to the next responder. AppKit sends the entered and exited messages for an `NSTrackingArea` the view owns, and `mouseMoved:` for one or to the first responder of a window that accepts moves. `resetCursorRects` (`fn (): bool`) is where the view adds its rectangles with `addCursorRectCursor()`: AppKit asks after dropping the old ones, and `NSWindow::invalidateCursorRectsForView()` makes it ask again.
 
 The standard edit actions `cut:`, `copy:`, `paste:`, `selectAll:`, `undo:`, `redo:` (`fn (?NSObject $sender): bool`, the sender boxed, nil as null) forward the same way; false, no handler, or not run passes the action to `nextResponder` (`tryToPerform:with:`). `respondsToSelector:` answers YES for one of them only while a handler is set under its name, so a menu item sending it is enabled (autoenable) only then.
 

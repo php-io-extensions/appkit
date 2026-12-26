@@ -22,6 +22,24 @@ it('reads and sets a responder\'s next responder', function (): void {
     expect($inner->nextResponder())->toBeNull();
 });
 
+it('sends a responder a move, an entry, an exit or a scroll, which a plain view passes to its next responder', function (string $method): void {
+    NSApplication::sharedApplication();
+    $next = ObjCFocusView::initWithFrame(new NSRect(0.0, 0.0, 40.0, 40.0));
+    $view = NSView::initWithFrame(new NSRect(0.0, 0.0, 10.0, 10.0));
+    $next->addSubview($view);
+    $seen = [];
+    $next->on($method.':', function (NSEvent $event) use (&$seen): bool {
+        $seen[] = $event;
+
+        return true;
+    });
+    $event = NSEvent::eventWithCGEvent(CGEvent::createScrollWheelEvent2(null, CGScrollEventUnit::PIXEL, 1, 4, 0, 0));
+
+    $view->$method($event);
+
+    expect($seen)->toBe([$event]);
+})->with(['mouseMoved', 'mouseEntered', 'mouseExited', 'scrollWheel']);
+
 it('reads and sets the application\'s delegate', function (): void {
     $app = NSApplication::sharedApplication();
     $before = $app->delegate();

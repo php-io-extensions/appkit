@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 8633f04b0180f0748e58d737ce01b6c275cccf04 */
+ * Stub hash: b1b27887d4b1c911c024c41d50d747c2754f62f9 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTrackingArea_initWithRectOptionsOwnerUserInfo, 0, 4, IS_STATIC, 0)
 	ZEND_ARG_OBJ_INFO(0, rect, NSRect, 0)
@@ -106,6 +106,30 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSView_removeTrackingArea arginfo_class_NSView_addTrackingArea
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_addCursorRectCursor, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, rect, NSRect, 0)
+	ZEND_ARG_OBJ_INFO(0, object, NSCursor, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_addToolTipRectOwnerUserData, 0, 3, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, rect, NSRect, 0)
+	ZEND_ARG_OBJ_INFO(0, owner, NSObject, 0)
+	ZEND_ARG_TYPE_INFO(0, data, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_removeToolTip, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tag, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_NSView_registeredDraggedTypes arginfo_class_NSView_gestureRecognizers
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_registerForDraggedTypes, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, newTypes, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_unregisterDraggedTypes, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_NSView_isFlipped arginfo_class_NSView_clipsToBounds
 
 #define arginfo_class_NSView_subviews arginfo_class_NSView_gestureRecognizers
@@ -114,8 +138,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_addSubview, 0, 1, I
 	ZEND_ARG_OBJ_INFO(0, view, NSView, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_removeFromSuperview, 0, 0, IS_VOID, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_NSView_removeFromSuperview arginfo_class_NSView_unregisterDraggedTypes
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setNeedsDisplay, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, flag, _IS_BOOL, 0)
@@ -155,7 +178,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSView_intrinsicContentSize arginfo_class_NSView_fittingSize
 
-#define arginfo_class_NSView_layoutSubtreeIfNeeded arginfo_class_NSView_removeFromSuperview
+#define arginfo_class_NSView_layoutSubtreeIfNeeded arginfo_class_NSView_unregisterDraggedTypes
 
 #define arginfo_class_NSView_visibleRect arginfo_class_NSTrackingArea_rect
 
@@ -229,7 +252,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSView_setNeedsDisplayInRe
 	ZEND_ARG_OBJ_INFO(0, rect, NSRect, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_NSView_displayIfNeeded arginfo_class_NSView_removeFromSuperview
+#define arginfo_class_NSView_displayIfNeeded arginfo_class_NSView_unregisterDraggedTypes
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSView_layerContentsRedrawPolicy, 0, 0, NSViewLayerContentsRedrawPolicy, 0)
 ZEND_END_ARG_INFO()
@@ -273,6 +296,12 @@ ZEND_METHOD(NSView, convertPointFromView);
 ZEND_METHOD(NSView, convertRectToView);
 ZEND_METHOD(NSView, addTrackingArea);
 ZEND_METHOD(NSView, removeTrackingArea);
+ZEND_METHOD(NSView, addCursorRectCursor);
+ZEND_METHOD(NSView, addToolTipRectOwnerUserData);
+ZEND_METHOD(NSView, removeToolTip);
+ZEND_METHOD(NSView, registeredDraggedTypes);
+ZEND_METHOD(NSView, registerForDraggedTypes);
+ZEND_METHOD(NSView, unregisterDraggedTypes);
 ZEND_METHOD(NSView, isFlipped);
 ZEND_METHOD(NSView, subviews);
 ZEND_METHOD(NSView, addSubview);
@@ -360,6 +389,12 @@ static const zend_function_entry class_NSView_methods[] = {
 	ZEND_ME(NSView, convertRectToView, arginfo_class_NSView_convertRectToView, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, addTrackingArea, arginfo_class_NSView_addTrackingArea, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, removeTrackingArea, arginfo_class_NSView_removeTrackingArea, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, addCursorRectCursor, arginfo_class_NSView_addCursorRectCursor, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, addToolTipRectOwnerUserData, arginfo_class_NSView_addToolTipRectOwnerUserData, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, removeToolTip, arginfo_class_NSView_removeToolTip, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, registeredDraggedTypes, arginfo_class_NSView_registeredDraggedTypes, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, registerForDraggedTypes, arginfo_class_NSView_registerForDraggedTypes, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSView, unregisterDraggedTypes, arginfo_class_NSView_unregisterDraggedTypes, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, isFlipped, arginfo_class_NSView_isFlipped, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, subviews, arginfo_class_NSView_subviews, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSView, addSubview, arginfo_class_NSView_addSubview, ZEND_ACC_PUBLIC)

@@ -5,7 +5,7 @@ description: One PHP object per native object, retained while PHP holds it, boxe
 resource: src/runtime.m
 tags: [appkit, zend, lifetime]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-09-30T20:37:59Z }
+generated: { by: claude-opus/5.6, at: 2026-12-26T18:22:00Z }
 sources:
   - id: runtime
     resource: src/runtime.m
@@ -23,7 +23,7 @@ Identity: module global `boxes` maps native address → `zend_object*` (no refco
 
 Class choice when boxing:
 
-* ObjC: walk `object_getClass()` → superclasses; first name registered with `appkit_map_objc_class()` wins; fallback `NSObject`.
+* ObjC: walk `object_getClass()` → superclasses; first name registered with `appkit_map_objc_class()` wins; fallback `NSObject`. An object that falls back to `NSObject` and conforms to the `NSDraggingInfo` protocol boxes as `NSDraggingInfo`: AppKit types a drag's sender by protocol, its class is private.
 * CF: `CFGetTypeID()` against the bound types; fallback `CFType`.
 
 Wrappers are not constructible (private `__construct`; the glue classes `ObjCDelegate`, `ObjCTarget`, `ObjCObserver` have their own, callable once), not cloneable (`clone_obj = NULL`), not serializable, and `==` between two different wrappers is uncomparable (identity is `===`).

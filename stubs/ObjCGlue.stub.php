@@ -3,14 +3,19 @@
 /** @generate-class-entries */
 
 /**
- * An object that answers a protocol's selectors by calling PHP: the trampoline
+ * An object that answers the selectors of one or more protocols by calling PHP: the trampoline
  * a delegate property needs. AppKit holds delegates weakly, so keep this object.
  *
  * @not-serializable
  */
 final class ObjCDelegate extends NSObject
 {
-    public function __construct(string $protocol) {}
+    /**
+     * Conforms to every protocol named; a selector's signature comes from the first that declares it.
+     * A name no protocol has raises ValueError for $protocol, AppKitException
+     * (NSInvalidArgumentException) for one of $protocols.
+     */
+    public function __construct(string $protocol, string ...$protocols) {}
 
     /**
      * @param callable $handler called with the selector's arguments; its return becomes the selector's
@@ -19,6 +24,7 @@ final class ObjCDelegate extends NSObject
 
     public function off(string $selector): void {}
 
+    /** The first protocol named at construction. */
     public function protocolName(): string {}
 }
 
@@ -138,24 +144,31 @@ final class ObjCClipView extends NSClipView
 
 /**
  * An NSView whose overrides ask PHP handlers: acceptsFirstResponder (answers NSView's own, NO,
- * while none is set or it did not run); keyDown:, keyUp:, flagsChanged: with the NSEvent;
- * insertText:replacementRange: with the text; doCommandBySelector: with the selector's name. For
- * the five, false, no handler, or a handler that did not run calls NSView's own. The view conforms
- * to NSTextInputClient, so interpretKeyEvents() composes dead keys through its input context; it
- * holds the marked text itself and sends PHP only what is committed. Made with initWithFrame().
+ * while none is set or it did not run); the key, mouse, tracking-area and scroll messages with the
+ * NSEvent; resetCursorRects; insertText:replacementRange: with the text; doCommandBySelector: with
+ * the selector's name. For all but the first, false, no handler, or a handler that did not run
+ * calls NSView's own. The view conforms to NSTextInputClient, so interpretKeyEvents() composes
+ * dead keys through its input context; it holds the marked text itself and sends PHP only what is
+ * committed. Made with initWithFrame().
  *
  * @not-serializable
  */
 final class ObjCFocusView extends NSView
 {
     /**
-     * Sets the handler for one of the twelve selector names, replacing one set before. The overrides
+     * Sets the handler for one of the selector names below, replacing one set before. The overrides
      * ask only those names; a handler under any other name is kept and never called. The view
      * answers respondsToSelector: for 'cut:', 'copy:', 'paste:', 'selectAll:', 'undo:' and 'redo:'
      * only while a handler is set under that name; PHP's false passes the action to the next responder.
+     * AppKit sends 'mouseEntered:' and 'mouseExited:' for a tracking area the view owns, and
+     * 'mouseMoved:' for one or while the view is first responder of a window that accepts moves.
      *
-     * @param callable $handler called as $handler(): bool for 'acceptsFirstResponder';
-     *                          $handler(NSEvent $event): bool for 'keyDown:', 'keyUp:', 'flagsChanged:';
+     * @param callable $handler called as $handler(): bool for 'acceptsFirstResponder', 'resetCursorRects';
+     *                          $handler(NSEvent $event): bool for 'keyDown:', 'keyUp:', 'flagsChanged:',
+     *                          'mouseDown:', 'mouseDragged:', 'mouseUp:',
+     *                          'rightMouseDown:', 'rightMouseDragged:', 'rightMouseUp:',
+     *                          'otherMouseDown:', 'otherMouseDragged:', 'otherMouseUp:',
+     *                          'mouseMoved:', 'mouseEntered:', 'mouseExited:', 'scrollWheel:';
      *                          $handler(string $text): bool for 'insertText:replacementRange:';
      *                          $handler(string $selector): bool for 'doCommandBySelector:';
      *                          $handler(?NSObject $sender): bool for 'cut:', 'copy:', 'paste:', 'selectAll:', 'undo:', 'redo:'

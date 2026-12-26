@@ -32,6 +32,23 @@ it('installs and removes a tracking area on a view', function (): void {
     $window->close();
 });
 
+it('adds tool-tip rectangles, each under its own tag, and removes one by its tag', function (): void {
+    $view = NSView::initWithFrame(new NSRect(0.0, 0.0, 100.0, 50.0));
+    // The view does not retain an owner: both stay referenced while their rectangles are up.
+    $left = NSString::stringWithString('left');
+    $right = NSString::stringWithString('right');
+
+    $first = $view->addToolTipRectOwnerUserData(new NSRect(0.0, 0.0, 50.0, 50.0), $left, 0);
+    $second = $view->addToolTipRectOwnerUserData(new NSRect(50.0, 0.0, 50.0, 50.0), $right, 7);
+
+    expect($first)->not->toBe(0)
+        ->and($second)->not->toBe(0)
+        ->and($second)->not->toBe($first);
+
+    $view->removeToolTip($first);
+    $view->removeToolTip($second);
+});
+
 it('reads the gesture and momentum phases of a scroll', function (): void {
     $scroll = CGEvent::createScrollWheelEvent2(null, CGScrollEventUnit::PIXEL, 1, 4, 0, 0);
     $scroll->setIntegerValueField(99, 1);

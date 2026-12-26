@@ -526,6 +526,85 @@ ZEND_METHOD(NSView, convertRectToView)
 	APPKIT_END
 }
 
+ZEND_METHOD(NSView, addCursorRectCursor)
+{
+	zend_object *rect_obj, *cursor;
+	NSRect rect;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(rect_obj, appkit_ce_NSRect)
+		Z_PARAM_OBJ_OF_CLASS(cursor, appkit_ce_NSCursor)
+	ZEND_PARSE_PARAMETERS_END();
+	APPKIT_REQUIRE_MAIN_THREAD(); /* binding:main-thread-nsview-add-cursor-rect-cursor */
+	if (!appkit_rect_from(rect_obj, 1, &rect)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		[THIS_VIEW addCursorRect:rect cursor:(NSCursor *) APPKIT_ID(cursor)];
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, addToolTipRectOwnerUserData)
+{
+	zend_object *rect_obj, *owner;
+	zend_long data;
+	NSRect rect;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(rect_obj, appkit_ce_NSRect)
+		Z_PARAM_OBJ_OF_CLASS(owner, appkit_ce_NSObject)
+		Z_PARAM_LONG(data)
+	ZEND_PARSE_PARAMETERS_END();
+	APPKIT_REQUIRE_MAIN_THREAD(); /* binding:main-thread-nsview-add-tool-tip-rect-owner-user-data */
+	if (!appkit_rect_from(rect_obj, 1, &rect)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		RETURN_LONG((zend_long) [THIS_VIEW addToolTipRect:rect owner:APPKIT_ID(owner) userData:(void *) (uintptr_t) data]);
+	APPKIT_END
+}
+
+LONG_SET(NSView, NSView, removeToolTip, removeToolTip, NSToolTipTag) /* binding:main-thread-nsview-remove-tool-tip */
+
+ZEND_METHOD(NSView, registeredDraggedTypes)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	APPKIT_REQUIRE_MAIN_THREAD(); /* binding:main-thread-nsview-registered-dragged-types */
+
+	APPKIT_BEGIN
+		array_init(return_value);
+		for (NSPasteboardType type in [THIS_VIEW registeredDraggedTypes]) {
+			add_next_index_str(return_value, appkit_zend_string((CFStringRef) type));
+		}
+	APPKIT_END
+}
+
+ZEND_METHOD(NSView, registerForDraggedTypes)
+{
+	HashTable *ht;
+	zval *entry;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_ARRAY_HT(ht)
+	ZEND_PARSE_PARAMETERS_END();
+	APPKIT_REQUIRE_MAIN_THREAD(); /* binding:main-thread-nsview-register-for-dragged-types */
+
+	APPKIT_BEGIN
+		NSMutableArray *types = [NSMutableArray arrayWithCapacity:zend_hash_num_elements(ht)];
+		ZEND_HASH_FOREACH_VAL(ht, entry) {
+			ZVAL_DEREF(entry);
+			if (Z_TYPE_P(entry) == IS_STRING) {
+				[types addObject:appkit_nsstring(Z_STR_P(entry))];
+			}
+		} ZEND_HASH_FOREACH_END();
+		[THIS_VIEW registerForDraggedTypes:types];
+	APPKIT_END
+}
+
+VOID_METHOD(NSView, NSView, unregisterDraggedTypes, unregisterDraggedTypes) /* binding:main-thread-nsview-unregister-dragged-types */
+
 /* NSTrackingArea: a value AppKit reads on the main thread; any thread may make one. */
 ZEND_METHOD(NSTrackingArea, initWithRectOptionsOwnerUserInfo)
 {

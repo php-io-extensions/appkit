@@ -119,6 +119,27 @@ class NSView extends NSResponder
 
     public function removeTrackingArea(NSTrackingArea $trackingArea): void {}
 
+    /** addCursorRect:cursor: — for the view's resetCursorRects only; AppKit does not clip $rect to the visible part. */
+    public function addCursorRectCursor(NSRect $rect, NSCursor $object): void {}
+
+    /**
+     * The new rectangle's tag, for removeToolTip(). An owner without
+     * view:stringForToolTip:point:userData: gives its description as the text. AppKit does not
+     * retain $owner: keep it referenced until the rectangle is removed. $data is a pointer, as an
+     * integer (0 for none), handed back to the owner.
+     */
+    public function addToolTipRectOwnerUserData(NSRect $rect, NSObject $owner, int $data): int {}
+
+    public function removeToolTip(int $tag): void {}
+
+    /** @return list<string> */
+    public function registeredDraggedTypes(): array {}
+
+    /** The pasteboard types a drag must carry one of to reach the view. Entries that are not strings are skipped. */
+    public function registerForDraggedTypes(array $newTypes): void {}
+
+    public function unregisterDraggedTypes(): void {}
+
     public function isFlipped(): bool {}
 
     /** @return NSView[] */
