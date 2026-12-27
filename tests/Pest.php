@@ -61,6 +61,19 @@ function pumpUntil(NSApplication $app, callable $until, float $seconds): bool
     return true;
 }
 
+/** A property's value as key-value observing reports it, for one bound with a setter alone. */
+function observedValue(NSObject $object, string $keyPath): mixed
+{
+    $value = null;
+    $observer = new ObjCObserver(function (string $path, NSObject $observed, array $change) use (&$value): void {
+        $value = $change['new'];
+    });
+    $observer->observe($object, $keyPath, ObjCObserver::OPTION_INITIAL | ObjCObserver::OPTION_NEW, 0);
+    $observer->stop($object, $keyPath, 0);
+
+    return $value;
+}
+
 /** macOS signal numbers a kept refusal's probe dies by. */
 const PROBE_SIGTRAP = 5;
 const PROBE_SIGABRT = 6;

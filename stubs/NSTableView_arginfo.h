@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: b05425c39a6630c9715b06c66c785adb5883be92 */
+ * Stub hash: 2fa766504cde73efeb47c11ef1b434690ac10456 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSIndexSet_indexSetWithIndex, 0, 1, IS_STATIC, 0)
 	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
@@ -9,6 +9,14 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSIndexSet_firstIndex, 0, 
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSIndexSet_count arginfo_class_NSIndexSet_firstIndex
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSIndexSet_indexGreaterThanIndex, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, value, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSMutableIndexSet_addIndex, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, value, IS_LONG, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTableColumn_initWithIdentifier, 0, 1, IS_STATIC, 0)
 	ZEND_ARG_TYPE_INFO(0, identifier, IS_STRING, 0)
@@ -87,6 +95,13 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_NSTableView_numberOfRows arginfo_class_NSIndexSet_firstIndex
 
 #define arginfo_class_NSTableView_selectedRow arginfo_class_NSIndexSet_firstIndex
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSTableView_selectedRowIndexes, 0, 0, NSIndexSet, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTableView_setAllowsMultipleSelection, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, allowsMultipleSelection, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTableView_selectRowIndexesByExtendingSelection, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, indexes, NSIndexSet, 0)
@@ -214,6 +229,8 @@ ZEND_END_ARG_INFO()
 ZEND_METHOD(NSIndexSet, indexSetWithIndex);
 ZEND_METHOD(NSIndexSet, firstIndex);
 ZEND_METHOD(NSIndexSet, count);
+ZEND_METHOD(NSIndexSet, indexGreaterThanIndex);
+ZEND_METHOD(NSMutableIndexSet, addIndex);
 ZEND_METHOD(NSTableColumn, initWithIdentifier);
 ZEND_METHOD(NSTableColumn, identifier);
 ZEND_METHOD(NSTableColumn, title);
@@ -238,6 +255,8 @@ ZEND_METHOD(NSTableView, setDelegate);
 ZEND_METHOD(NSTableView, reloadData);
 ZEND_METHOD(NSTableView, numberOfRows);
 ZEND_METHOD(NSTableView, selectedRow);
+ZEND_METHOD(NSTableView, selectedRowIndexes);
+ZEND_METHOD(NSTableView, setAllowsMultipleSelection);
 ZEND_METHOD(NSTableView, selectRowIndexesByExtendingSelection);
 ZEND_METHOD(NSTableView, deselectAll);
 ZEND_METHOD(NSTableView, setAllowsEmptySelection);
@@ -274,6 +293,12 @@ static const zend_function_entry class_NSIndexSet_methods[] = {
 	ZEND_ME(NSIndexSet, indexSetWithIndex, arginfo_class_NSIndexSet_indexSetWithIndex, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSIndexSet, firstIndex, arginfo_class_NSIndexSet_firstIndex, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSIndexSet, count, arginfo_class_NSIndexSet_count, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSIndexSet, indexGreaterThanIndex, arginfo_class_NSIndexSet_indexGreaterThanIndex, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_NSMutableIndexSet_methods[] = {
+	ZEND_ME(NSMutableIndexSet, addIndex, arginfo_class_NSMutableIndexSet_addIndex, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -306,6 +331,8 @@ static const zend_function_entry class_NSTableView_methods[] = {
 	ZEND_ME(NSTableView, reloadData, arginfo_class_NSTableView_reloadData, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTableView, numberOfRows, arginfo_class_NSTableView_numberOfRows, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTableView, selectedRow, arginfo_class_NSTableView_selectedRow, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSTableView, selectedRowIndexes, arginfo_class_NSTableView_selectedRowIndexes, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSTableView, setAllowsMultipleSelection, arginfo_class_NSTableView_setAllowsMultipleSelection, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTableView, selectRowIndexesByExtendingSelection, arginfo_class_NSTableView_selectRowIndexesByExtendingSelection, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTableView, deselectAll, arginfo_class_NSTableView_deselectAll, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTableView, setAllowsEmptySelection, arginfo_class_NSTableView_setAllowsEmptySelection, ZEND_ACC_PUBLIC)
@@ -358,6 +385,16 @@ static zend_class_entry *register_class_NSIndexSet(zend_class_entry *class_entry
 	return class_entry;
 }
 
+static zend_class_entry *register_class_NSMutableIndexSet(zend_class_entry *class_entry_NSIndexSet)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "NSMutableIndexSet", class_NSMutableIndexSet_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSIndexSet, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
 static zend_class_entry *register_class_NSTableColumn(zend_class_entry *class_entry_NSObject)
 {
 	zend_class_entry ce, *class_entry;
@@ -391,6 +428,16 @@ static zend_class_entry *register_class_NSTableHeaderView(zend_class_entry *clas
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "NSTableHeaderView", NULL);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSView, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSTableCellView(zend_class_entry *class_entry_NSView)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "NSTableCellView", NULL);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSView, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

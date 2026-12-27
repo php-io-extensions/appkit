@@ -9,6 +9,22 @@ enum NSSplitViewDividerStyle: int
     case PANE_SPLITTER = 3;
 }
 
+enum NSTabPosition: int
+{
+    case NONE = 0;
+    case TOP = 1;
+    case LEFT = 2;
+    case BOTTOM = 3;
+    case RIGHT = 4;
+}
+
+enum NSTabViewBorderType: int
+{
+    case NONE = 0;
+    case LINE = 1;
+    case BEZEL = 2;
+}
+
 /**
  * Posted by an NSSplitView after it resized its subviews: a divider drag, a window resize, adjustSubviews.
  *
@@ -89,6 +105,11 @@ class NSTabView extends NSView
     public function selectTabViewItemWithIdentifier(string $identifier): void {}
 
     public function selectedTabViewItem(): ?NSTabViewItem {}
+
+    public function setTabPosition(NSTabPosition $tabPosition): void {}
+
+    /** Respected only while the tab position is NSTabPosition::NONE */
+    public function setTabViewBorderType(NSTabViewBorderType $tabViewBorderType): void {}
 
     public function delegate(): ?NSObject {}
 

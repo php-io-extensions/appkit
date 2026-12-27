@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 17fa59ef50905bb321df9fd1da0c1a2618c25a52 */
+ * Stub hash: bb1a38b3bfe8a509da6508b86598745994827529 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSSplitView_isVertical, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -86,6 +86,14 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSTabView_selectedTabViewItem, 0, 0, NSTabViewItem, 1)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTabView_setTabPosition, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, tabPosition, NSTabPosition, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSTabView_setTabViewBorderType, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, tabViewBorderType, NSTabViewBorderType, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSTabView_delegate, 0, 0, NSObject, 1)
 ZEND_END_ARG_INFO()
 
@@ -141,6 +149,8 @@ ZEND_METHOD(NSTabView, numberOfTabViewItems);
 ZEND_METHOD(NSTabView, indexOfTabViewItemWithIdentifier);
 ZEND_METHOD(NSTabView, selectTabViewItemWithIdentifier);
 ZEND_METHOD(NSTabView, selectedTabViewItem);
+ZEND_METHOD(NSTabView, setTabPosition);
+ZEND_METHOD(NSTabView, setTabViewBorderType);
 ZEND_METHOD(NSTabView, delegate);
 ZEND_METHOD(NSTabView, setDelegate);
 ZEND_METHOD(NSTabViewItem, initWithIdentifier);
@@ -180,6 +190,8 @@ static const zend_function_entry class_NSTabView_methods[] = {
 	ZEND_ME(NSTabView, indexOfTabViewItemWithIdentifier, arginfo_class_NSTabView_indexOfTabViewItemWithIdentifier, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTabView, selectTabViewItemWithIdentifier, arginfo_class_NSTabView_selectTabViewItemWithIdentifier, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTabView, selectedTabViewItem, arginfo_class_NSTabView_selectedTabViewItem, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSTabView, setTabPosition, arginfo_class_NSTabView_setTabPosition, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSTabView, setTabViewBorderType, arginfo_class_NSTabView_setTabViewBorderType, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTabView, delegate, arginfo_class_NSTabView_delegate, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSTabView, setDelegate, arginfo_class_NSTabView_setDelegate, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
@@ -216,6 +228,52 @@ static zend_class_entry *register_class_NSSplitViewDividerStyle(void)
 	zval enum_case_PANE_SPLITTER_value;
 	ZVAL_LONG(&enum_case_PANE_SPLITTER_value, 3);
 	zend_enum_add_case_cstr(class_entry, "PANE_SPLITTER", &enum_case_PANE_SPLITTER_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSTabPosition(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("NSTabPosition", IS_LONG, NULL);
+
+	zval enum_case_NONE_value;
+	ZVAL_LONG(&enum_case_NONE_value, 0);
+	zend_enum_add_case_cstr(class_entry, "NONE", &enum_case_NONE_value);
+
+	zval enum_case_TOP_value;
+	ZVAL_LONG(&enum_case_TOP_value, 1);
+	zend_enum_add_case_cstr(class_entry, "TOP", &enum_case_TOP_value);
+
+	zval enum_case_LEFT_value;
+	ZVAL_LONG(&enum_case_LEFT_value, 2);
+	zend_enum_add_case_cstr(class_entry, "LEFT", &enum_case_LEFT_value);
+
+	zval enum_case_BOTTOM_value;
+	ZVAL_LONG(&enum_case_BOTTOM_value, 3);
+	zend_enum_add_case_cstr(class_entry, "BOTTOM", &enum_case_BOTTOM_value);
+
+	zval enum_case_RIGHT_value;
+	ZVAL_LONG(&enum_case_RIGHT_value, 4);
+	zend_enum_add_case_cstr(class_entry, "RIGHT", &enum_case_RIGHT_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSTabViewBorderType(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("NSTabViewBorderType", IS_LONG, NULL);
+
+	zval enum_case_NONE_value;
+	ZVAL_LONG(&enum_case_NONE_value, 0);
+	zend_enum_add_case_cstr(class_entry, "NONE", &enum_case_NONE_value);
+
+	zval enum_case_LINE_value;
+	ZVAL_LONG(&enum_case_LINE_value, 1);
+	zend_enum_add_case_cstr(class_entry, "LINE", &enum_case_LINE_value);
+
+	zval enum_case_BEZEL_value;
+	ZVAL_LONG(&enum_case_BEZEL_value, 2);
+	zend_enum_add_case_cstr(class_entry, "BEZEL", &enum_case_BEZEL_value);
 
 	return class_entry;
 }

@@ -57,6 +57,26 @@ it('makes a checkbox that toggles its state', function (): void {
         ->and(round($box->contentTintColor()->blueComponent(), 2))->toBe(1.0);
 });
 
+it('makes radio buttons that clear each other in one superview and send their action', function (): void {
+    $chosen = [];
+    $target = new ObjCTarget(function (?NSObject $sender) use (&$chosen): void {
+        $chosen[] = $sender->title();
+    });
+    $group = NSView::initWithFrame(new NSRect(0, 0, 100, 60));
+    $left = NSButton::radioButtonWithTitleTargetAction('Left', $target, ObjCTarget::ACTION);
+    $right = NSButton::radioButtonWithTitleTargetAction('Right', $target, ObjCTarget::ACTION);
+    $group->addSubview($left);
+    $group->addSubview($right);
+
+    $left->performClick(null);
+    expect([$left->state(), $right->state()])->toBe([NSControlStateValue::ON, NSControlStateValue::OFF]);
+
+    $right->performClick(null);
+    expect([$left->state(), $right->state()])->toBe([NSControlStateValue::OFF, NSControlStateValue::ON])
+        ->and($chosen)->toBe(['Left', 'Right'])
+        ->and(NSButton::radioButtonWithTitleTargetAction('Alone', null, null)->action())->toBeNull();
+});
+
 it('edits a text field and reads its control values', function (): void {
     $field = NSTextField::textFieldWithString('a');
     $field->setStringValue('b');

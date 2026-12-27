@@ -223,6 +223,7 @@ BOOL_SET(NSSearchField, NSSearchField, setSendsSearchStringImmediately, setSends
 /* NSButton */
 TITLE_TARGET_ACTION(NSButton, NSButton, buttonWithTitleTargetAction, buttonWithTitle)
 TITLE_TARGET_ACTION(NSButton, NSButton, checkboxWithTitleTargetAction, checkboxWithTitle)
+TITLE_TARGET_ACTION(NSButton, NSButton, radioButtonWithTitleTargetAction, radioButtonWithTitle) /* binding:main-thread-nsbutton-radio-button-with-title-target-action */
 ENUM_SET(NSButton, NSButton, setButtonType, setButtonType, appkit_ce_NSButtonType, NSButtonType)
 STR_GET(NSButton, NSButton, title, title)
 STR_SET(NSButton, NSButton, setTitle, setTitle)

@@ -8,12 +8,17 @@
 #include "../stubs/NSSplitView_arginfo.h"
 
 _Static_assert(NSSplitViewDividerStyleThick == 1 && NSSplitViewDividerStyleThin == 2 && NSSplitViewDividerStylePaneSplitter == 3, "NSSplitViewDividerStyle values moved");
+_Static_assert(NSTabPositionNone == 0 && NSTabPositionTop == 1 && NSTabPositionLeft == 2 && NSTabPositionBottom == 3
+	&& NSTabPositionRight == 4, "NSTabPosition values moved");
+_Static_assert(NSTabViewBorderTypeNone == 0 && NSTabViewBorderTypeLine == 1 && NSTabViewBorderTypeBezel == 2, "NSTabViewBorderType values moved");
 
 void appkit_register_NSSplitView(int module_number)
 {
 	register_NSSplitView_symbols(module_number);
 
 	appkit_ce_NSSplitViewDividerStyle = register_class_NSSplitViewDividerStyle();
+	appkit_ce_NSTabPosition = register_class_NSTabPosition();
+	appkit_ce_NSTabViewBorderType = register_class_NSTabViewBorderType();
 
 	APPKIT_MAP(NSSplitView, appkit_ce_NSView);
 	APPKIT_MAP(NSTabView, appkit_ce_NSView);
@@ -111,6 +116,8 @@ ZEND_METHOD(NSTabView, insertTabViewItemAtIndex)
 }
 LONG_GET(NSTabView, NSTabView, numberOfTabViewItems, numberOfTabViewItems)
 OBJ_GET(NSTabView, NSTabView, selectedTabViewItem, selectedTabViewItem)
+ENUM_SET(NSTabView, NSTabView, setTabPosition, setTabPosition, appkit_ce_NSTabPosition, NSTabPosition) /* binding:main-thread-nstabview-set-tab-position */
+ENUM_SET(NSTabView, NSTabView, setTabViewBorderType, setTabViewBorderType, appkit_ce_NSTabViewBorderType, NSTabViewBorderType) /* binding:main-thread-nstabview-set-tab-view-border-type */
 OBJ_GET(NSTabView, NSTabView, delegate, delegate)
 OBJ_SET_OR_NULL(NSTabView, NSTabView, setDelegate, setDelegate, appkit_ce_NSObject, id<NSTabViewDelegate>)
 

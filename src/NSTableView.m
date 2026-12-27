@@ -6,8 +6,10 @@
 void appkit_register_NSTableView(void)
 {
 	APPKIT_MAP(NSIndexSet, appkit_ce_NSObject);
+	APPKIT_MAP(NSMutableIndexSet, appkit_ce_NSIndexSet);
 	APPKIT_MAP(NSTableColumn, appkit_ce_NSObject);
 	APPKIT_MAP(NSTableHeaderView, appkit_ce_NSView);
+	APPKIT_MAP(NSTableCellView, appkit_ce_NSView);
 	APPKIT_MAP(NSTableView, appkit_ce_NSControl);
 	APPKIT_MAP(NSOutlineView, appkit_ce_NSTableView);
 	APPKIT_MAP(NSCell, appkit_ce_NSObject);
@@ -17,6 +19,10 @@ void appkit_register_NSTableView(void)
 ANY_METHOD(NSIndexSet, indexSetWithIndex, PARSE_LONG, appkit_box_objc(return_value, [CALLED indexSetWithIndex:(NSUInteger) v]);)
 ANY_LONG_GET(NSIndexSet, NSIndexSet, firstIndex, firstIndex)
 ANY_LONG_GET(NSIndexSet, NSIndexSet, count, count)
+ANY_METHOD(NSIndexSet, indexGreaterThanIndex, PARSE_LONG, RETURN_LONG((zend_long) [SELF(NSIndexSet) indexGreaterThanIndex:(NSUInteger) v]);)
+
+/* NSMutableIndexSet */
+ANY_LONG_SET(NSMutableIndexSet, NSMutableIndexSet, addIndex, addIndex, NSUInteger)
 
 /* NSTableColumn */
 ANY_METHOD(NSTableColumn, initWithIdentifier, PARSE_STR,
@@ -49,6 +55,8 @@ OBJ_SET_OR_NULL(NSTableView, NSTableView, setDelegate, setDelegate, appkit_ce_NS
 VOID_METHOD(NSTableView, NSTableView, reloadData, reloadData)
 LONG_GET(NSTableView, NSTableView, numberOfRows, numberOfRows)
 LONG_GET(NSTableView, NSTableView, selectedRow, selectedRow)
+OBJ_GET(NSTableView, NSTableView, selectedRowIndexes, selectedRowIndexes) /* binding:main-thread-nstableview-selected-row-indexes */
+BOOL_SET(NSTableView, NSTableView, setAllowsMultipleSelection, setAllowsMultipleSelection) /* binding:main-thread-nstableview-set-allows-multiple-selection */
 ZEND_METHOD(NSTableView, selectRowIndexesByExtendingSelection)
 {
 	zend_object *indexes;

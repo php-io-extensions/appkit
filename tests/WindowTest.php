@@ -128,6 +128,30 @@ it('gives the Core Graphics colour space an AppKit one is backed by', function (
     $window->close();
 });
 
+it('gives a window an appearance of its own, and none again with null', function (): void {
+    $window = newWindow();
+    $application = $this->app->appearance()?->name();
+    $before = $window->appearance();
+
+    $read = [];
+    foreach ([NSAppearanceNameAqua, NSAppearanceNameDarkAqua] as $name) {
+        $window->setAppearance(NSAppearance::appearanceNamed($name));
+        $read[] = [$window->appearance()?->name(), $window->effectiveAppearance()->name()];
+    }
+    $window->setAppearance(null);
+
+    expect($before)->toBeNull()
+        ->and($read)->toBe([
+            [NSAppearanceNameAqua, NSAppearanceNameAqua],
+            [NSAppearanceNameDarkAqua, NSAppearanceNameDarkAqua],
+        ])
+        ->and($window->appearance())->toBeNull()
+        ->and($window->effectiveAppearance())->toBeInstanceOf(NSAppearance::class)
+        ->and($this->app->appearance()?->name())->toBe($application);
+
+    $window->close();
+});
+
 it('switches moved events on and off', function (): void {
     $window = newWindow();
 

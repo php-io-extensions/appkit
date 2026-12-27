@@ -90,4 +90,38 @@ class NSToolbarItem extends NSObject
     public function isBordered(): bool {}
 
     public function setBordered(bool $bordered): void {}
+
+    /** Forwarded to the item's view if it responds, as are the target, action and enabled setters. */
+    public function setImage(?NSImage $image): void {}
+
+    /** Not retained: keep the target alive while it is set. */
+    public function setTarget(?NSObject $target): void {}
+
+    public function setAction(?string $action): void {}
+
+    /**
+     * The toolbar sets it again on an item that autovalidates. AppKit also enables an item as it is first
+     * given an image, target and action: set it after those.
+     */
+    public function setEnabled(bool $enabled): void {}
+
+    public function setAutovalidates(bool $autovalidates): void {}
+
+    public function setToolTip(?string $toolTip): void {}
+
+    /** The item's form in the overflow menu and in a text-only toolbar. */
+    public function setMenuFormRepresentation(?NSMenuItem $menuFormRepresentation): void {}
+}
+
+/**
+ * Made with NSToolbarItem::initWithItemIdentifier().
+ *
+ * @not-serializable
+ */
+class NSMenuToolbarItem extends NSToolbarItem
+{
+    /** Also the item's menu form, unless another is set. */
+    public function setMenu(NSMenu $menu): void {}
+
+    public function setShowsIndicator(bool $showsIndicator): void {}
 }

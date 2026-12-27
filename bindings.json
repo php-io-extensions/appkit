@@ -209,7 +209,13 @@
     "main-thread-nsresponder-mouse-moved": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
     "main-thread-nsresponder-mouse-entered": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
     "main-thread-nsresponder-mouse-exited": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
-    "main-thread-nsresponder-scroll-wheel": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"}
+    "main-thread-nsresponder-scroll-wheel": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsbutton-radio-button-with-title-target-action": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nstabview-set-tab-position": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nstabview-set-tab-view-border-type": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nstableview-set-allows-multiple-selection": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nstableview-selected-row-indexes": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nswindow-set-appearance": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"}
   },
   "typemap": {"UInt8": ["string", "int"], "kern_return_t": ["int"], "CFURLRef": ["NSURL"], "CFAttributedStringRef": ["NSAttributedString"], "CGPoint": ["array"]}
 }

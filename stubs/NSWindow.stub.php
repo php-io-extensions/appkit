@@ -290,6 +290,15 @@ class NSWindow extends NSResponder
 
     public function setBackgroundColor(?NSColor $color): void {}
 
+    /** The window's own appearance; null when it has none and follows the application's. */
+    public function appearance(): ?NSAppearance {}
+
+    /** setAppearance:; null follows the application's again. */
+    public function setAppearance(?NSAppearance $appearance): void {}
+
+    /** The appearance the window is drawn with, its own or the one it follows. */
+    public function effectiveAppearance(): NSAppearance {}
+
     public function hasShadow(): bool {}
 
     public function setHasShadow(bool $hasShadow): void {}

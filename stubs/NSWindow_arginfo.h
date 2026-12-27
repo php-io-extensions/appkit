@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 4ada766b172372d1b3af59bf41b63f26a4e7becd */
+ * Stub hash: 50b0bcb3ab249684ad15891a96167af61bfae584 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSWindow_initWithContentRectStyleMaskBackingDefer, 0, 4, NSWindow, 0)
 	ZEND_ARG_OBJ_INFO(0, contentRect, NSRect, 0)
@@ -230,6 +230,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSWindow_setBackgroundColo
 	ZEND_ARG_OBJ_INFO(0, color, NSColor, 1)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSWindow_appearance, 0, 0, NSAppearance, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSWindow_setAppearance, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, appearance, NSAppearance, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSWindow_effectiveAppearance, 0, 0, NSAppearance, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_NSWindow_hasShadow arginfo_class_NSWindow_isVisible
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSWindow_setHasShadow, 0, 1, IS_VOID, 0)
@@ -367,6 +377,9 @@ ZEND_METHOD(NSWindow, isOpaque);
 ZEND_METHOD(NSWindow, setOpaque);
 ZEND_METHOD(NSWindow, backgroundColor);
 ZEND_METHOD(NSWindow, setBackgroundColor);
+ZEND_METHOD(NSWindow, appearance);
+ZEND_METHOD(NSWindow, setAppearance);
+ZEND_METHOD(NSWindow, effectiveAppearance);
 ZEND_METHOD(NSWindow, hasShadow);
 ZEND_METHOD(NSWindow, setHasShadow);
 ZEND_METHOD(NSWindow, titlebarAppearsTransparent);
@@ -463,6 +476,9 @@ static const zend_function_entry class_NSWindow_methods[] = {
 	ZEND_ME(NSWindow, setOpaque, arginfo_class_NSWindow_setOpaque, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSWindow, backgroundColor, arginfo_class_NSWindow_backgroundColor, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSWindow, setBackgroundColor, arginfo_class_NSWindow_setBackgroundColor, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSWindow, appearance, arginfo_class_NSWindow_appearance, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSWindow, setAppearance, arginfo_class_NSWindow_setAppearance, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSWindow, effectiveAppearance, arginfo_class_NSWindow_effectiveAppearance, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSWindow, hasShadow, arginfo_class_NSWindow_hasShadow, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSWindow, setHasShadow, arginfo_class_NSWindow_setHasShadow, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSWindow, titlebarAppearsTransparent, arginfo_class_NSWindow_titlebarAppearsTransparent, ZEND_ACC_PUBLIC)

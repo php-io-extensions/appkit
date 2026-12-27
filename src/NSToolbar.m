@@ -16,6 +16,7 @@ void appkit_register_NSToolbar(int module_number)
 
 	APPKIT_MAP(NSToolbar, appkit_ce_NSObject);
 	APPKIT_MAP(NSToolbarItem, appkit_ce_NSObject);
+	APPKIT_MAP(NSMenuToolbarItem, appkit_ce_NSToolbarItem);
 }
 
 /* NSToolbar */
@@ -86,3 +87,14 @@ ANY_OBJ_GET(NSToolbarItem, NSToolbarItem, view, view)
 ANY_OBJ_SET_OR_NULL(NSToolbarItem, NSToolbarItem, setView, setView, appkit_ce_NSView, NSView *)
 ANY_BOOL_GET(NSToolbarItem, NSToolbarItem, isBordered, isBordered)
 ANY_BOOL_SET(NSToolbarItem, NSToolbarItem, setBordered, setBordered)
+ANY_OBJ_SET_OR_NULL(NSToolbarItem, NSToolbarItem, setImage, setImage, appkit_ce_NSImage, NSImage *)
+ANY_OBJ_SET_OR_NULL(NSToolbarItem, NSToolbarItem, setTarget, setTarget, appkit_ce_NSObject, id)
+ANY_METHOD(NSToolbarItem, setAction, PARSE_STR_OR_NULL, [SELF(NSToolbarItem) setAction:SELECTOR_OR_NULL(v)];)
+ANY_BOOL_SET(NSToolbarItem, NSToolbarItem, setEnabled, setEnabled)
+ANY_BOOL_SET(NSToolbarItem, NSToolbarItem, setAutovalidates, setAutovalidates)
+ANY_METHOD(NSToolbarItem, setToolTip, PARSE_STR_OR_NULL, [SELF(NSToolbarItem) setToolTip:(v != NULL ? appkit_nsstring(v) : nil)];)
+ANY_OBJ_SET_OR_NULL(NSToolbarItem, NSToolbarItem, setMenuFormRepresentation, setMenuFormRepresentation, appkit_ce_NSMenuItem, NSMenuItem *)
+
+/* NSMenuToolbarItem */
+ANY_OBJ_SET(NSMenuToolbarItem, NSMenuToolbarItem, setMenu, setMenu, appkit_ce_NSMenu, NSMenu *)
+ANY_BOOL_SET(NSMenuToolbarItem, NSMenuToolbarItem, setShowsIndicator, setShowsIndicator)

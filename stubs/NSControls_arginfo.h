@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5a836698620f7f8915c19c86d5920e9aa1465a63 */
+ * Stub hash: c7fb35bf94687877a2ee2cd3f09a0ba7eb4e847f */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_isEnabled, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -232,6 +232,8 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_buttonWithTitleTa
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSButton_checkboxWithTitleTargetAction arginfo_class_NSButton_buttonWithTitleTargetAction
+
+#define arginfo_class_NSButton_radioButtonWithTitleTargetAction arginfo_class_NSButton_buttonWithTitleTargetAction
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_setButtonType, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, type, NSButtonType, 0)
@@ -900,6 +902,7 @@ ZEND_METHOD(NSSearchField, sendsSearchStringImmediately);
 ZEND_METHOD(NSSearchField, setSendsSearchStringImmediately);
 ZEND_METHOD(NSButton, buttonWithTitleTargetAction);
 ZEND_METHOD(NSButton, checkboxWithTitleTargetAction);
+ZEND_METHOD(NSButton, radioButtonWithTitleTargetAction);
 ZEND_METHOD(NSButton, setButtonType);
 ZEND_METHOD(NSButton, title);
 ZEND_METHOD(NSButton, setTitle);
@@ -1180,6 +1183,7 @@ static const zend_function_entry class_NSSearchField_methods[] = {
 static const zend_function_entry class_NSButton_methods[] = {
 	ZEND_ME(NSButton, buttonWithTitleTargetAction, arginfo_class_NSButton_buttonWithTitleTargetAction, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSButton, checkboxWithTitleTargetAction, arginfo_class_NSButton_checkboxWithTitleTargetAction, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSButton, radioButtonWithTitleTargetAction, arginfo_class_NSButton_radioButtonWithTitleTargetAction, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSButton, setButtonType, arginfo_class_NSButton_setButtonType, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, title, arginfo_class_NSButton_title, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, setTitle, arginfo_class_NSButton_setTitle, ZEND_ACC_PUBLIC)

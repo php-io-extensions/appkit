@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 00f1a4dea988719f3b61549b7c3c307dd65831ac */
+ * Stub hash: 9f7a1c699580befc8639a08e145d9cda3e6503c9 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbar_initWithIdentifier, 0, 1, IS_STATIC, 0)
 	ZEND_ARG_TYPE_INFO(0, identifier, IS_STRING, 0)
@@ -76,6 +76,42 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbarItem_setBordered,
 	ZEND_ARG_TYPE_INFO(0, bordered, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbarItem_setImage, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, image, NSImage, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbarItem_setTarget, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, target, NSObject, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbarItem_setAction, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, action, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbarItem_setEnabled, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, enabled, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbarItem_setAutovalidates, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, autovalidates, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbarItem_setToolTip, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, toolTip, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSToolbarItem_setMenuFormRepresentation, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, menuFormRepresentation, NSMenuItem, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSMenuToolbarItem_setMenu, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, menu, NSMenu, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSMenuToolbarItem_setShowsIndicator, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, showsIndicator, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(NSToolbar, initWithIdentifier);
 ZEND_METHOD(NSToolbar, identifier);
 ZEND_METHOD(NSToolbar, delegate);
@@ -98,6 +134,15 @@ ZEND_METHOD(NSToolbarItem, view);
 ZEND_METHOD(NSToolbarItem, setView);
 ZEND_METHOD(NSToolbarItem, isBordered);
 ZEND_METHOD(NSToolbarItem, setBordered);
+ZEND_METHOD(NSToolbarItem, setImage);
+ZEND_METHOD(NSToolbarItem, setTarget);
+ZEND_METHOD(NSToolbarItem, setAction);
+ZEND_METHOD(NSToolbarItem, setEnabled);
+ZEND_METHOD(NSToolbarItem, setAutovalidates);
+ZEND_METHOD(NSToolbarItem, setToolTip);
+ZEND_METHOD(NSToolbarItem, setMenuFormRepresentation);
+ZEND_METHOD(NSMenuToolbarItem, setMenu);
+ZEND_METHOD(NSMenuToolbarItem, setShowsIndicator);
 
 static const zend_function_entry class_NSToolbar_methods[] = {
 	ZEND_ME(NSToolbar, initWithIdentifier, arginfo_class_NSToolbar_initWithIdentifier, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -126,6 +171,19 @@ static const zend_function_entry class_NSToolbarItem_methods[] = {
 	ZEND_ME(NSToolbarItem, setView, arginfo_class_NSToolbarItem_setView, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSToolbarItem, isBordered, arginfo_class_NSToolbarItem_isBordered, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSToolbarItem, setBordered, arginfo_class_NSToolbarItem_setBordered, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSToolbarItem, setImage, arginfo_class_NSToolbarItem_setImage, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSToolbarItem, setTarget, arginfo_class_NSToolbarItem_setTarget, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSToolbarItem, setAction, arginfo_class_NSToolbarItem_setAction, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSToolbarItem, setEnabled, arginfo_class_NSToolbarItem_setEnabled, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSToolbarItem, setAutovalidates, arginfo_class_NSToolbarItem_setAutovalidates, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSToolbarItem, setToolTip, arginfo_class_NSToolbarItem_setToolTip, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSToolbarItem, setMenuFormRepresentation, arginfo_class_NSToolbarItem_setMenuFormRepresentation, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_NSMenuToolbarItem_methods[] = {
+	ZEND_ME(NSMenuToolbarItem, setMenu, arginfo_class_NSMenuToolbarItem_setMenu, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSMenuToolbarItem, setShowsIndicator, arginfo_class_NSMenuToolbarItem_setShowsIndicator, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -201,6 +259,16 @@ static zend_class_entry *register_class_NSToolbarItem(zend_class_entry *class_en
 
 	INIT_CLASS_ENTRY(ce, "NSToolbarItem", class_NSToolbarItem_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSMenuToolbarItem(zend_class_entry *class_entry_NSToolbarItem)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "NSMenuToolbarItem", class_NSMenuToolbarItem_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSToolbarItem, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

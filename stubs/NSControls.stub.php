@@ -353,6 +353,9 @@ class NSButton extends NSControl
 
     public static function checkboxWithTitleTargetAction(string $title, ?NSObject $target, ?string $action): static {}
 
+    /** Radio buttons with one superview and one action clear each other. */
+    public static function radioButtonWithTitleTargetAction(string $title, ?NSObject $target, ?string $action): static {}
+
     public function setButtonType(NSButtonType $type): void {}
 
     public function title(): string {}

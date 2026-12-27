@@ -190,3 +190,66 @@ it('fills a window toolbar from its delegate, items holding a segmented control'
     $window->setToolbar(null);
     $toolbar->setDelegate(null);
 });
+
+it('hands a toolbar item\'s image, target, action and enabled state on to the view it holds', function (): void {
+    $hits = 0;
+    $target = new ObjCTarget(function () use (&$hits): void {
+        $hits++;
+    });
+    $image = NSImage::imageWithSystemSymbolNameAccessibilityDescription('folder', null);
+    $button = NSButton::buttonWithTitleTargetAction('Open', null, null);
+    $item = NSToolbarItem::initWithItemIdentifier('open');
+    $item->setView($button);
+
+    $item->setImage($image);
+    $item->setTarget($target);
+    $item->setAction(ObjCTarget::ACTION);
+    $item->setEnabled(false);
+    expect($button->image())->toBe($image)
+        ->and($button->target())->toBe($target)
+        ->and($button->action())->toBe('action:')
+        ->and($button->isEnabled())->toBeFalse();
+
+    $item->setEnabled(true);
+    $button->performClick(null);
+    expect($hits)->toBe(1);
+
+    $item->setImage(null);
+    $item->setTarget(null);
+    $item->setAction(null);
+    expect($button->image())->toBeNull()
+        ->and($button->target())->toBeNull()
+        ->and($button->action())->toBeNull();
+});
+
+it('keeps a toolbar item\'s validation, enabled state, tool tip and menu form', function (): void {
+    $item = NSToolbarItem::initWithItemIdentifier('open');
+    $form = NSMenuItem::initWithTitleActionKeyEquivalent('Open', null, '');
+    expect(observedValue($item, 'autovalidates'))->toBeTrue();
+
+    $item->setAutovalidates(false);
+    $item->setEnabled(false);
+    $item->setToolTip('Open a folder');
+    $item->setMenuFormRepresentation($form);
+    expect(observedValue($item, 'autovalidates'))->toBeFalse()
+        ->and(observedValue($item, 'enabled'))->toBeFalse()
+        ->and(observedValue($item, 'toolTip'))->toBe('Open a folder')
+        ->and(observedValue($item, 'menuFormRepresentation'))->toBe($form);
+
+    $item->setToolTip(null);
+    expect(observedValue($item, 'toolTip'))->toBeNull();
+});
+
+it('makes a menu toolbar item holding a menu, its indicator shown until switched off', function (): void {
+    $item = NSMenuToolbarItem::initWithItemIdentifier('filters');
+    $menu = NSMenu::initWithTitle('Filters');
+
+    expect($item)->toBeInstanceOf(NSMenuToolbarItem::class)
+        ->and($item->itemIdentifier())->toBe('filters')
+        ->and(observedValue($item, 'showsIndicator'))->toBeTrue();
+
+    $item->setMenu($menu);
+    $item->setShowsIndicator(false);
+    expect(observedValue($item, 'menu'))->toBe($menu)
+        ->and(observedValue($item, 'showsIndicator'))->toBeFalse();
+});

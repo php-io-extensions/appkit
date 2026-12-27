@@ -13,6 +13,19 @@ class NSIndexSet extends NSObject
     public function firstIndex(): int {}
 
     public function count(): int {}
+
+    /** NSNotFound when the set holds none greater */
+    public function indexGreaterThanIndex(int $value): int {}
+}
+
+/**
+ * Made with NSIndexSet::indexSetWithIndex().
+ *
+ * @not-serializable
+ */
+class NSMutableIndexSet extends NSIndexSet
+{
+    public function addIndex(int $value): void {}
 }
 
 /**
@@ -46,6 +59,15 @@ class NSTableColumn extends NSObject
  * @not-serializable
  */
 class NSTableHeaderView extends NSView
+{
+}
+
+/**
+ * Made with NSView::initWithFrame(). Hands the row's background style on to the controls it holds.
+ *
+ * @not-serializable
+ */
+class NSTableCellView extends NSView
 {
 }
 
@@ -106,6 +128,11 @@ class NSTableView extends NSControl
 
     /** -1 when nothing is selected */
     public function selectedRow(): int {}
+
+    public function selectedRowIndexes(): NSIndexSet {}
+
+    /** What a person may select; selectRowIndexesByExtendingSelection() selects several rows either way. */
+    public function setAllowsMultipleSelection(bool $allowsMultipleSelection): void {}
 
     public function selectRowIndexesByExtendingSelection(NSIndexSet $indexes, bool $extend): void {}
 

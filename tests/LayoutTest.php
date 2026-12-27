@@ -527,6 +527,29 @@ it('holds tab view items by identifier, labels them and selects them', function 
     $tabs->setDelegate(null);
 });
 
+it('gives a tab view\'s page the whole view once it has no tabs and no border', function (): void {
+    $tabs = NSTabView::initWithFrame(new NSRect(0, 0, 300, 200));
+    $page = NSView::initWithFrame(new NSRect(0, 0, 10, 10));
+    $item = NSTabViewItem::initWithIdentifier('one');
+    $item->setView($page);
+    $tabs->addTabViewItem($item);
+
+    expect(observedValue($tabs, 'tabPosition'))->toBe(NSTabPosition::TOP->value)
+        ->and(observedValue($tabs, 'tabViewBorderType'))->toBe(NSTabViewBorderType::BEZEL->value)
+        ->and($page->frame()->height)->toBeLessThan(200.0);
+
+    $tabs->setTabPosition(NSTabPosition::NONE);
+    $tabs->setTabViewBorderType(NSTabViewBorderType::NONE);
+    $frame = $page->frame();
+    expect(observedValue($tabs, 'tabPosition'))->toBe(NSTabPosition::NONE->value)
+        ->and(observedValue($tabs, 'tabViewBorderType'))->toBe(NSTabViewBorderType::NONE->value)
+        ->and([$frame->x, $frame->y, $frame->width, $frame->height])->toBe([0.0, 0.0, 300.0, 200.0]);
+
+    $tabs->setTabPosition(NSTabPosition::LEFT);
+    expect(observedValue($tabs, 'tabPosition'))->toBe(NSTabPosition::LEFT->value)
+        ->and($page->frame()->width)->toBeLessThan(300.0);
+});
+
 it('runs a local event monitor on dispatched events until it is removed', function (): void {
     $seen = 0;
     $monitor = NSEvent::addLocalMonitorForEventsMatchingMaskHandler(NSEventMask::APPLICATION_DEFINED, function (NSEvent $event) use (&$seen): ?NSEvent {

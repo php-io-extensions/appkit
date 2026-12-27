@@ -60,6 +60,81 @@ it('builds an index set from one index', function (): void {
         ->and($set->count())->toBe(1);
 });
 
+it('adds indexes to a mutable set and walks them in order', function (): void {
+    $set = NSMutableIndexSet::indexSetWithIndex(7);
+    foreach ([2, 5, 2] as $index) {
+        $set->addIndex($index);
+    }
+
+    $walked = [];
+    for ($index = $set->firstIndex(); $index !== PHP_INT_MAX; $index = $set->indexGreaterThanIndex($index)) {
+        $walked[] = $index;
+    }
+
+    expect($set)->toBeInstanceOf(NSMutableIndexSet::class)
+        ->and($walked)->toBe([2, 5, 7])
+        ->and($set->count())->toBe(3)
+        ->and(NSIndexSet::indexSetWithIndex(3)->indexGreaterThanIndex(3))->toBe(PHP_INT_MAX)
+        ->and(fn () => $set->addIndex(PHP_INT_MAX))->toThrow(AppKitException::class, 'NSRangeException');
+});
+
+it('selects several rows with one index set and one notification, and reads them back', function (): void {
+    $source = new ObjCDelegate('NSTableViewDataSource');
+    $source->on('numberOfRowsInTableView:', fn () => 5);
+    $changes = 0;
+    $delegate = new ObjCDelegate('NSTableViewDelegate');
+    $delegate->on('tableViewSelectionDidChange:', function () use (&$changes): void {
+        $changes++;
+    });
+    $table = NSTableView::initWithFrame(new NSRect(0, 0, 200, 100));
+    $table->addTableColumn(NSTableColumn::initWithIdentifier('v'));
+    $table->setDataSource($source);
+    $table->setDelegate($delegate);
+    $table->reloadData();
+
+    expect(observedValue($table, 'allowsMultipleSelection'))->toBeFalse()
+        ->and($table->selectedRowIndexes()->count())->toBe(0);
+
+    $table->setAllowsMultipleSelection(true);
+    $rows = NSMutableIndexSet::indexSetWithIndex(1);
+    $rows->addIndex(3);
+    $table->selectRowIndexesByExtendingSelection($rows, false);
+    $selected = $table->selectedRowIndexes();
+
+    expect(observedValue($table, 'allowsMultipleSelection'))->toBeTrue()
+        ->and($selected)->toBeInstanceOf(NSIndexSet::class)
+        ->and($selected->count())->toBe(2)
+        ->and($selected->firstIndex())->toBe(1)
+        ->and($selected->indexGreaterThanIndex(1))->toBe(3)
+        ->and($changes)->toBe(1);
+
+    $table->deselectAll(null);
+    expect($table->selectedRowIndexes()->count())->toBe(0)
+        ->and($selected->count())->toBe(2);
+});
+
+it('shows the table cell view a delegate builds for a row', function (): void {
+    $source = new ObjCDelegate('NSTableViewDataSource');
+    $source->on('numberOfRowsInTableView:', fn () => 2);
+    $delegate = new ObjCDelegate('NSTableViewDelegate');
+    $delegate->on('tableView:viewForTableColumn:row:', function (NSObject $table, ?NSTableColumn $column, int $row): NSTableCellView {
+        $cell = NSTableCellView::initWithFrame(new NSRect(0, 0, 100, 20));
+        $cell->addSubview(NSTextField::labelWithString("row {$row}"));
+
+        return $cell;
+    });
+    $table = NSTableView::initWithFrame(new NSRect(0, 0, 200, 100));
+    $table->addTableColumn(NSTableColumn::initWithIdentifier('v'));
+    $table->setDataSource($source);
+    $table->setDelegate($delegate);
+    $table->reloadData();
+    $cell = $table->viewAtColumnRowMakeIfNecessary(0, 1, true);
+
+    expect($cell)->toBeInstanceOf(NSTableCellView::class)
+        ->and($cell->className())->toBe('NSTableCellView')
+        ->and($cell->subviews()[0]->stringValue())->toBe('row 1');
+});
+
 it('hands PHP strings and numbers back to AppKit when the table draws', function (): void {
     $served = [];
     $source = new ObjCDelegate('NSTableViewDataSource');
