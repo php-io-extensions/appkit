@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 6afa4458ea918a77b3aa3b95fd0743a7f84c8641 */
+ * Stub hash: 00c184d18c5040fbbec4a478f179da7260f0357c */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_NSObject___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
@@ -66,6 +66,15 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSURL_absoluteString arginfo_class_NSString_UTF8String
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSFileManager_defaultManager, 0, 0, NSFileManager, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSFileManager_trashItemAtURLResultingItemURLError, 0, 3, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, url, NSURL, 0)
+	ZEND_ARG_OBJ_INFO(1, outResultingURL, NSURL, 1)
+	ZEND_ARG_OBJ_INFO(1, error, NSError, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(NSObject, __construct);
 ZEND_METHOD(NSObject, className);
 ZEND_METHOD(NSObject, isKindOfClass);
@@ -86,6 +95,8 @@ ZEND_METHOD(NSURL, fileURLWithPath);
 ZEND_METHOD(NSURL, path);
 ZEND_METHOD(NSURL, URLWithString);
 ZEND_METHOD(NSURL, absoluteString);
+ZEND_METHOD(NSFileManager, defaultManager);
+ZEND_METHOD(NSFileManager, trashItemAtURLResultingItemURLError);
 
 static const zend_function_entry class_NSObject_methods[] = {
 	ZEND_ME(NSObject, __construct, arginfo_class_NSObject___construct, ZEND_ACC_PRIVATE)
@@ -120,6 +131,12 @@ static const zend_function_entry class_NSURL_methods[] = {
 	ZEND_ME(NSURL, path, arginfo_class_NSURL_path, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSURL, URLWithString, arginfo_class_NSURL_URLWithString, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(NSURL, absoluteString, arginfo_class_NSURL_absoluteString, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_NSFileManager_methods[] = {
+	ZEND_ME(NSFileManager, defaultManager, arginfo_class_NSFileManager_defaultManager, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(NSFileManager, trashItemAtURLResultingItemURLError, arginfo_class_NSFileManager_trashItemAtURLResultingItemURLError, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -158,6 +175,16 @@ static zend_class_entry *register_class_NSURL(zend_class_entry *class_entry_NSOb
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "NSURL", class_NSURL_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_NSFileManager(zend_class_entry *class_entry_NSObject)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "NSFileManager", class_NSFileManager_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

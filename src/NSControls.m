@@ -955,6 +955,8 @@ BOOL_GET(NSScrollView, NSScrollView, hasVerticalScroller, hasVerticalScroller)
 BOOL_SET(NSScrollView, NSScrollView, setHasVerticalScroller, setHasVerticalScroller)
 BOOL_GET(NSScrollView, NSScrollView, hasHorizontalScroller, hasHorizontalScroller)
 BOOL_SET(NSScrollView, NSScrollView, setHasHorizontalScroller, setHasHorizontalScroller)
+BOOL_GET(NSScrollView, NSScrollView, autohidesScrollers, autohidesScrollers) /* binding:main-thread-nsscrollview-autohides-scrollers */
+BOOL_SET(NSScrollView, NSScrollView, setAutohidesScrollers, setAutohidesScrollers) /* binding:main-thread-nsscrollview-set-autohides-scrollers */
 BOOL_GET(NSScrollView, NSScrollView, drawsBackground, drawsBackground)
 BOOL_SET(NSScrollView, NSScrollView, setDrawsBackground, setDrawsBackground)
 SIZE_GET(NSScrollView, NSScrollView, contentSize, contentSize)

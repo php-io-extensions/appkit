@@ -963,6 +963,10 @@ class NSScrollView extends NSView
 
     public function setHasHorizontalScroller(bool $has): void {}
 
+    public function autohidesScrollers(): bool {}
+
+    public function setAutohidesScrollers(bool $autohidesScrollers): void {}
+
     public function drawsBackground(): bool {}
 
     public function setDrawsBackground(bool $draws): void {}

@@ -215,7 +215,9 @@
     "main-thread-nstabview-set-tab-view-border-type": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
     "main-thread-nstableview-set-allows-multiple-selection": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
     "main-thread-nstableview-selected-row-indexes": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
-    "main-thread-nswindow-set-appearance": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"}
+    "main-thread-nswindow-set-appearance": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsscrollview-autohides-scrollers": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"},
+    "main-thread-nsscrollview-set-autohides-scrollers": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/MainThreadTest.php"}
   },
   "typemap": {"UInt8": ["string", "int"], "kern_return_t": ["int"], "CFURLRef": ["NSURL"], "CFAttributedStringRef": ["NSAttributedString"], "CGPoint": ["array"]}
 }

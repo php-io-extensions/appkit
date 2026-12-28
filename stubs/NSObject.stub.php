@@ -77,3 +77,17 @@ class NSURL extends NSObject
 
     public function absoluteString(): ?string {}
 }
+
+/**
+ * @not-serializable
+ */
+class NSFileManager extends NSObject
+{
+    public static function defaultManager(): NSFileManager {}
+
+    /**
+     * @param NSURL|null $outResultingURL where the item is in the trash; null when it is not there
+     * @param NSError|null $error why, when false is returned; null otherwise
+     */
+    public function trashItemAtURLResultingItemURLError(NSURL $url, ?NSURL &$outResultingURL, ?NSError &$error): bool {}
+}

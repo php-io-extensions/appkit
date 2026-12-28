@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: c7fb35bf94687877a2ee2cd3f09a0ba7eb4e847f */
+ * Stub hash: 7b7b35fdd51fa33fc523437e9e0f01e53cb49b9f */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_isEnabled, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -693,6 +693,12 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_NSScrollView_setHasHorizontalScroller arginfo_class_NSScrollView_setHasVerticalScroller
 
+#define arginfo_class_NSScrollView_autohidesScrollers arginfo_class_NSControl_isEnabled
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSScrollView_setAutohidesScrollers, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, autohidesScrollers, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_NSScrollView_drawsBackground arginfo_class_NSControl_isEnabled
 
 #define arginfo_class_NSScrollView_setDrawsBackground arginfo_class_NSTextField_setDrawsBackground
@@ -1047,6 +1053,8 @@ ZEND_METHOD(NSScrollView, hasVerticalScroller);
 ZEND_METHOD(NSScrollView, setHasVerticalScroller);
 ZEND_METHOD(NSScrollView, hasHorizontalScroller);
 ZEND_METHOD(NSScrollView, setHasHorizontalScroller);
+ZEND_METHOD(NSScrollView, autohidesScrollers);
+ZEND_METHOD(NSScrollView, setAutohidesScrollers);
 ZEND_METHOD(NSScrollView, drawsBackground);
 ZEND_METHOD(NSScrollView, setDrawsBackground);
 ZEND_METHOD(NSScrollView, contentSize);
@@ -1412,6 +1420,8 @@ static const zend_function_entry class_NSScrollView_methods[] = {
 	ZEND_ME(NSScrollView, setHasVerticalScroller, arginfo_class_NSScrollView_setHasVerticalScroller, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, hasHorizontalScroller, arginfo_class_NSScrollView_hasHorizontalScroller, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, setHasHorizontalScroller, arginfo_class_NSScrollView_setHasHorizontalScroller, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSScrollView, autohidesScrollers, arginfo_class_NSScrollView_autohidesScrollers, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSScrollView, setAutohidesScrollers, arginfo_class_NSScrollView_setAutohidesScrollers, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, drawsBackground, arginfo_class_NSScrollView_drawsBackground, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, setDrawsBackground, arginfo_class_NSScrollView_setDrawsBackground, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSScrollView, contentSize, arginfo_class_NSScrollView_contentSize, ZEND_ACC_PUBLIC)

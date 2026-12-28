@@ -274,8 +274,12 @@ it('scrolls a text view', function (): void {
     $scroll->setHasVerticalScroller(true);
     $scroll->setHasHorizontalScroller(false);
     $scroll->setDrawsBackground(false);
+    $autohidesAtFirst = $scroll->autohidesScrollers();
+    $scroll->setAutohidesScrollers(true);
 
-    expect($text)->toBeInstanceOf(NSTextView::class)
+    expect($autohidesAtFirst)->toBeFalse()
+        ->and($scroll->autohidesScrollers())->toBeTrue()
+        ->and($text)->toBeInstanceOf(NSTextView::class)
         ->and($text->string())->toBe('hello')
         ->and($text->isEditable())->toBeFalse()
         ->and($text->font()->pointSize())->toBe(14.0)

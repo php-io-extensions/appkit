@@ -108,6 +108,7 @@ extern zend_class_entry *appkit_ce_NSNotificationCenter;
 extern zend_class_entry *appkit_ce_NSOperationQueue;
 extern zend_class_entry *appkit_ce_NSCell;
 extern zend_class_entry *appkit_ce_NSURL;
+extern zend_class_entry *appkit_ce_NSFileManager;
 extern zend_class_entry *appkit_ce_NSURLRequest;
 extern zend_class_entry *appkit_ce_WKNavigation;
 extern zend_class_entry *appkit_ce_WKWebViewConfiguration;

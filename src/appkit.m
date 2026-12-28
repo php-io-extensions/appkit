@@ -67,6 +67,7 @@ zend_class_entry *appkit_ce_NSNotificationCenter;
 zend_class_entry *appkit_ce_NSOperationQueue;
 zend_class_entry *appkit_ce_NSCell;
 zend_class_entry *appkit_ce_NSURL;
+zend_class_entry *appkit_ce_NSFileManager;
 zend_class_entry *appkit_ce_NSURLRequest;
 zend_class_entry *appkit_ce_WKNavigation;
 zend_class_entry *appkit_ce_WKWebViewConfiguration;

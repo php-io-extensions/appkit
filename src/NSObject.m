@@ -19,6 +19,7 @@ void appkit_register_NSObject(void)
 	appkit_object_setup(appkit_ce_NSNumber);
 	appkit_map_objc_class("NSNumber", appkit_ce_NSNumber);
 	APPKIT_MAP(NSURL, appkit_ce_NSObject);
+	APPKIT_MAP(NSFileManager, appkit_ce_NSObject);
 }
 
 ZEND_METHOD(NSString, stringWithString)
@@ -114,6 +115,34 @@ ANY_METHOD(NSURL, fileURLWithPath, PARSE_STR, appkit_box_objc(return_value, [NSU
 ANY_STR_GET_OR_NULL(NSURL, NSURL, path, path)
 ANY_METHOD(NSURL, URLWithString, PARSE_STR, appkit_box_objc(return_value, [NSURL URLWithString:appkit_nsstring(v)]);)
 ANY_STR_GET_OR_NULL(NSURL, NSURL, absoluteString, absoluteString)
+
+/* NSFileManager */
+ANY_METHOD(NSFileManager, defaultManager, PARSE_NONE, appkit_box_objc(return_value, [NSFileManager defaultManager]);)
+
+ZEND_METHOD(NSFileManager, trashItemAtURLResultingItemURLError)
+{
+	zend_object *url;
+	zval *resulting_ref, *error_ref;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(url, appkit_ce_NSURL)
+		Z_PARAM_ZVAL(resulting_ref)
+		Z_PARAM_ZVAL(error_ref)
+	ZEND_PARSE_PARAMETERS_END();
+
+	APPKIT_BEGIN
+	NSURL *resulting = nil;
+	NSError *error = nil;
+	BOOL trashed = [SELF(NSFileManager) trashItemAtURL:(NSURL *) APPKIT_ID(url) resultingItemURL:&resulting error:&error];
+	zval boxed_resulting, boxed_error;
+
+	appkit_box_objc(&boxed_resulting, resulting);
+	ZEND_TRY_ASSIGN_REF_TMP(resulting_ref, &boxed_resulting);
+	appkit_box_objc(&boxed_error, error);
+	ZEND_TRY_ASSIGN_REF_TMP(error_ref, &boxed_error);
+	RETURN_BOOL(trashed);
+	APPKIT_END
+}
 
 void appkit_register_NSResponder(void)
 {
