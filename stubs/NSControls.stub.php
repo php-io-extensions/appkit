@@ -378,6 +378,9 @@ class NSButton extends NSControl
 
     public function setKeyEquivalent(string $keyEquivalent): void {}
 
+    /** Marks a button whose action loses something. AppKit decides how it shows that. */
+    public function setHasDestructiveAction(bool $hasDestructiveAction): void {}
+
     public function image(): ?NSImage {}
 
     public function setImage(?NSImage $image): void {}

@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+* **0.12.5** `PHP_APPKIT_VERSION` is 0.12.5. **The user's region** ([surface](/api/surface.md)): `NSLocale` with `currentLocale()`, `localeWithLocaleIdentifier()` and `localeIdentifier()`, and `NSDateFormatter::dateFormatFromTemplateOptionsLocale()`, 1:1 in `src/NSLocale.m` and `src/NSDateFormatter.m`, with no main-thread gate and no refusal: neither is a UI class. Measured on macOS 15.4 with an `en_US` region: `yMMMdjms` gives `MMM d, y 'at' h:mm:ss a`. Test: LocaleTest. **A button that loses something** ([surface](/api/surface.md)): `NSButton::setHasDestructiveAction()`, 1:1 in `src/NSControls.m`, with its own main-thread site.
+
 * **0.12.4** `PHP_APPKIT_VERSION` is 0.12.4: `NSFileManager`'s trash and `NSScrollView`'s `autohidesScrollers`.
 
 ## 2026-12-27

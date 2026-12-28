@@ -229,6 +229,8 @@ zend_class_entry *appkit_ce_CADisplayLink;
 zend_class_entry *appkit_ce_NSRunLoop;
 zend_class_entry *appkit_ce_NSActivityOptions;
 zend_class_entry *appkit_ce_NSProcessInfo;
+zend_class_entry *appkit_ce_NSLocale;
+zend_class_entry *appkit_ce_NSDateFormatter;
 zend_class_entry *appkit_ce_IOPMAssertion;
 zend_class_entry *appkit_ce_NSOpenGLContextParameter;
 zend_class_entry *appkit_ce_ObjCDrawView;
@@ -317,6 +319,8 @@ PHP_MINIT_FUNCTION(appkit)
 	appkit_register_CADisplayLink();
 	appkit_register_NSRunLoop();
 	appkit_register_NSProcessInfo();
+	appkit_register_NSLocale();
+	appkit_register_NSDateFormatter();
 	appkit_register_IOPMLib(module_number);
 	appkit_register_NSMenu();
 	appkit_register_ObjCGlue();

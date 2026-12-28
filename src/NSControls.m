@@ -234,6 +234,7 @@ ENUM_SET(NSButton, NSButton, setState, setState, appkit_ce_NSControlStateValue, 
 OBJ_GET(NSButton, NSButton, contentTintColor, contentTintColor)
 STR_GET(NSButton, NSButton, keyEquivalent, keyEquivalent) /* binding:main-thread-nsbutton-key-equivalent */
 STR_SET(NSButton, NSButton, setKeyEquivalent, setKeyEquivalent) /* binding:main-thread-nsbutton-set-key-equivalent */
+BOOL_SET(NSButton, NSButton, setHasDestructiveAction, setHasDestructiveAction) /* binding:main-thread-nsbutton-set-has-destructive-action */
 OBJ_GET(NSButton, NSButton, image, image) /* binding:main-thread-nsbutton-image */
 OBJ_SET_OR_NULL(NSButton, NSButton, setImage, setImage, appkit_ce_NSImage, NSImage *) /* binding:main-thread-nsbutton-set-image */
 ENUM_GET(NSButton, NSButton, imagePosition, imagePosition, appkit_ce_NSCellImagePosition, false) /* binding:main-thread-nsbutton-image-position */

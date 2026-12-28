@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 7b7b35fdd51fa33fc523437e9e0f01e53cb49b9f */
+ * Stub hash: 96db8cbfff15ccb21641ca29a05a366a3b48c1dd */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSControl_isEnabled, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -266,6 +266,10 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_setKeyEquivalent, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, keyEquivalent, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_NSButton_setHasDestructiveAction, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, hasDestructiveAction, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_NSButton_image, 0, 0, NSImage, 1)
@@ -920,6 +924,7 @@ ZEND_METHOD(NSButton, contentTintColor);
 ZEND_METHOD(NSButton, setContentTintColor);
 ZEND_METHOD(NSButton, keyEquivalent);
 ZEND_METHOD(NSButton, setKeyEquivalent);
+ZEND_METHOD(NSButton, setHasDestructiveAction);
 ZEND_METHOD(NSButton, image);
 ZEND_METHOD(NSButton, setImage);
 ZEND_METHOD(NSButton, imagePosition);
@@ -1203,6 +1208,7 @@ static const zend_function_entry class_NSButton_methods[] = {
 	ZEND_ME(NSButton, setContentTintColor, arginfo_class_NSButton_setContentTintColor, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, keyEquivalent, arginfo_class_NSButton_keyEquivalent, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, setKeyEquivalent, arginfo_class_NSButton_setKeyEquivalent, ZEND_ACC_PUBLIC)
+	ZEND_ME(NSButton, setHasDestructiveAction, arginfo_class_NSButton_setHasDestructiveAction, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, image, arginfo_class_NSButton_image, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, setImage, arginfo_class_NSButton_setImage, ZEND_ACC_PUBLIC)
 	ZEND_ME(NSButton, imagePosition, arginfo_class_NSButton_imagePosition, ZEND_ACC_PUBLIC)
