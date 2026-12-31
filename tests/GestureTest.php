@@ -17,11 +17,14 @@ beforeEach(function (): void {
     $this->app = NSApplication::sharedApplication();
     $this->app->setActivationPolicy(NSApplicationActivationPolicy::REGULAR);
     $this->window = newWindow(300, 200);
+    // AppKit scales a click's location by the window's opening animation, and animates none at this level.
+    $this->window->setLevel(NSScreenSaverWindowLevel);
     $this->view = NSView::initWithFrame(new NSRect(0.0, 0.0, 300.0, 200.0));
     $this->window->setContentView($this->view);
     $this->window->makeKeyAndOrderFront(null);
     $this->app->activateIgnoringOtherApps(true);
-    pumpQueued($this->app);
+    // macOS 26 drops a press on a window that is not on screen yet: AppKit says when it is.
+    pumpUntil($this->app, fn (): bool => ($this->window->occlusionState() & NSWindowOcclusionState::VISIBLE->value) !== 0);
 });
 
 afterEach(function (): void {

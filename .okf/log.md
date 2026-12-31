@@ -2,7 +2,7 @@
 
 ## 2026-12-31
 
-* **0.12.6** `PHP_APPKIT_VERSION` is 0.12.6. No binding changed. **No test passes or fails by a clock**: `pumpUntil()` waits for its condition and has no limit, and `pumpFor()` is gone; `pumpQueued()` dispatches what is queued, up to an event of its own. A thing that must not happen is checked against one that does (a second display link, timer or view). A page WebKit cannot load fails its test with WebKit's error.
+* **0.12.6** `PHP_APPKIT_VERSION` is 0.12.6. No binding changed. **No test passes or fails by a clock**: `pumpUntil()` waits for its condition and has no limit, and `pumpFor()` is gone; `pumpQueued()` dispatches what is queued, up to an event of its own. A thing that must not happen is checked against one that does (a second display link, timer or view). A page WebKit cannot load fails its test with WebKit's error. **ScrollerTest** proves the bindings: a press handed to `sendEvent()` with its release at the head of the queue has acted when the call returns, so target, action, sender, `hitPart()` and the value are read with no wait; each `NSScroller` binding it covers, broken in a copy, fails it. **GestureTest**'s window is at `NSScreenSaverWindowLevel`: macOS 26 scales a click's location by a window's opening animation (119.49 for 120 while it runs), and animates none at that level.
 
 ## 2026-12-28
 
