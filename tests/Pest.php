@@ -34,31 +34,50 @@ function newWindow(int $width = 320, int $height = 200): NSWindow
     return $window;
 }
 
-/** Dispatch whatever AppKit has queued for up to $seconds. */
-function pumpFor(NSApplication $app, float $seconds): void
+/** Dispatch every event queued before this call: an event of its own goes last, and its arrival ends the wait. */
+function pumpQueued(NSApplication $app): void
 {
-    $until = microtime(true) + $seconds;
-    while (microtime(true) < $until) {
+    static $marker = 0;
+    $marker++;
+    $app->postEventAtStart(applicationDefined(0x6D61726B, $marker), false);
+    do {
+        $event = $app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::ANY, NSDate::distantFuture(), NSDefaultRunLoopMode, true);
+        $last = $event?->type() === NSEventType::APPLICATION_DEFINED && $event->data1() === 0x6D61726B && $event->data2() === $marker;
+        if ($event && ! $last) {
+            $app->sendEvent($event);
+        }
+    } while (! $last);
+}
+
+/**
+ * Dispatch AppKit events until $until() holds. No clock ends the wait: how fast the machine is decides
+ * nothing. The interval is how often $until() is asked while no event arrives.
+ */
+function pumpUntil(NSApplication $app, callable $until): void
+{
+    while (! $until()) {
         if ($event = $app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::ANY, NSDate::dateWithTimeIntervalSinceNow(0.01), NSDefaultRunLoopMode, true)) {
             $app->sendEvent($event);
         }
     }
 }
 
-/** Dispatch AppKit events until $until() holds or $seconds pass; true when it held. */
-function pumpUntil(NSApplication $app, callable $until, float $seconds): bool
+/**
+ * Dispatch until the first responder's input context is active, which AppKit does in a later run-loop
+ * pass: before it, interpretKeyEvents: inserts nothing. An "a" is typed until one arrives.
+ */
+function pumpUntilInput(NSApplication $app, ObjCFocusView $view): void
 {
-    $limit = microtime(true) + $seconds;
-    while (! $until()) {
-        if (microtime(true) >= $limit) {
-            return false;
-        }
-        if ($event = $app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::ANY, NSDate::dateWithTimeIntervalSinceNow(0.01), NSDefaultRunLoopMode, true)) {
-            $app->sendEvent($event);
-        }
-    }
+    $arrived = false;
+    $view->on('insertText:replacementRange:', function () use (&$arrived): bool {
+        return $arrived = true;
+    });
+    pumpUntil($app, function () use ($view, &$arrived): bool {
+        $view->interpretKeyEvents([NSEvent::eventWithCGEvent(CGEvent::createKeyboardEvent(null, 0, true))]);
 
-    return true;
+        return $arrived;
+    });
+    $view->off('insertText:replacementRange:');
 }
 
 /** A property's value as key-value observing reports it, for one bound with a setter alone. */
@@ -127,14 +146,18 @@ function probeRun(string $code, ?string $siteOff, bool $gmalloc = false, bool $p
         $w->setReleasedWhenClosed(false);
         return $w;
     }
-    function pump(float $seconds): void {
+    /** Dispatches every event queued before this call: an event of its own goes last and ends the wait. */
+    function pump(): void {
         $app = NSApplication::sharedApplication();
-        $until = microtime(true) + $seconds;
-        while (microtime(true) < $until) {
-            if ($e = $app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::ANY, NSDate::dateWithTimeIntervalSinceNow(0.01), NSDefaultRunLoopMode, true)) {
+        $app->postEventAtStart(NSEvent::otherEventWithTypeLocationModifierFlagsTimestampWindowNumberContextSubtypeData1Data2(
+            NSEventType::APPLICATION_DEFINED, new NSPoint(0.0, 0.0), 0, 0.0, 0, null, 0, 0x6D61726B, 0), false);
+        do {
+            $e = $app->nextEventMatchingMaskUntilDateInModeDequeue(NSEventMask::ANY, NSDate::distantFuture(), NSDefaultRunLoopMode, true);
+            $last = $e?->type() === NSEventType::APPLICATION_DEFINED && $e->data1() === 0x6D61726B;
+            if ($e && ! $last) {
                 $app->sendEvent($e);
             }
-        }
+        } while (! $last);
     }
     try {
 
@@ -165,12 +188,8 @@ function probeRun(string $code, ?string $siteOff, bool $gmalloc = false, bool $p
     array_push($command, '-d', 'extension='.probeExtension('appkit'), $script);
 
     $process = proc_open($command, [0 => ['file', '/dev/null', 'r'], 1 => ['file', $out, 'w'], 2 => ['file', $err, 'w']], $pipes, null, $env);
-    $deadline = microtime(true) + 60.0;
     do {
         $status = proc_get_status($process);
-        if ($status['running'] && microtime(true) > $deadline) {
-            proc_terminate($process, 9);
-        }
         if ($status['running']) {
             usleep(20_000);
         }

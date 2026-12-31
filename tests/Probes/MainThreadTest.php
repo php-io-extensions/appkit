@@ -31,7 +31,7 @@ it('refuses an NSWindow off the main thread, which AppKit dies on (SIGTRAP) with
     }
     // The main thread's own NSApplication comes up after the worker's attempt, as in Task 1's probe 1.
     NSApplication::sharedApplication();
-    pump(1.0);
+    pump();
     PHP;
 
     $kept = probeRun($code, null, parallel: true, app: false);

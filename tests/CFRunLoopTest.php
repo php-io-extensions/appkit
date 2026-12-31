@@ -47,7 +47,7 @@ it('calls back when the descriptor turns readable and ends the run', function ()
     CFRunLoop::getMain()->addSource($source, 'appkit.tests.descriptor');
 
     fwrite($write, 'x');
-    $result = CFRunLoop::runInMode('appkit.tests.descriptor', 1.0, true);
+    $result = CFRunLoop::runInMode('appkit.tests.descriptor', PHP_FLOAT_MAX, true);
 
     expect($result)->toBe(CFRunLoopRunResult::HANDLED_SOURCE)
         ->and($calls)->toHaveCount(1)
@@ -59,7 +59,7 @@ it('calls back when the descriptor turns readable and ends the run', function ()
     expect($calls)->toHaveCount(1);
 
     $fd->enableCallBacks(kCFFileDescriptorReadCallBack);
-    CFRunLoop::runInMode('appkit.tests.descriptor', 1.0, true);
+    CFRunLoop::runInMode('appkit.tests.descriptor', PHP_FLOAT_MAX, true);
     expect($calls)->toHaveCount(2);
 
     $fd->invalidate();
@@ -97,7 +97,7 @@ it('lets an exception thrown by the callout surface from the run', function (): 
     fwrite($write, 'x');
 
     try {
-        expect(fn () => CFRunLoop::runInMode('appkit.tests.descriptor', 1.0, true))->toThrow(LogicException::class, 'from the callout');
+        expect(fn () => CFRunLoop::runInMode('appkit.tests.descriptor', PHP_FLOAT_MAX, true))->toThrow(LogicException::class, 'from the callout');
     } finally {
         $fd->invalidate();
     }
@@ -116,7 +116,7 @@ it('keeps calling back after PHP drops its handles while the run loop holds the 
     })();
 
     fwrite($write, 'x');
-    CFRunLoop::runInMode('appkit.tests.descriptor', 1.0, true);
+    CFRunLoop::runInMode('appkit.tests.descriptor', PHP_FLOAT_MAX, true);
 
     expect($calls)->toBe(1);
 

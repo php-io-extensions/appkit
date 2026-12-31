@@ -115,7 +115,7 @@ $ php --ri appkit
 appkit
 
 appkit support => enabled
-Version => 0.12.5
+Version => 0.12.6
 macOS => Version 15.4.1 (Build 24E263)
 ```
 

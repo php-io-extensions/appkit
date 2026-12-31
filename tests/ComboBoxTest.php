@@ -42,7 +42,7 @@ it('asks its delegate for the field editor commands a key makes', function (): v
     $this->app->setActivationPolicy(NSApplicationActivationPolicy::REGULAR);
     $this->app->activateIgnoringOtherApps(true);
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($this->app, fn (): bool => $window->isKeyWindow(), 2.0);
+    pumpUntil($this->app, fn (): bool => $window->isKeyWindow());
     $window->makeFirstResponder($combo);
 
     $this->app->sendEvent(NSEvent::eventWithCGEvent(CGEvent::createKeyboardEvent(null, 125, true)));

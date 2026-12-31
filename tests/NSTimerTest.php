@@ -2,6 +2,25 @@
 
 declare(strict_types=1);
 
+/** Runs the loop until $until() holds: no clock ends the wait. */
+function runLoopUntil(callable $until): void
+{
+    while (! $until()) {
+        CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.05, false);
+    }
+}
+
+/** Runs the loop until a timer made now has fired: every timer due before it has had its turn. */
+function runLoopPastATimer(): void
+{
+    $fired = false;
+    $target = new ObjCTarget(function () use (&$fired): void {
+        $fired = true;
+    });
+    NSTimer::scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(0.05, $target, ObjCTarget::ACTION, null, false);
+    runLoopUntil(function () use (&$fired): bool { return $fired; });
+}
+
 it('fires a repeating timer into PHP while the run loop runs, and stops once it is invalidated', function (): void {
     $fired = [];
     $target = new ObjCTarget(function (?NSObject $timer) use (&$fired): void {
@@ -10,13 +29,10 @@ it('fires a repeating timer into PHP while the run loop runs, and stops once it 
     $timer = NSTimer::scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(0.02, $target, ObjCTarget::ACTION, null, true);
 
     expect($timer->isValid())->toBeTrue();
-    $until = microtime(true) + 1.0;
-    while (count($fired) < 3 && microtime(true) < $until) {
-        CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.05, false);
-    }
+    runLoopUntil(function () use (&$fired): bool { return count($fired) >= 3; });
     $timer->invalidate();
     $count = count($fired);
-    CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.1, false);
+    runLoopPastATimer();
 
     expect($count)->toBeGreaterThanOrEqual(3)
         ->and($fired[0])->toBeInstanceOf(NSTimer::class)
@@ -31,11 +47,8 @@ it('fires a one-shot timer once and then it is no longer valid', function (): vo
     });
     $timer = NSTimer::scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(0.02, $target, ObjCTarget::ACTION, null, false);
 
-    $until = microtime(true) + 1.0;
-    while ($hits === 0 && microtime(true) < $until) {
-        CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.05, false);
-    }
-    CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.1, false);
+    runLoopUntil(function () use (&$hits): bool { return $hits > 0; });
+    runLoopPastATimer();
 
     expect($hits)->toBe(1)->and($timer->isValid())->toBeFalse();
 });
@@ -46,14 +59,11 @@ it('fires a timer made apart and given to the run loop in the common modes', fun
         $hits++;
     });
     $timer = NSTimer::timerWithTimeIntervalTargetSelectorUserInfoRepeats(0.02, $target, ObjCTarget::ACTION, null, false);
-    CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.1, false);
+    runLoopPastATimer();
 
     expect($hits)->toBe(0);
     NSRunLoop::currentRunLoop()->addTimerForMode($timer, NSRunLoopCommonModes);
-    $until = microtime(true) + 1.0;
-    while ($hits === 0 && microtime(true) < $until) {
-        CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.05, false);
-    }
+    runLoopUntil(function () use (&$hits): bool { return $hits > 0; });
 
     expect($hits)->toBe(1);
 });
@@ -67,16 +77,15 @@ it('fires at the fire date it is moved to', function (): void {
     $timer = NSTimer::timerWithTimeIntervalTargetSelectorUserInfoRepeats(3600.0, $target, ObjCTarget::ACTION, null, true);
     NSRunLoop::currentRunLoop()->addTimerForMode($timer, NSRunLoopCommonModes);
 
-    expect($timer->fireDate()->timeIntervalSinceNow())->toBeGreaterThan(3500.0);
+    $due = NSDate::dateWithTimeIntervalSinceNow(0.05);
 
-    $timer->setFireDate(NSDate::dateWithTimeIntervalSinceNow(0.05));
+    expect($timer->fireDate()->timeIntervalSince1970())->toBeGreaterThan($due->timeIntervalSince1970());
 
-    expect($timer->fireDate()->timeIntervalSinceNow())->toBeLessThan(0.06);
+    $timer->setFireDate($due);
 
-    $until = microtime(true) + 1.0;
-    while ($hits === 0 && microtime(true) < $until) {
-        CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.05, false);
-    }
+    expect($timer->fireDate()->timeIntervalSince1970())->toEqualWithDelta($due->timeIntervalSince1970(), 0.001);
+
+    runLoopUntil(function () use (&$hits): bool { return $hits > 0; });
 
     expect($hits)->toBe(1);
 

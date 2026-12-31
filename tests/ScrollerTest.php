@@ -47,11 +47,11 @@ it('calls its action with the page part on a track click and leaves the value', 
     $scroller->setAction(ObjCTarget::ACTION);
     $window->contentView()->addSubview($scroller);
     $window->makeKeyAndOrderFront(null);
-    pumpFor($this->app, 0.3);
+    pumpQueued($this->app);
 
     // The knob sits at the top of the track (a scroller is flipped); window y 25 is near the bottom.
     scrollerClick($this->app, $window, new NSPoint(168.0, 25.0));
-    pumpUntil($this->app, fn (): bool => $parts !== [], 2.0);
+    pumpUntil($this->app, function () use (&$parts): bool { return $parts !== []; });
 
     expect($parts)->toContain(NSScrollerPart::INCREMENT_PAGE)
         ->and($scroller->doubleValue())->toBe(0.0);
@@ -67,7 +67,7 @@ it('gives the knob and slot rects, and the part at a window point', function ():
     $scroller->setDoubleValue(0.5);
     $window->contentView()->addSubview($scroller);
     $window->makeKeyAndOrderFront(null);
-    pumpFor($this->app, 0.3);
+    pumpQueued($this->app);
 
     $knob = $scroller->rectForPart(NSScrollerPart::KNOB);
     $slot = $scroller->rectForPart(NSScrollerPart::KNOB_SLOT);

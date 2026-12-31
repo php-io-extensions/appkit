@@ -284,7 +284,7 @@ it('answers NSWindow\'s own key and main status until a handler answers instead'
     });
     $window->on('canBecomeMainWindow', fn (): bool => false);
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($app, fn (): bool => $window->isKeyWindow(), 2.0);
+    pumpUntil($app, fn (): bool => $window->isKeyWindow());
     expect([$window->canBecomeKeyWindow(), $window->canBecomeMainWindow()])->toBe([true, false])
         ->and($window->isKeyWindow())->toBeTrue()
         ->and($asked)->toContain('key');
@@ -292,7 +292,7 @@ it('answers NSWindow\'s own key and main status until a handler answers instead'
     $window->orderOut(null);
     $window->off('canBecomeKeyWindow');
     $window->makeKeyAndOrderFront(null);
-    pumpFor($app, 0.2);
+    pumpQueued($app);
     expect($window->canBecomeKeyWindow())->toBeFalse()
         ->and($window->isKeyWindow())->toBeFalse()
         ->and(method_exists($window, 'setCanBecomeKey'))->toBeFalse();
@@ -335,7 +335,7 @@ it('hands a key window\'s keyDown: to PHP, and to NSWindow when PHP declines', f
     $window->contentView()->addSubview($field);
     $window->setAutorecalculatesKeyViewLoop(true);
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($app, fn (): bool => $window->isKeyWindow(), 2.0);
+    pumpUntil($app, fn (): bool => $window->isKeyWindow());
     $window->makeFirstResponder(null);
     $key = static fn (int $code): NSEvent => NSEvent::eventWithCGEvent(CGEvent::createKeyboardEvent(null, $code, true));
 
@@ -375,10 +375,9 @@ function focusViewWindow(): array
     $window->contentView()->addSubview($view);
     $view->on('acceptsFirstResponder', static fn (): bool => true);
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($app, fn (): bool => $window->isKeyWindow(), 2.0);
+    pumpUntil($app, fn (): bool => $window->isKeyWindow());
     $window->makeFirstResponder($view);
-    // The view's input context activates on the next run-loop pass; before that, interpretKeyEvents: inserts nothing.
-    pumpFor($app, 0.1);
+    pumpUntilInput($app, $view);
 
     return [$app, $window, $view];
 }
@@ -553,31 +552,30 @@ it('hands a focus view a move, an entry, an exit and a scroll, and NSView when P
         ->and($passed)->toBe([$event, $event]);
 })->with(['mouseMoved', 'mouseEntered', 'mouseExited', 'scrollWheel']);
 
-it('asks a focus view for its cursor rectangles when the window\'s are invalidated', function (): void {
-    [$app, $window, $view] = focusViewWindow();
-    try {
-        $asked = 0;
-        $view->on('resetCursorRects', function () use (&$asked, $view): bool {
-            $asked++;
-            $view->addCursorRectCursor(new NSRect(0.0, 0.0, 50.0, 50.0), NSCursor::pointingHandCursor());
+it('hands a focus view\'s resetCursorRects to PHP, and to NSView once it is off', function (): void {
+    // AppKit decides for itself whether and when it sends the message: the test sends it.
+    $window = newWindow();
+    $view = ObjCFocusView::initWithFrame(new NSRect(0.0, 0.0, 200.0, 100.0));
+    $window->contentView()->addSubview($view);
+    $sender = NSButton::buttonWithTitleTargetAction('Send', null, null);
+    $asked = 0;
+    $view->on('resetCursorRects', function () use (&$asked, $view): bool {
+        $asked++;
+        $view->addCursorRectCursor(new NSRect(0.0, 0.0, 50.0, 50.0), NSCursor::pointingHandCursor());
 
-            return true;
-        });
+        return true;
+    });
+    $window->invalidateCursorRectsForView($view);
+    $asked = 0;
 
-        $window->invalidateCursorRectsForView($view);
-        expect(pumpUntil($app, function () use (&$asked): bool {
-            return $asked > 0;
-        }, 2.0))->toBeTrue();
+    expect($sender->sendActionTo('resetCursorRects', $view))->toBeTrue()
+        ->and($asked)->toBe(1);
 
-        // Off: NSView's own is called and PHP is not asked again.
-        $view->off('resetCursorRects');
-        $before = $asked;
-        $window->invalidateCursorRectsForView($view);
-        pumpFor($app, 0.1);
-        expect($asked)->toBe($before);
-    } finally {
-        $window->close();
-    }
+    $view->off('resetCursorRects');
+
+    expect($sender->sendActionTo('resetCursorRects', $view))->toBeTrue()
+        ->and($asked)->toBe(1);
+    $window->close();
 });
 
 it('composes a dead key through the focus view\'s marked text and commits the result to insertText:', function (): void {

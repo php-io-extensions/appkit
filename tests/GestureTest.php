@@ -21,12 +21,12 @@ beforeEach(function (): void {
     $this->window->setContentView($this->view);
     $this->window->makeKeyAndOrderFront(null);
     $this->app->activateIgnoringOtherApps(true);
-    pumpFor($this->app, 0.3);
+    pumpQueued($this->app);
 });
 
 afterEach(function (): void {
     $this->window->close();
-    pumpFor($this->app, 0.05);
+    pumpQueued($this->app);
 });
 
 it('makes a click recognizer of the class it is called on, with AppKit\'s defaults', function (): void {
@@ -92,15 +92,14 @@ it('fires its target on a left click on its view, with the click\'s location whi
     $this->view->addGestureRecognizer($click);
 
     postClick($this->app, $this->window, new NSPoint(120.0, 80.0));
-    $fired = pumpUntil($this->app, function () use (&$senders): bool {
+    pumpUntil($this->app, function () use (&$senders): bool {
         return $senders !== [];
-    }, 2.0);
+    });
 
     // Once the action has run, the recognizer is reset to POSSIBLE. AppKit converts the click's
     // location through the window's place on the screen, so it comes back to within a rounding
     // step of where it was posted (119.99999999999997 for 120.0 on macOS 26), not always to the bit.
-    expect($fired)->toBeTrue()
-        ->and($senders)->toBe([$click])
+    expect($senders)->toBe([$click])
         ->and($seen)->toHaveCount(1)
         ->and($seen[0][0])->toEqualWithDelta(120.0, 0.001)
         ->and($seen[0][1])->toEqualWithDelta(80.0, 0.001)
@@ -118,7 +117,7 @@ it('does not fire while disabled', function (): void {
     $this->view->addGestureRecognizer($click);
 
     postClick($this->app, $this->window, new NSPoint(120.0, 80.0));
-    pumpFor($this->app, 0.5);
+    pumpQueued($this->app);
 
     expect($hits)->toBe(0);
 });
@@ -144,7 +143,7 @@ function clickOnButton(object $test, bool $delays): array
     $button = NSButton::buttonWithTitleTargetAction('Press', $buttonTarget, ObjCTarget::ACTION);
     $button->setFrame(new NSRect(20.0, 20.0, 100.0, 32.0));
     $test->view->addSubview($button);
-    pumpFor($test->app, 0.1);
+    pumpQueued($test->app);
 
     $point = new NSPoint(70.0, 36.0);
     expect($test->view->hitTest($point))->toBe($button)
@@ -153,8 +152,8 @@ function clickOnButton(object $test, bool $delays): array
     postClick($test->app, $test->window, $point);
     pumpUntil($test->app, function () use (&$pressed, &$recognized): bool {
         return $pressed + $recognized > 0;
-    }, 2.0);
-    pumpFor($test->app, 0.3);
+    });
+    pumpQueued($test->app);
 
     return [$recognized, $pressed];
 }

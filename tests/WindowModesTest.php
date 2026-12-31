@@ -64,10 +64,12 @@ it('zooms to fill its screen and back', function (): void {
     $window->makeKeyAndOrderFront(null);
 
     $window->zoom(null);
-    expect(pumpUntil($this->app, fn (): bool => $window->isZoomed(), 2.0))->toBeTrue();
+    pumpUntil($this->app, fn (): bool => $window->isZoomed());
+    expect($window->isZoomed())->toBeTrue();
 
     $window->zoom(null);
-    expect(pumpUntil($this->app, fn (): bool => ! $window->isZoomed(), 2.0))->toBeTrue();
+    pumpUntil($this->app, fn (): bool => ! $window->isZoomed());
+    expect($window->isZoomed())->toBeFalse();
 
     $window->close();
 });
@@ -75,13 +77,15 @@ it('zooms to fill its screen and back', function (): void {
 it('miniaturizes to the Dock and back', function (): void {
     $window = newWindow();
     $window->makeKeyAndOrderFront(null);
-    pumpFor($this->app, 0.2);
+    pumpQueued($this->app);
 
     $window->miniaturize(null);
-    expect(pumpUntil($this->app, fn (): bool => $window->isMiniaturized(), 3.0))->toBeTrue();
+    pumpUntil($this->app, fn (): bool => $window->isMiniaturized());
+    expect($window->isMiniaturized())->toBeTrue();
 
     $window->deminiaturize(null);
-    expect(pumpUntil($this->app, fn (): bool => ! $window->isMiniaturized(), 3.0))->toBeTrue();
+    pumpUntil($this->app, fn (): bool => ! $window->isMiniaturized());
+    expect($window->isMiniaturized())->toBeFalse();
 
     $window->close();
 });
@@ -95,14 +99,16 @@ it('enters and leaves native full screen, telling its delegate', function (): vo
     $delegate->on('windowDidExitFullScreen:', function () use (&$calls): void { $calls[] = 'exit'; });
     $window->setDelegate($delegate);
     $window->makeKeyAndOrderFront(null);
-    pumpFor($this->app, 0.3);
+    pumpQueued($this->app);
 
     $window->toggleFullScreen(null);
-    expect(pumpUntil($this->app, function () use (&$calls): bool { return $calls === ['enter']; }, 5.0))->toBeTrue()
+    pumpUntil($this->app, function () use (&$calls): bool { return $calls !== []; });
+    expect($calls)->toBe(['enter'])
         ->and($window->styleMask() & NSWindowStyleMask::FULL_SCREEN->value)->toBe(NSWindowStyleMask::FULL_SCREEN->value);
 
     $window->toggleFullScreen(null);
-    expect(pumpUntil($this->app, function () use (&$calls): bool { return $calls === ['enter', 'exit']; }, 5.0))->toBeTrue()
+    pumpUntil($this->app, function () use (&$calls): bool { return count($calls) > 1; });
+    expect($calls)->toBe(['enter', 'exit'])
         ->and($window->styleMask() & NSWindowStyleMask::FULL_SCREEN->value)->toBe(0);
 
     $window->setDelegate(null);
@@ -181,8 +187,9 @@ it('reports itself visible to the occlusion state once on screen, and orders fro
     expect($window->occlusionState() & NSWindowOcclusionState::VISIBLE->value)->toBe(0);
 
     $window->orderFront(null);
-    expect($window->isVisible())->toBeTrue()
-        ->and(pumpUntil($this->app, fn (): bool => ($window->occlusionState() & NSWindowOcclusionState::VISIBLE->value) !== 0, 2.0))->toBeTrue();
+    expect($window->isVisible())->toBeTrue();
+    pumpUntil($this->app, fn (): bool => ($window->occlusionState() & NSWindowOcclusionState::VISIBLE->value) !== 0);
+    expect($window->occlusionState() & NSWindowOcclusionState::VISIBLE->value)->toBe(NSWindowOcclusionState::VISIBLE->value);
 
     $window->close();
 });

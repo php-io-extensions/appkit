@@ -34,7 +34,7 @@ it('feeds rows from a PHP data source and reports the selection', function (): v
     $table->setUsesAlternatingRowBackgroundColors(true);
     $table->reloadData();
     $table->selectRowIndexesByExtendingSelection(NSIndexSet::indexSetWithIndex(1), false);
-    pumpFor($this->app, 0.05);
+    pumpQueued($this->app);
 
     expect($table->numberOfRows())->toBe(2)
         ->and($table->selectedRow())->toBe(1)
@@ -155,7 +155,7 @@ it('hands PHP strings and numbers back to AppKit when the table draws', function
     $window->setContentView($table);
     $window->makeKeyAndOrderFront(null);
     $table->reloadData();
-    pumpFor($this->app, 0.2);
+    pumpUntil($this->app, function () use (&$served): bool { return count(array_unique($served)) >= 3; });
     $window->close();
 
     sort($served);
@@ -178,7 +178,7 @@ it('keeps a view a delegate builds for a row alive after PHP lets go of it', fun
     $window->setContentView($table);
     $window->makeKeyAndOrderFront(null);
     $table->reloadData();
-    pumpFor($this->app, 0.2);
+    pumpUntil($this->app, fn (): bool => ! is_null($table->viewAtColumnRowMakeIfNecessary(0, 1, false)));
 
     expect($table->viewAtColumnRowMakeIfNecessary(0, 1, false)->stringValue())->toBe('row 1')
         ->and($table->viewAtColumnRowMakeIfNecessary(0, 0, false))->toBeInstanceOf(NSTextField::class)

@@ -75,7 +75,7 @@ it('reads and sets the key-view loop and the initial first responder, and moves 
         ->and($window->initialFirstResponder())->toBe($first);
 
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($app, fn (): bool => $window->isKeyWindow(), 2.0);
+    pumpUntil($app, fn (): bool => $window->isKeyWindow());
     $window->makeFirstResponder($first);
     $window->selectNextKeyView(null);
     expect($window->firstResponder())->toBe($second);
@@ -101,10 +101,9 @@ it('interprets key events into insertText: and doCommandBySelector: on a first-r
     $window->contentView()->addSubview($view);
     $view->on('acceptsFirstResponder', static fn (): bool => true);
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($app, fn (): bool => $window->isKeyWindow(), 2.0);
+    pumpUntil($app, fn (): bool => $window->isKeyWindow());
     $window->makeFirstResponder($view);
-    // The view's input context activates on the next run-loop pass; before that, interpretKeyEvents: inserts nothing.
-    pumpFor($app, 0.1);
+    pumpUntilInput($app, $view);
     $key = static fn (int $code): NSEvent => NSEvent::eventWithCGEvent(CGEvent::createKeyboardEvent(null, $code, true));
 
     $text = [];

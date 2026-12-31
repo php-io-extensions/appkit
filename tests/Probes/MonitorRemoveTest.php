@@ -13,10 +13,10 @@ it('refuses a second removal of a monitor, which AppKit dies on (SIGSEGV) withou
     try {
         NSEvent::removeMonitor($monitor);
     } finally {
-        pump(0.3);
+        pump();
         unset($monitor);
         gc_collect_cycles();
-        pump(0.3);
+        pump();
     }
     PHP;
 

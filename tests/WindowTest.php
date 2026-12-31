@@ -175,10 +175,11 @@ it('finds the window at a screen point once it is on screen', function (): void 
     $content = $window->contentRectForFrameRect($window->frame());
     $centre = new NSPoint($content->x + $content->width / 2, $content->y + $content->height / 2);
 
-    $found = pumpUntil($app, fn (): bool => NSWindow::windowNumberAtPointBelowWindowWithWindowNumber($centre, 0) === $window->windowNumber(), 3.0);
+    pumpUntil($app, fn (): bool => NSWindow::windowNumberAtPointBelowWindowWithWindowNumber($centre, 0) === $window->windowNumber());
+    $found = NSWindow::windowNumberAtPointBelowWindowWithWindowNumber($centre, 0);
     $below = NSWindow::windowNumberAtPointBelowWindowWithWindowNumber($centre, $window->windowNumber());
 
-    expect($found)->toBeTrue()
+    expect($found)->toBe($window->windowNumber())
         ->and($below)->not->toBe($window->windowNumber());
 
     $window->close();
@@ -207,14 +208,14 @@ it('attaches a sheet and ends it', function (): void {
     $sheet = newWindow(200, 100);
     $parent->makeKeyAndOrderFront(null);
     $parent->beginSheetCompletionHandler($sheet, null);
-    pumpFor($this->app, 0.6);
+    pumpUntil($this->app, fn (): bool => ! is_null($parent->attachedSheet()));
 
     expect($parent->attachedSheet())->toBe($sheet)
         ->and($parent->sheets())->toBe([$sheet])
         ->and($sheet->sheetParent())->toBe($parent);
 
     $parent->endSheet($sheet);
-    pumpFor($this->app, 0.6);
+    pumpUntil($this->app, fn (): bool => is_null($parent->attachedSheet()));
 
     expect($parent->attachedSheet())->toBeNull()
         ->and($parent->sheets())->toBe([]);
@@ -230,9 +231,9 @@ it('calls the completion handler with the return code', function (): void {
     $parent->beginSheetCompletionHandler($sheet, function (int $code) use (&$codes): void {
         $codes[] = $code;
     });
-    pumpFor($this->app, 0.6);
+    pumpUntil($this->app, fn (): bool => ! is_null($parent->attachedSheet()));
     $parent->endSheetReturnCode($sheet, 1000);
-    pumpFor($this->app, 0.6);
+    pumpUntil($this->app, function () use (&$codes): bool { return $codes !== []; });
 
     expect($codes)->toBe([1000]);
 

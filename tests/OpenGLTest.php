@@ -73,11 +73,11 @@ it('hands drawRect: to PHP with the dirty rect and nothing else: the handler mak
     $view->setWantsBestResolutionOpenGLSurface(true);
     $window->contentView()->addSubview($view);
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($app, function () use (&$seen): bool { return $seen !== []; }, 3.0);
+    pumpUntil($app, function () use (&$seen): bool { return $seen !== []; });
     $count = count($seen);
     // An NSOpenGLView reads needsDisplay as false at once; the draw it schedules is what counts.
     $view->setNeedsDisplay(true);
-    pumpUntil($app, function () use (&$seen, $count): bool { return count($seen) > $count; }, 3.0);
+    pumpUntil($app, function () use (&$seen, $count): bool { return count($seen) > $count; });
 
     expect(count($seen))->toBeGreaterThan($count)
         ->and($seen[0][0]->pointer())->toBe($view->pointer())
@@ -103,7 +103,7 @@ it('puts back the context that was current after it draws', function (): void {
     $other->makeCurrentContext();
 
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($app, function () use (&$draws): bool { return $draws > 0; }, 3.0);
+    pumpUntil($app, function () use (&$draws): bool { return $draws > 0; });
 
     expect($draws)->toBeGreaterThan(0)
         ->and(NSOpenGLContext::currentContext()?->pointer())->toBe($other->pointer());
@@ -122,7 +122,7 @@ it('leaves no context current after it draws when none was', function (): void {
     NSOpenGLContext::clearCurrentContext();
 
     $window->makeKeyAndOrderFront(null);
-    pumpUntil($app, function () use (&$draws): bool { return $draws > 0; }, 3.0);
+    pumpUntil($app, function () use (&$draws): bool { return $draws > 0; });
 
     expect($draws)->toBeGreaterThan(0)
         ->and(NSOpenGLContext::currentContext())->toBeNull();

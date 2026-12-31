@@ -13,10 +13,6 @@ it('sets the Dock icon from an image and restores the bundle\'s', function (): v
 
     $app->setApplicationIconImage(null);
     expect($app->applicationIconImage())->toBeInstanceOf(NSImage::class);
-
-    // The Dock redraws the icon through run-loop sources: let them run, so the next test starts idle.
-    for ($i = 0; $i < 50 && CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.05, true) !== CFRunLoopRunResult::TIMED_OUT; $i++) {
-    }
 });
 
 it('makes an image over a CGImage at a size in points and sets it as the Dock icon', function (): void {
@@ -32,8 +28,6 @@ it('makes an image over a CGImage at a size in points and sets it as the Dock ic
         ->and($app->applicationIconImage()->size())->toEqual(new NSSize(32.0, 32.0));
 
     $app->setApplicationIconImage(null);
-    for ($i = 0; $i < 50 && CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.05, true) !== CFRunLoopRunResult::TIMED_OUT; $i++) {
-    }
 });
 
 it('requests the user\'s attention and cancels the request', function (): void {

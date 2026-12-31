@@ -15,7 +15,10 @@ it('refuses a wrong-class colour, which AppKit dies on when it draws without the
     \$window = newWindow();
     \$window->contentView()->addSubview(\$label);
     \$window->makeKeyAndOrderFront(null);
-    pump(1.0);
+    // AppKit draws the label before it reports the window visible.
+    while ((\$window->occlusionState() & NSWindowOcclusionState::VISIBLE->value) === 0) {
+        pump();
+    }
     PHP;
 
     $kept = probeRun($code, null);

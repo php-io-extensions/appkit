@@ -16,9 +16,9 @@ it('refuses a second constructor call, which leaves AppKit a freed delegate (SIG
     gc_collect_cycles();
     $window->delegate();
     $window->makeKeyAndOrderFront(null);
-    pump(0.5);
+    pump();
     $window->close();
-    pump(0.3);
+    pump();
     PHP;
 
     $kept = probeRun($code, null, gmalloc: true);

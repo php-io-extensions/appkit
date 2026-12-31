@@ -19,7 +19,7 @@ it('refuses a short decode array, which Core Graphics reads past (SIGSEGV) witho
     $window->makeKeyAndOrderFront(null);
     $view->setNeedsDisplay(true);
     $view->displayIfNeeded();
-    pump(0.5);
+    pump();
     PHP;
 
     $kept = probeRun($code, null, gmalloc: true);

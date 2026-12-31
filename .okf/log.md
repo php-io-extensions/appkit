@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-31
+
+* **0.12.6** `PHP_APPKIT_VERSION` is 0.12.6. No binding changed. **No test passes or fails by a clock**: `pumpUntil()` waits for its condition and has no limit, and `pumpFor()` is gone; `pumpQueued()` dispatches what is queued, up to an event of its own. A thing that must not happen is checked against one that does (a second display link, timer or view). A page WebKit cannot load fails its test with WebKit's error.
+
 ## 2026-12-28
 
 * **0.12.5** `PHP_APPKIT_VERSION` is 0.12.5. **The user's region** ([surface](/api/surface.md)): `NSLocale` with `currentLocale()`, `localeWithLocaleIdentifier()` and `localeIdentifier()`, and `NSDateFormatter::dateFormatFromTemplateOptionsLocale()`, 1:1 in `src/NSLocale.m` and `src/NSDateFormatter.m`, with no main-thread gate and no refusal: neither is a UI class. Measured on macOS 15.4 with an `en_US` region: `yMMMdjms` gives `MMM d, y 'at' h:mm:ss a`. Test: LocaleTest. **A button that loses something** ([surface](/api/surface.md)): `NSButton::setHasDestructiveAction()`, 1:1 in `src/NSControls.m`, with its own main-thread site.

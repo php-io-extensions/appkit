@@ -70,7 +70,8 @@ it('asks the draw view for only the rect marked dirty, inside its graphics conte
     $view->setLayerContentsRedrawPolicy(NSViewLayerContentsRedrawPolicy::ON_SET_NEEDS_DISPLAY);
     $window->setContentView($view);
     $window->makeKeyAndOrderFront(null);
-    pumpFor($this->app, 0.2);
+    // The window's first draw is the whole view's.
+    pumpUntil($this->app, function () use (&$calls): bool { return $calls !== []; });
     $view->displayIfNeeded();
     $calls = [];
 
@@ -105,7 +106,8 @@ it('draws a dirty rect from memory through the context, nearest-neighbour', func
     });
     $window->setContentView($view);
     $window->makeKeyAndOrderFront(null);
-    pumpFor($this->app, 0.2);
+    pumpUntil($this->app, function () use (&$drawn): bool { return ! is_null($drawn); });
+    $view->displayIfNeeded();
 
     $view->setNeedsDisplayInRect(new NSRect(8, 8, 16, 8));
     $view->displayIfNeeded();

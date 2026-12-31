@@ -20,7 +20,6 @@ it('keeps the GameController class hierarchy', function (): void {
 });
 
 it('lists the connected controllers as GCController objects', function (): void {
-    CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.2, false);
     $controllers = GCController::controllers();
 
     expect($controllers)->toBeArray()->toBeList();
@@ -50,7 +49,6 @@ it('starts and stops wireless discovery with a completion handler or none', func
     });
     $during = $ended;
     GCController::stopWirelessControllerDiscovery();
-    CFRunLoop::runInMode(kCFRunLoopDefaultMode, 0.2, false);
     GCController::startWirelessControllerDiscoveryWithCompletionHandler(null);
     GCController::stopWirelessControllerDiscovery();
 

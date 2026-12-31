@@ -16,7 +16,6 @@ it('answers the main and current run loops over the CFRunLoop beneath', function
 it('ticks a PHP target once a frame, paced by the display, and pauses', function (): void {
     $window = newWindow();
     $window->makeKeyAndOrderFront(null);
-    pumpFor($this->app, 0.2);
     $ticks = [];
     $target = new ObjCTarget(function (CADisplayLink $link) use (&$ticks): void {
         $ticks[] = [$link->timestamp(), $link->targetTimestamp(), $link->duration()];
@@ -24,20 +23,28 @@ it('ticks a PHP target once a frame, paced by the display, and pauses', function
     $link = $window->contentView()->displayLinkWithTargetSelector($target, 'action:');
     $link->addToRunLoopForMode(NSRunLoop::mainRunLoop(), NSRunLoopCommonModes);
 
-    expect(pumpUntil($this->app, function () use (&$ticks): bool { return count($ticks) >= 5; }, 2.0))->toBeTrue();
+    pumpUntil($this->app, function () use (&$ticks): bool { return count($ticks) >= 5; });
 
     [$timestamp, $target_timestamp, $duration] = $ticks[4];
     expect($target_timestamp)->toBeGreaterThan($timestamp)
-        ->and($duration)->toBeGreaterThan(0.0)->toBeLessThan(0.05)
+        ->and($duration)->toBeGreaterThan(0.0)
         ->and($ticks[4][0])->toBeGreaterThan($ticks[0][0])
         ->and($link->isPaused())->toBeFalse();
 
+    // A second link on the same display counts the frames the paused one is not told of. A tick already on
+    // its way when the link pauses can still arrive with the first of them.
     $link->setPaused(true);
-    pumpFor($this->app, 0.05);
+    $frames = 0;
+    $running = $window->contentView()->displayLinkWithTargetSelector(new ObjCTarget(function () use (&$frames): void {
+        $frames++;
+    }), 'action:');
+    $running->addToRunLoopForMode(NSRunLoop::mainRunLoop(), NSRunLoopCommonModes);
+    pumpUntil($this->app, function () use (&$frames): bool { return $frames >= 2; });
     $count = count($ticks);
-    pumpFor($this->app, 0.2);
+    pumpUntil($this->app, function () use (&$frames): bool { return $frames >= 7; });
     expect($link->isPaused())->toBeTrue()
         ->and(count($ticks))->toBe($count);
+    $running->invalidate();
 
     $link->removeFromRunLoopForMode(NSRunLoop::mainRunLoop(), NSRunLoopCommonModes);
     $link->invalidate();

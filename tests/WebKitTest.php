@@ -6,26 +6,38 @@ beforeEach(function (): void {
     $this->app = NSApplication::sharedApplication();
 });
 
+/** A navigation delegate that sets $finished to the navigation that ended, and throws WebKit's own error when one fails. */
+function navigationDelegate(mixed &$finished): ObjCDelegate
+{
+    $delegate = new ObjCDelegate('WKNavigationDelegate');
+    $delegate->on('webView:didFinishNavigation:', function (WKWebView $web, ?NSObject $navigation) use (&$finished): void {
+        $finished = $navigation;
+    });
+    foreach (['webView:didFailProvisionalNavigation:withError:', 'webView:didFailNavigation:withError:'] as $failure) {
+        $delegate->on($failure, function (WKWebView $web, ?NSObject $navigation, NSError $error): never {
+            throw new RuntimeException('WebKit could not load the page: '.$error->localizedDescription());
+        });
+    }
+
+    return $delegate;
+}
+
 it('loads HTML with a base URL, reports the finish to its navigation delegate, and reads title and URL', function (): void {
     $window = newWindow(320, 200);
     $view = WKWebView::initWithFrameConfiguration(new NSRect(0, 0, 320, 200), WKWebViewConfiguration::init());
     $window->setContentView($view);
-    $finished = [];
-    $delegate = new ObjCDelegate('WKNavigationDelegate');
-    $delegate->on('webView:didFinishNavigation:', function (WKWebView $web, ?NSObject $navigation) use (&$finished): void {
-        $finished[] = $navigation;
-    });
+    $finished = null;
+    $delegate = navigationDelegate($finished);
     $view->setNavigationDelegate($delegate);
 
     $navigation = $view->loadHTMLStringBaseURL('<title>Hello</title><p>hi</p>', NSURL::URLWithString('https://example.test/page'));
     // WebKit can update the title a run-loop pass after it reports the finish.
-    $done = pumpUntil($this->app, function () use (&$finished, $view): bool {
-        return $finished !== [] && $view->title() !== '';
-    }, 10.0);
+    pumpUntil($this->app, function () use (&$finished, $view): bool {
+        return ! is_null($finished) && $view->title() !== '';
+    });
 
     expect($navigation)->toBeInstanceOf(WKNavigation::class)
-        ->and($done)->toBeTrue()
-        ->and($finished[0])->toBe($navigation)
+        ->and($finished)->toBe($navigation)
         ->and($view->title())->toBe('Hello')
         ->and($view->URL()?->absoluteString())->toBe('https://example.test/page')
         ->and($view->isLoading())->toBeFalse()
@@ -51,7 +63,7 @@ it('reports a request it cannot load to its navigation delegate', function (): v
     $view->loadRequest($request);
     pumpUntil($this->app, function () use (&$failed): bool {
         return $failed !== null;
-    }, 10.0);
+    });
 
     expect($failed)->toBeInstanceOf(NSError::class)
         ->and($failed->localizedDescription())->not->toBe('');
@@ -92,11 +104,14 @@ it('hands a page\'s posted message to its script message handler, body, name and
     });
     $controller->addScriptMessageHandlerName($handler, 'probe');
     $view = WKWebView::initWithFrameConfiguration(new NSRect(0, 0, 64, 64), $configuration);
+    $finished = null;
+    $delegate = navigationDelegate($finished);
+    $view->setNavigationDelegate($delegate);
 
     $view->loadHTMLStringBaseURL('<p>hi</p>', NSURL::URLWithString('https://example.test/'));
     pumpUntil($this->app, function () use (&$messages): bool {
-        return count($messages) === 2;
-    }, 10.0);
+        return count($messages) >= 2;
+    });
 
     expect($messages)->toHaveCount(2)
         ->and($messages[0][0])->toBe('probe')
@@ -109,16 +124,13 @@ it('hands a page\'s posted message to its script message handler, body, name and
 
 it('evaluates JavaScript in the page and hands the result or the error to the completion handler', function (): void {
     $view = WKWebView::initWithFrameConfiguration(new NSRect(0, 0, 64, 64), WKWebViewConfiguration::init());
-    $finished = false;
-    $delegate = new ObjCDelegate('WKNavigationDelegate');
-    $delegate->on('webView:didFinishNavigation:', function () use (&$finished): void {
-        $finished = true;
-    });
+    $finished = null;
+    $delegate = navigationDelegate($finished);
     $view->setNavigationDelegate($delegate);
     $view->loadHTMLStringBaseURL('<p id="p">hi</p>', NSURL::URLWithString('https://example.test/'));
     pumpUntil($this->app, function () use (&$finished): bool {
-        return $finished;
-    }, 10.0);
+        return ! is_null($finished);
+    });
 
     $results = [];
     $view->evaluateJavaScriptCompletionHandler('document.getElementById("p").textContent + " there"', function (mixed $result, ?NSError $error) use (&$results): void {
@@ -130,7 +142,7 @@ it('evaluates JavaScript in the page and hands the result or the error to the co
     $view->evaluateJavaScriptCompletionHandler('window.quiet = 1', null);
     pumpUntil($this->app, function () use (&$results): bool {
         return count($results) === 2;
-    }, 10.0);
+    });
 
     expect($results['text'])->toBe(['hi there', null])
         ->and($results['error'][1])->toBeInstanceOf(NSError::class);
@@ -143,18 +155,15 @@ it('loads a file with read access to its folder', function (): void {
     file_put_contents("{$folder}/page.html", '<title>File page</title><script src="other.js"></script>');
     file_put_contents("{$folder}/other.js", 'document.title = "Read " + document.title;');
     $view = WKWebView::initWithFrameConfiguration(new NSRect(0, 0, 64, 64), WKWebViewConfiguration::init());
-    $finished = false;
-    $delegate = new ObjCDelegate('WKNavigationDelegate');
-    $delegate->on('webView:didFinishNavigation:', function () use (&$finished): void {
-        $finished = true;
-    });
+    $finished = null;
+    $delegate = navigationDelegate($finished);
     $view->setNavigationDelegate($delegate);
 
     $navigation = $view->loadFileURLAllowingReadAccessToURL(NSURL::fileURLWithPath("{$folder}/page.html"), NSURL::fileURLWithPath($folder));
     // The title the script sets reaches the view in a message of its own, which can follow the one that ends the navigation.
     pumpUntil($this->app, function () use (&$finished, $view): bool {
-        return $finished && $view->title() === 'Read File page';
-    }, 10.0);
+        return ! is_null($finished) && $view->title() === 'Read File page';
+    });
 
     expect($navigation)->toBeInstanceOf(WKNavigation::class)
         ->and($view->title())->toBe('Read File page');
